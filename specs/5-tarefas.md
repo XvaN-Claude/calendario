@@ -1,0 +1,31 @@
+# Tarefas
+
+Cada tarefa cita as regras que atende e só é marcada quando os critérios de aceite passam. O código começa depois que as regras forem aprovadas.
+
+## 1. Base genérica
+
+- [ ] T01: página do calendário para qualquer grupo, com um grupo inventado de exemplo (R10, R13 a R22)
+- [ ] T02: formato do banco de dados (R01 a R12)
+- [ ] T03: verificação automática contra dados pessoais no repositório (R28)
+
+## 2. Cada um cria o seu
+
+- [ ] T04: conta e entrada (R01)
+- [ ] T05: criar, trocar e apagar calendário (R01 a R03, R06)
+- [ ] T06: cadastro de pessoas, festas e fotos (R07 a R12)
+- [ ] T07: convite e participação (R05)
+- [ ] T08: testes de separação entre calendários (R04, R27)
+- [ ] T09: pedido de remoção e aviso de privacidade (R29)
+
+## 3. Avisos
+
+- [ ] T10: página instalável, com o passo a passo de cada aparelho (R26)
+- [ ] T11: ligar, desligar e testar o aviso (R25)
+- [ ] T12: rotina de avisos, uma semana antes e no dia (R23, R24)
+
+## 4. Publicar
+
+- [ ] T13: publicar em um endereço de teste
+- [ ] T14: criar o primeiro calendário real pela tela do dono, sem passar pelo repositório
+- [ ] T15: testar em um Android e em um iPhone reais (R23 a R26)
+- [ ] T16: abrir para outros grupos

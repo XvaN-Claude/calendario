@@ -1,0 +1,28 @@
+# Dados
+
+Tudo o que identifica alguém fica no banco de dados e no armazenamento privado de fotos. O repositório guarda só o formato.
+
+## O que o banco guarda
+
+| Tabela | O que tem | Ligada a |
+| --- | --- | --- |
+| Contas | E-mail e nome de quem entra | |
+| Calendários | Nome, tipo, tema, fuso e link de convite | Conta do dono |
+| Participantes | Quem participa de cada calendário e com qual papel | Conta e calendário |
+| Pessoas | Nome, foto, destaque na capa | Calendário |
+| Festas | Tipo, dia, mês e ano opcional | Calendário e uma ou duas pessoas |
+| Mensagens do mês | Texto que o dono escreveu para cada mês | Calendário |
+| Aparelhos | Endereço técnico para enviar o aviso | Participante e calendário |
+| Avisos enviados | O que já foi mandado, para não repetir | Festa e aparelho |
+
+## Regras dos dados
+
+- Toda consulta informa o calendário, e o servidor confere se a pessoa participa dele.
+- As fotos não têm endereço público: passam sempre pelo servidor.
+- Pessoa cadastrada não precisa ter conta.
+- Apagar um calendário apaga tudo o que está ligado a ele.
+- Ideias de presente não vão para o banco: ficam no aparelho.
+
+## Exemplos e testes
+
+Usam um grupo inventado, com nomes fictícios e desenhos no lugar de fotos.
