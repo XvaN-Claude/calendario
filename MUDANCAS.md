@@ -4,6 +4,7 @@ Cada mudança ganha um número, da mais nova para a mais antiga. Quem pede não 
 
 | Nº | Data | O que mudou | Afeta | Situação |
 | --- | --- | --- | --- | --- |
+| M010 | 29/12/2026 | O servidor passa a ser feito em Symfony, e cada mudança no GitHub é publicada sozinha no Dokku | Plano técnico; T13, T21 e T23 | Em construção |
 | M009 | 29/12/2026 | O produto passa a ser hospedado em servidor próprio, com Dokku, no lugar da Cloudflare | Plano técnico; T13, T21 e T22 | Aprovada |
 | M008 | 29/12/2026 | O calendário deixa escolher este ano ou o próximo, e em dezembro abre o próximo | R17 | Na demonstração |
 | M007 | 29/12/2026 | A página inicial vira a propaganda do produto; lista de desejos do aniversariante entra como ideia | R32 nova; T20 | Na demonstração |

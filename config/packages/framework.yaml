@@ -1,0 +1,5 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    # O Dokku recebe o HTTPS e repassa o pedido por uma rede interna
+    trusted_proxies: 'private_ranges'
+    trusted_headers: ['x-forwarded-for', 'x-forwarded-proto', 'x-forwarded-port']

@@ -6,10 +6,10 @@ Um site instalável em servidor próprio, publicado com o Dokku, com banco de da
 
 | Parte | O que faz | Como | Atende |
 | --- | --- | --- | --- |
-| Propaganda | Apresenta o produto e abre os exemplos | HTML, CSS e JavaScript simples | R32 |
+| Propaganda | Apresenta o produto e abre os exemplos | Symfony (Twig), CSS e JavaScript simples | R32 |
 | Página | Capa, próximas festas, calendário e fichas | HTML, CSS e JavaScript simples | R13 a R22 |
 | Área do dono | Cria o calendário, cadastra pessoas e convida | Mesma página, com permissão de dono | R01 a R12 |
-| Servidor | Confere quem é a pessoa e o que ela pode ver | Node.js, em um aplicativo do Dokku | R03 a R06, R27 |
+| Servidor | Confere quem é a pessoa e o que ela pode ver | Symfony 7.4, a versão de suporte longo, em um aplicativo do Dokku | R03 a R06, R27 |
 | Entrada | Login com o Google, opcional, ou código por e-mail | OpenID Connect do Google e um serviço de envio de e-mail, a escolher na T04 | R01, R30 |
 | Banco | Guarda contas, calendários, pessoas e festas | PostgreSQL, pelo plugin do Dokku | R01 a R12 |
 | Fotos | Guarda as imagens sem endereço público | Pasta permanente do Dokku, fora do código | R08, R27 |
@@ -19,7 +19,8 @@ Um site instalável em servidor próprio, publicado com o Dokku, com banco de da
 
 ## Escolhas já feitas
 
-- **Publicação:** cada versão aprovada é enviada ao Dokku a partir deste repositório.
+- **Tecnologia:** Symfony no servidor, porque é o que o responsável conhece e consegue manter. A página segue com JavaScript simples; React só entra se uma tela pedir.
+- **Publicação:** o servidor busca cada versão nova neste repositório e publica sozinho. Os passos estão em [PUBLICAR.md](../PUBLICAR.md).
 - **Fuso por calendário:** a rotina roda de hora em hora e envia quando são 9h no fuso de cada calendário.
 - **iPhone:** o aviso exige iOS 16.4 ou mais novo e a página adicionada à tela inicial.
 - **Sem senha própria:** quem não usa o Google recebe um código por e-mail, que vale por pouco tempo e uma vez só.
@@ -29,11 +30,13 @@ Um site instalável em servidor próprio, publicado com o Dokku, com banco de da
 
 ```
 specs/          regras, dados, plano, tarefas e decisões
-site/           propaganda e página do calendário
-site/exemplos/  grupos inventados
-servidor/       acesso, cadastro e avisos (nasce na T04)
-banco/          formato das tabelas, sem nenhum dado (nasce na T02)
-testes/         testes das regras
+src/              acesso, cadastro e avisos, em Symfony
+templates/        páginas montadas pelo servidor
+public/           aparência e comportamento da página
+public/exemplos/  grupos inventados
+config/           configuração do Symfony, sem nenhum segredo
+migrations/       formato das tabelas, sem nenhum dado (nasce na T02)
+testes/           testes das regras
 ```
 
 ## Riscos

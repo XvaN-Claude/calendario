@@ -18,7 +18,7 @@ test('Nenhum e-mail, telefone ou CPF escrito nos arquivos', () => {
 });
 
 test('Todo exemplo se declara como exemplo e não traz foto', () => {
-  for (const a of arquivos.filter((x) => x.startsWith('site/exemplos/'))) {
+  for (const a of arquivos.filter((x) => x.startsWith('public/exemplos/'))) {
     const c = JSON.parse(readFileSync(new URL(a, raiz), 'utf8'));
     assert.match(c.id, /^exemplo-/);
     assert.ok(c.pessoas.every((p) => !p.foto), a);

@@ -1,0 +1,7 @@
+.git
+vendor
+var
+testes
+specs
+*.md
+.env.*

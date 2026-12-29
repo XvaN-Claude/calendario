@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { diasAte, emDias, noAno, porExtenso, proximas, ultimoDia, COMEMORATIVAS } from '../site/datas.js';
+import { diasAte, emDias, noAno, porExtenso, proximas, ultimoDia, COMEMORATIVAS } from '../public/datas.js';
 
 const dia = (a, m, d, h = 0) => new Date(a, m - 1, d, h);
 
@@ -34,7 +34,7 @@ test('R21: escreve o dia da semana certo', () => {
 });
 
 test('Exemplos: toda festa aponta para pessoas que existem e datas válidas', () => {
-  const pasta = new URL('../site/exemplos/', import.meta.url);
+  const pasta = new URL('../public/exemplos/', import.meta.url);
   for (const arquivo of readdirSync(pasta)) {
     const c = JSON.parse(readFileSync(new URL(arquivo, pasta)));
     const ids = new Set(c.pessoas.map((p) => p.id));

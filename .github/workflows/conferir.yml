@@ -1,0 +1,24 @@
+# Confere cada versão: testes e a imagem que o Dokku vai montar
+name: Conferir
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testes
+        run: composer install --no-interaction && npm test
+      - name: Montar a imagem
+        run: docker build -t calendario .
+      - name: Abrir a página na imagem
+        run: |
+          docker run -d --name teste -p 5000:5000 calendario
+          for i in $(seq 20); do curl -fs localhost:5000/ -o pagina.html && break; sleep 1; done
+          grep -q "amigo secreto de todos os dias" pagina.html || { docker logs teste; exit 1; }
+          for a in estilo.css pagina.js exemplos/familia.json; do curl -fsS -o /dev/null "localhost:5000/$a"; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:5000/nao-existe)" = 404

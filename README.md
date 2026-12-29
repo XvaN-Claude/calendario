@@ -14,7 +14,8 @@ Página em que qualquer pessoa cria o calendário do seu grupo, seja família, t
 | Como funciona por dentro | [Plano técnico](specs/4-plano-tecnico.md) |
 | O que falta fazer | [Tarefas](specs/5-tarefas.md) |
 | O que ainda precisa ser decidido | [Decisões em aberto](specs/6-decisoes-em-aberto.md) |
-| O código da página | [site](site) |
+| O código da página | [src](src), [templates](templates) e [public](public) |
+| Como publicar no servidor | [PUBLICAR.md](PUBLICAR.md) |
 | O que já mudou e quando | [Mudanças](MUDANCAS.md) |
 
 ## Como mudar alguma coisa
@@ -33,4 +34,4 @@ Este repositório não guarda nome, foto nem data de pessoas reais. Tudo isso fi
 
 ## Ver no computador
 
-Com Node.js e Python instalados: `npm run ver` e abra `http://localhost:8000`. Para rodar os testes, `npm test`.
+Com PHP 8.2 ou mais novo, Composer e Node.js instalados: `composer install`, depois `npm run ver` e abra `http://localhost:8000`. Para rodar os testes, `npm test`.

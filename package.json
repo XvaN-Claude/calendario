@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test testes/*.test.js",
-    "ver": "python3 -m http.server 8000 --directory site"
+    "ver": "php -S localhost:8000 -t public"
   }
 }

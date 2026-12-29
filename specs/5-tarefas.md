@@ -9,6 +9,7 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 - [x] T03: verificação automática contra dados pessoais no repositório (R28)
 
 - [x] T20: página inicial de propaganda (R32)
+- [x] T23: base em Symfony, entregando a propaganda e os exemplos (R32)
 
 ## 2. Cada um cria o seu
 
@@ -30,7 +31,7 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 
 ## 4. Publicar
 
-- [ ] T21, responsável: dar acesso de publicação ao servidor e escolher o endereço
+- [ ] T21, responsável: escolher o endereço e rodar no servidor os comandos de PUBLICAR.md
 - [ ] T13: publicar no Dokku, com HTTPS, em um endereço de teste
 - [ ] T22: cópia de segurança diária do banco e das fotos
 - [ ] T14: criar o primeiro calendário real pela tela do dono, sem passar pelo repositório
