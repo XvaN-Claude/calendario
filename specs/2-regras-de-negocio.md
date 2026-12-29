@@ -7,6 +7,7 @@ As situações são:
 - **Testada no protótipo:** já funcionou em uma versão de teste, com um calendário só. Falta refazer para servir a qualquer grupo.
 - **A fazer:** ainda não existe.
 - **No ar:** funciona na versão publicada.
+- **Retirada:** deixou de valer. O número não é usado de novo.
 
 ## Conta e calendários
 

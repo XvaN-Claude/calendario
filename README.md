@@ -14,16 +14,17 @@ Página em que qualquer pessoa cria o calendário do seu grupo, seja família, t
 | Como funciona por dentro | [Plano técnico](specs/4-plano-tecnico.md) |
 | O que falta fazer | [Tarefas](specs/5-tarefas.md) |
 | O que ainda precisa ser decidido | [Decisões em aberto](specs/6-decisoes-em-aberto.md) |
+| O que já mudou e quando | [Mudanças](MUDANCAS.md) |
 
 ## Como mudar alguma coisa
 
 A regra muda primeiro, o código depois.
 
-1. Peça a mudança, citando o número da regra quando existir: "muda a R16".
-2. A regra e o critério de aceite são atualizados em `specs/`.
+1. Peça a mudança com as suas palavras, sem se preocupar com números.
+2. O Claude dá um número à mudança, atualiza a regra e o critério de aceite em `specs/` e diz o que mais é afetado.
 3. O responsável pelo projeto aprova.
 4. O código muda, e cada critério de aceite é conferido.
-5. A situação da regra e a tarefa são atualizadas.
+5. A situação da regra, da tarefa e da mudança é atualizada.
 
 ## Dados pessoais
 
