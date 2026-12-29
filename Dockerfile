@@ -14,7 +14,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev libpn
     && docker-php-ext-configure gd --with-jpeg --with-webp \
     && docker-php-ext-install pdo_pgsql gd && rm -rf /var/lib/apt/lists/*
 # variables_order com E: a configuração do Dokku vale mais do que o arquivo .env
-RUN echo 'Listen ${PORT}' > /etc/apache2/ports.conf \
+RUN a2enmod headers && echo 'Listen ${PORT}' > /etc/apache2/ports.conf \
     && echo 'ServerName localhost' >> /etc/apache2/apache2.conf \
     && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
     && printf 'variables_order=EGPCS\nupload_max_filesize=12M\npost_max_size=13M\nmemory_limit=256M\nexpose_php=Off\n' > "$PHP_INI_DIR/conf.d/calendario.ini"
