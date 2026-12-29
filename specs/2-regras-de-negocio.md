@@ -78,7 +78,7 @@ As situações são:
 
 - **Está certo quando:** a tela oferece "Entrar com o Google" e "Receber código por e-mail", as duas levam à mesma conta quando o e-mail é o mesmo, e ninguém é obrigado a ter conta do Google
 - **Do Google, só usamos:** nome e e-mail
-- **Situação:** Entrar com código, no ar. Falta o Google
+- **Situação:** Código, no ar. Google, pronta: falta cadastrar o produto no Google
 
 ## Pessoas e festas
 
@@ -314,4 +314,4 @@ As situações são:
 ### R29: Quem foi cadastrado pode pedir para sair
 
 - **Está certo quando:** a página diz como pedir, e o dono remove a pessoa e a foto de uma vez
-- **Situação:** A fazer
+- **Situação:** Pronta

@@ -88,6 +88,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .razoes small { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 700; border: 2px solid #fff; border-radius: 99px; padding: 2px 12px; }
 .fim { padding: 60px 0 72px; text-align: center; }
 .fim p { max-width: 52ch; margin: 14px auto 0; font-size: 18px; }
+.fim a:not(.botao) { color: inherit; font-weight: 700; }
+.texto h2 { margin-top: 28px; font-size: 26px; }
 .fim .acoes { justify-content: center; }
 
 /* próximas festas */
@@ -204,6 +206,8 @@ dialog::backdrop { background: #0E0D30c9; }
 .faixa-aviso.faixa-aviso { margin: 0; border-radius: 0; text-align: center; border-left: 0; border-bottom: 6px solid var(--folha); }
 
 /* entrada e tela do dono */
+.google { width: 100%; margin-top: 18px; }
+.ou { text-align: center; font-weight: 700; margin: 20px 0 0; }
 .barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; max-width: 1180px; margin: auto; padding: 10px 16px; font-weight: 700; }
 .barra a { color: inherit; min-height: 44px; display: inline-grid; place-items: center; }
 .barra nav { display: flex; gap: 20px; }

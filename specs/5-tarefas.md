@@ -15,7 +15,7 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 
 - [x] T27: tabelas para envolvidos, presentes, favoritos e fotos. As de desejos, compras e histórico nascem com cada parte (R22, R41, R49)
 - [x] T04: conta e entrada, com código por e-mail (R01, R30)
-- [ ] T17: entrar com o Google (R30)
+- [x] T17: entrar com o Google (R30)
 - [ ] T18, responsável: cadastrar o produto no Google e guardar a chave na configuração do Dokku (R30)
 - [x] T19: liberar quem pode criar calendário (R31)
 - [x] T05: criar, trocar e apagar calendário (R01 a R03, R06, R33)
@@ -33,7 +33,7 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 - [x] T28: desejo a partir do link da loja (R46)
 - [ ] T35: conferir o link com lojas reais (R46)
 - [x] T08: testes de separação entre calendários (R04, R27)
-- [ ] T09: pedido de remoção e aviso de privacidade (R29)
+- [x] T09: pedido de remoção e aviso de privacidade (R29)
 
 ## 3. Avisos
 

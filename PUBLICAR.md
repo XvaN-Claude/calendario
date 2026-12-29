@@ -61,6 +61,19 @@ Para o código chegar sozinho por e-mail, informe os dados de envio do seu prove
 dokku config:set calendario EMAIL_REMETENTE=SEU_REMETENTE MAILER_DSN='smtps://USUARIO:SENHA@SERVIDOR:465'
 ```
 
+### Entrar com o Google
+
+1. No [Google Cloud](https://console.cloud.google.com/auth/clients), crie um projeto e preencha a apresentação do produto: nome, e-mail de suporte e público "Externo".
+2. Crie um cliente do tipo "Aplicativo da Web". Em "URIs de redirecionamento autorizados", coloque `https://calendario.exemplo.com/entrar/google/volta`, com o seu endereço.
+3. No servidor, rode o comando abaixo e digite o ID e a chave que o Google mostrou:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/XvaN-Claude/calendario/main/docker/ligar-google.sh
+bash ligar-google.sh
+```
+
+O produto pede só o e-mail, então o Google não exige análise. Para mostrar um contato na página de privacidade: `dokku config:set calendario EMAIL_CONTATO=SEU_EMAIL_PUBLICO`.
+
 Quando quiser abrir a criação para todos: `dokku config:set calendario CRIACAO_ABERTA=1`.
 
 ## 6. Daí em diante

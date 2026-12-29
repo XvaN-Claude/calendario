@@ -6,7 +6,8 @@ security:
         main:
             lazy: true
             provider: contas
-            custom_authenticators: [App\Security\CodigoAuthenticator]
+            custom_authenticators: [App\Security\CodigoAuthenticator, App\Security\GoogleAuthenticator]
+            entry_point: App\Security\CodigoAuthenticator
             # Menos passos: quem entra continua dentro por 90 dias
             remember_me:
                 secret: '%kernel.secret%'

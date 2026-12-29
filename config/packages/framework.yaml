@@ -8,6 +8,7 @@ framework:
         cookie_samesite: lax
     csrf_protection:
         stateless_token_ids: ['app']
+    http_client: { enabled: true }
     mailer:
         dsn: '%env(MAILER_DSN)%'
     rate_limiter:

@@ -3,11 +3,14 @@
 {% block conteudo %}
 <section class="cartaz estreito">
   <h1>Entrar</h1>
+  {% if google %}<a class="botao google" href="{{ path('google') }}">Entrar com o Google</a>
+  <p class="ou">ou, sem o Google</p>{% endif %}
   <p>Não precisa de senha. {{ envia ? 'Você recebe um código por e-mail.' : 'Você entra com um código.' }} Se for a sua primeira vez, a conta é criada na hora.</p>
   <form method="post">
     <input type="hidden" name="_token" value="{{ csrf_token('app') }}">
-    <label>Seu e-mail<input type="email" name="email" required autocomplete="email" maxlength="254" autofocus></label>
-    <button class="botao">Continuar</button>
+    <label>Seu e-mail<input type="email" name="email" required autocomplete="email" maxlength="254"{{ google ? '' : ' autofocus' }}></label>
+    <button class="{{ google ? 'leve' : 'botao' }}">Continuar</button>
   </form>
+  <p class="miudo">Usamos só o seu e-mail. <a href="{{ path('privacidade') }}">Veja o que guardamos</a>.</p>
 </section>
 {% endblock %}

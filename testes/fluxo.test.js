@@ -2,6 +2,7 @@
 // Roda só quando há um PostgreSQL em DATABASE_URL.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import http from 'node:http';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -16,7 +17,7 @@ before(async () => {
   if (pular.skip) return;
   php('bin/console', 'doctrine:migrations:migrate', '-n', '--allow-no-migration');
   php('bin/console', 'cache:pool:clear', 'cache.rate_limiter');
-  servidor = spawn('php', ['-d', 'variables_order=EGPCS', '-S', '127.0.0.1:8124', '-t', 'public'], { cwd: raiz, stdio: 'ignore' });
+  servidor = spawn('php', ['-d', 'variables_order=EGPCS', '-S', '127.0.0.1:8124', '-t', 'public'], { cwd: raiz, stdio: 'ignore', env: { ...process.env, GOOGLE_ID: 'teste.apps', GOOGLE_SEGREDO: 'segredo-de-teste', GOOGLE_TOKEN_URL: 'http://127.0.0.1:8125/token' } });
   for (let i = 0; i < 50; i++) {
     try { await fetch(base); return; } catch { await new Promise((ok) => setTimeout(ok, 100)); }
   }
@@ -219,4 +220,49 @@ test('Convite pessoal, dono junto, lista de desejos e surpresa', pular, async ()
   await lia.ir(`${cuidar}/pessoa/${id.Caio}/convite/tirar-dono`, {});
   assert.equal((await caio.ir(cuidar)).status, 404, 'R34: quem criou tira a permissão');
   await lia.ir(`${cuidar}/apagar`, { certeza: '1' });
+});
+
+test('R30: entrar com o Google leva à mesma conta e recusa resposta forjada', pular, async () => {
+  // Um Google de mentira, que responde o que o teste pedir
+  let recebido, muda = {}, pedido;
+  const google = http.createServer(async (req, res) => {
+    let t = ''; for await (const p of req) t += p;
+    recebido = Object.fromEntries(new URLSearchParams(t));
+    const dados = { iss: 'https://accounts.google.com', aud: 'teste.apps', exp: Date.now() / 1000 + 600, nonce: pedido.get('nonce'), email: quem.toUpperCase(), email_verified: true, ...muda };
+    res.setHeader('Content-Type', 'application/json');
+    res.end(JSON.stringify({ id_token: `x.${Buffer.from(JSON.stringify(dados)).toString('base64url')}.x` }));
+  }).listen(8125, '127.0.0.1');
+  const quem = email('gil');
+  const tentar = async (p, estado) => {
+    const vai = new URL((await p.ir('/entrar/google')).headers.get('location'));
+    assert.equal(vai.host, 'accounts.google.com');
+    pedido = vai.searchParams;
+    return (await p.ir(`/entrar/google/volta?code=abc&state=${estado ?? pedido.get('state')}`)).headers.get('location');
+  };
+  try {
+    const gil = new Pessoa();
+    assert.match(await gil.texto('/entrar'), /Entrar com o Google/);
+    assert.equal((await gil.ir('/meus')).headers.get('location'), '/entrar');
+    assert.equal(new URL(await tentar(gil), base).pathname, '/meus');
+    assert.equal(pedido.get('scope'), 'openid email', 'pede só o e-mail');
+    assert.equal(recebido.redirect_uri, `${base}/entrar/google/volta`);
+    assert.ok(recebido.code_verifier.length >= 43);
+    php('bin/console', 'app:liberar', quem);
+    const cuidar = (await gil.ir('/meus', { nome: 'Turma do Gil', tipo: 'amigos' })).headers.get('location');
+    const comCodigo = new Pessoa();
+    await comCodigo.entrar(quem);
+    assert.match(await comCodigo.texto('/meus'), /Turma do Gil/, 'código e Google são a mesma conta');
+    await gil.ir(`${new URL(cuidar, base).pathname}/apagar`, { certeza: '1' });
+
+    assert.equal(await tentar(new Pessoa(), 'outro'), '/entrar', 'estado trocado');
+    for (const ruim of [{ aud: 'outro.apps' }, { iss: 'https://mal.invalid' }, { exp: 1 }, { nonce: 'x' }, { email_verified: false }, { email: null }]) {
+      muda = ruim;
+      const p = new Pessoa();
+      assert.equal(await tentar(p), '/entrar', JSON.stringify(ruim));
+      assert.equal((await p.ir('/meus')).status, 302);
+    }
+    muda = {};
+    assert.equal((await new Pessoa().ir('/entrar/google/volta?code=abc&state=')).headers.get('location'), '/entrar', 'volta sem pedido');
+    assert.match(await new Pessoa().texto('/privacidade'), /só o e-mail/);
+  } finally { google.close(); }
 });

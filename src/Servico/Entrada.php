@@ -59,6 +59,14 @@ final class Entrada
             return null;
         }
         $this->em->remove($registro);
+
+        return $this->conta($email);
+    }
+
+    /** A conta do e-mail já confirmado, criada na primeira vez. Código e Google levam à mesma (R30). */
+    public function conta(string $email): Conta
+    {
+        $email = Conta::normalizar($email);
         $conta = $this->em->getRepository(Conta::class)->findOneBy(['email' => $email]);
         if (!$conta) {
             $this->em->persist($conta = new Conta($email));

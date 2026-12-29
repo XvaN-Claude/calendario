@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+{% block titulo %}Privacidade{% endblock %}
+{% block conteudo %}
+<section class="cartaz texto">
+  <h1>Privacidade</h1>
+  <h2>O que guardamos</h2>
+  <p><b>De quem entra:</b> só o e-mail. Se você entra com o Google, ele nos informa o seu e-mail e nada mais. Não vemos sua senha, seus contatos nem sua agenda.</p>
+  <p><b>De quem está em um calendário:</b> o nome, a foto e as datas que o dono do calendário cadastrou, e a lista de desejos.</p>
+  <p><b>De quem usa favoritos e ideias de presente:</b> essas marcas, que só você vê.</p>
+  <h2>Quem vê</h2>
+  <p>Quem tem o link do calendário vê os nomes, as fotos, as datas e as listas de desejos dele. O link é secreto e fica fora dos buscadores. Seu e-mail não aparece para o grupo. Quem mantém o site tem acesso ao servidor e às cópias de segurança.</p>
+  <p>Não vendemos dados, não mostramos anúncios e não usamos rastreadores. As letras da página vêm do Google Fonts, que recebe o endereço de internet do seu aparelho.</p>
+  <h2>Cookies</h2>
+  <p>Só os necessários para você continuar conectado.</p>
+  <h2>Como sair ou apagar</h2>
+  <p>Está em um calendário e não quer? Peça a quem cuida dele: seu nome, sua foto e suas datas saem na hora. Se você entrou pelo seu convite, pode esconder a sua festa sozinho.</p>
+  <p>As cópias de segurança guardam os dados por mais 14 dias, e depois são apagadas.</p>
+  <p>Para apagar a sua conta, ou se o dono do calendário não responder, {% if contato %}escreva para <a href="mailto:{{ contato }}">{{ contato }}</a>.{% else %}fale com quem mantém este site.{% endif %}</p>
+</section>
+{% endblock %}

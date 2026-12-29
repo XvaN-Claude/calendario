@@ -6,6 +6,10 @@ services:
             bool $criacaoAberta: '%env(bool:CRIACAO_ABERTA)%'
             string $remetente: '%env(EMAIL_REMETENTE)%'
             string $mailerDsn: '%env(MAILER_DSN)%'
+            string $googleId: '%env(GOOGLE_ID)%'
+            string $googleSegredo: '%env(GOOGLE_SEGREDO)%'
+            string $googleTokenUrl: '%env(GOOGLE_TOKEN_URL)%'
+            string $contato: '%env(EMAIL_CONTATO)%'
             bool $debug: '%kernel.debug%'
 
     App\:

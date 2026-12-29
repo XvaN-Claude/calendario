@@ -3,20 +3,40 @@
 namespace App\Controller;
 
 use App\Servico\Entrada;
+use App\Servico\Google;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid;
 
 final class EntrarController extends AbstractController
 {
     #[Route('/entrar', name: 'entrar', methods: ['GET'])]
-    public function entrar(Entrada $entrada): Response
+    public function entrar(Entrada $entrada, Google $google): Response
     {
-        return $this->getUser() ? $this->redirectToRoute('meus') : $this->render('entrar.html.twig', ['envia' => $entrada->enviaEmail()]);
+        return $this->getUser() ? $this->redirectToRoute('meus') : $this->render('entrar.html.twig', ['envia' => $entrada->enviaEmail(), 'google' => $google->ligado()]);
+    }
+
+    #[Route('/entrar/google', name: 'google', methods: ['GET'])]
+    public function google(Request $request, Google $google): Response
+    {
+        if (!$google->ligado()) {
+            throw $this->createNotFoundException();
+        }
+        $request->getSession()->set('google', $pedido = Google::novoPedido());
+
+        return $this->redirect($google->endereco($this->generateUrl('google_volta', [], UrlGeneratorInterface::ABSOLUTE_URL), $pedido));
+    }
+
+    /** Quem responde aqui é o GoogleAuthenticator. */
+    #[Route('/entrar/google/volta', name: 'google_volta', methods: ['GET'])]
+    public function voltaDoGoogle(): Response
+    {
+        return $this->redirectToRoute('entrar');
     }
 
     #[Route('/entrar', methods: ['POST'])]
