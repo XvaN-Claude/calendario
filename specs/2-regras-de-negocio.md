@@ -148,6 +148,13 @@ As situações são:
 - **Uma conta, uma pessoa:** em cada calendário, a conta representa só uma pessoa, e não existe troca de perfil. Quem cuida da festa de um filho entra como envolvido, sendo ele mesmo
 - **Situação:** A fazer
 
+### R43: O envolvido pode esconder a festa
+
+- **Está certo quando:** um envolvido com login esconde a festa, sem precisar explicar o motivo, e ela some para todos: do calendário, das próximas festas, da mensagem do mês e dos avisos
+- **Continuam vendo:** os donos e os envolvidos com login, com a indicação escrita "Escondida"
+- **Esconder não apaga:** um envolvido ou um dono pode mostrar de novo, com fotos e desejos como estavam. Apagar é só com o dono
+- **Situação:** A fazer
+
 ### R10: A pessoa pode ficar sem data
 
 - **Está certo quando:** ela aparece no grupo, fora do calendário, com o lembrete de que falta a data

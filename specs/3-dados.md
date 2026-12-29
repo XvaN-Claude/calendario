@@ -13,7 +13,7 @@ Tudo o que identifica alguém fica no banco de dados e no armazenamento privado 
 | Pessoas | Nome, foto, destaque na capa e código do convite pessoal | Calendário e, se houver, conta |
 | Desejos | O que os festejados gostariam de ganhar, e quem escreveu | Festa e pessoa |
 | Envolvidos | Quem faz parte da festa, e se é festejado ou ajuda | Festa e pessoa |
-| Festas | Tipo, dia, mês, ano opcional e título | Calendário |
+| Festas | Tipo, dia, mês, ano opcional, título e se está escondida | Calendário |
 | Fotos da festa | Uma ou mais fotos daquela data | Festa |
 | Histórico de fotos | Foto anterior, quem trocou e quando | Pessoa ou festa, e conta |
 | Presentes | Ideia anotada e se já foi comprado | Conta e pessoa |
@@ -27,6 +27,7 @@ Tudo o que identifica alguém fica no banco de dados e no armazenamento privado 
 - Toda consulta informa o calendário, e o servidor confere se a pessoa participa dele.
 - As fotos não têm endereço público: passam sempre pelo servidor.
 - O histórico guarda as fotos antigas até o dono apagar a foto, a pessoa ou o calendário.
+- Festa escondida só é enviada pelo servidor a donos e envolvidos.
 - Pessoa cadastrada não precisa ter conta. Em cada calendário, uma conta se liga a uma pessoa só.
 - Apagar um calendário apaga tudo o que está ligado a ele.
 - Ideias de presente só vão para o banco quando a pessoa está logada, e só ela lê. Sem login, ficam no aparelho.
