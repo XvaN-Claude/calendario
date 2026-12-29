@@ -121,6 +121,18 @@ As situações são:
 - **É reversível:** o dono libera de novo quando quiser, e nada do histórico se perde
 - **Situação:** A fazer
 
+### R39: O convite pessoal liga a conta ao nome
+
+- **Está certo quando:** o dono toca em "Convidar" no nome de alguém e manda o link; a pessoa abre, entra na conta e já está ligada ao próprio nome, sem escolher nada nem esperar aprovação
+- **Vale uma vez só:** depois de usado, o link não liga mais ninguém, e o dono pode cancelar ou desfazer a ligação
+- **É diferente do link do calendário (R05):** aquele é para o grupo todo ver; este é de uma pessoa
+- **Situação:** A fazer
+
+### R40: O aniversariante monta a sua lista de desejos
+
+- **Está certo quando:** quem está ligado ao próprio nome escreve, muda e apaga os seus desejos, e quem vê o calendário vê a lista na ficha dele
+- **Situação:** A fazer
+
 ### R10: A pessoa pode ficar sem data
 
 - **Está certo quando:** ela aparece no grupo, fora do calendário, com o lembrete de que falta a data

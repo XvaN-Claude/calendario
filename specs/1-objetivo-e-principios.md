@@ -25,6 +25,7 @@ Valem para qualquer mudança. Um pedido que contrarie um deles precisa mudar o p
 6. **Nada depende só da cor:** forma, número ou texto sempre acompanha.
 7. **Serve para qualquer grupo:** nenhum texto, tema ou regra supõe que o grupo é uma família.
 8. **Festa:** visual alegre, pensado primeiro para o celular.
+9. **Poucos passos:** entre dois caminhos, vale o que pede menos passos de quem usa.
 
 ## Fica de fora, por enquanto
 

@@ -10,7 +10,8 @@ Tudo o que identifica alguém fica no banco de dados e no armazenamento privado 
 | Liberados | E-mails que podem criar calendário na fase de teste | |
 | Calendários | Nome, tipo, tema, fuso e link de convite | Conta de quem criou |
 | Participantes | Quem tem conta e participa de cada calendário e com qual papel | Conta e calendário |
-| Pessoas | Nome, foto, destaque na capa | Calendário |
+| Pessoas | Nome, foto, destaque na capa e código do convite pessoal | Calendário e, se houver, conta |
+| Desejos | O que a pessoa gostaria de ganhar | Pessoa |
 | Festas | Tipo, dia, mês, ano opcional e nome livre | Calendário e uma ou duas pessoas |
 | Fotos da festa | Uma ou mais fotos daquela data | Festa |
 | Histórico de fotos | Foto anterior, quem trocou e quando | Pessoa ou festa, e conta |

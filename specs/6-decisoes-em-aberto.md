@@ -8,6 +8,7 @@ Nenhuma impede começar o código.
 - [ ] Qual é o nome do produto?
 - [x] **O dono pode ter ajuda para cuidar do calendário?** Sim, compartilhando a permissão de dono com quem tem conta (M016).
 - [x] **Quem recebeu a permissão de dono pode apagar o calendário e tirar outros donos?** Não, só quem criou (M016).
+- [ ] Quem não tem conta, como uma criança, pode ter lista de desejos? (R40)
 - [ ] Quem está logado vê que outra pessoa já comprou o presente, menos o aniversariante? Por enquanto, cada um vê só a própria marca (R22).
 - [ ] Como é a capa de cada tipo? Proposta na demonstração: árvore para família, prédio para trabalho e balões para amigos.
 - [x] Onde o produto fica hospedado? Em servidor próprio, com Dokku (M009).
@@ -19,5 +20,4 @@ Nenhuma impede começar o código.
 Ainda não são regras. Servem para o projeto não fechar portas.
 
 - Quem entra com a sua conta ganha mais opções do que quem só abre o link.
-- O aniversariante monta a sua lista de desejos, e o grupo vê: "o amigo secreto de todos os dias, só que sem segredo".
 - Quando a página der erro, o responsável recebe um e-mail, e uma rotina diária lê esses avisos e prepara a correção para ele aprovar.

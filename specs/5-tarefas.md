@@ -22,6 +22,7 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 - [ ] T24: ideias de presente e "comprado" na conta de quem está logado (R22)
 - [ ] T25: troca de fotos por quem está logado, com histórico e proibição (R36 a R38)
 - [ ] T07: convite e participação (R05)
+- [ ] T26: convite pessoal e lista de desejos (R39, R40)
 - [ ] T08: testes de separação entre calendários (R04, R27)
 - [ ] T09: pedido de remoção e aviso de privacidade (R29)
 
