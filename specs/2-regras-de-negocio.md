@@ -36,7 +36,8 @@ As situações são:
 
 - **Está certo quando:** o dono escolhe outra pessoa, ela entra com a própria conta e passa a cuidar do calendário também
 - **Exige login:** sem entrar na conta, ninguém é dono, mesmo tendo o link do calendário
-- **Falta decidir:** se quem recebeu a permissão também pode apagar o calendário e tirar outros donos
+- **Quem recebeu pode:** cadastrar pessoas, fotos e datas, e convidar o grupo
+- **Só quem criou pode:** apagar o calendário e tirar outros donos
 - **Situação:** A fazer
 
 ### R02: O calendário tem um tipo
