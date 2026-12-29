@@ -266,3 +266,36 @@ test('R30: entrar com o Google leva à mesma conta e recusa resposta forjada', p
     assert.match(await new Pessoa().texto('/privacidade'), /só o e-mail/);
   } finally { google.close(); }
 });
+
+test('R50: o calendário vai e volta em um arquivo, tudo ou nada', pular, async () => {
+  const lia = new Pessoa(), rui = new Pessoa(), quem = email('copia');
+  await lia.entrar(quem);
+  await rui.entrar(email('curioso'));
+  php('bin/console', 'app:liberar', quem);
+  const criar = async (nome) => new URL((await lia.ir('/meus', { nome, tipo: 'amigos' })).headers.get('location'), base).pathname;
+  const trazer = async (cuidar, dados, p = lia) => {
+    const f = new FormData();
+    f.set('_token', 'csrf-token'); f.set('arquivo', new Blob([typeof dados === 'string' ? dados : JSON.stringify(dados)]), 'copia.json');
+    return (await p.ir(`${cuidar}/copia`, f)).status;
+  };
+  const [de, para] = [await criar('De'), await criar('Para')];
+  const png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+  const dados = { formato: 'calendario-de-aniversarios-1', tipo: 'familia', comemorativas: ['maes'], pessoas: [{ nome: 'Ana Inventada', destaque: true, foto: png }, { nome: 'Beto Inventado' }], festas: [{ tipo: 'aniversario', dia: 29, mes: 2, festejados: [0], ajudantes: [1] }, { tipo: 'casamento', dia: 10, mes: 5, ano: 2015, fim: '2030-01-01', festejados: [0, 1] }] };
+  for (const [ruim, recado] of [['oi', /não é uma cópia/], [{ ...dados, festas: [{ tipo: 'aniversario', dia: 31, mes: 2, festejados: [0] }] }, /data não existe/], [{ ...dados, festas: [{ tipo: 'aniversario', dia: 1, mes: 2, festejados: [9] }] }, /não está na lista/], [{ ...dados, pessoas: [{ nome: 'X', foto: 'eA==' }] }, /ler a foto de X/]]) {
+    await trazer(de, ruim);
+    const tela = await lia.texto(de);
+    assert.match(tela, recado);
+    assert.match(tela, /Já tem a lista em um arquivo/, 'nada entrou pela metade');
+  }
+  await trazer(de, dados);
+  const copia = await (await lia.ir(`${de}/copia`)).json();
+  assert.deepEqual(copia.pessoas.map((p) => [p.nome, p.destaque, !!p.foto]), [['Ana Inventada', true, true], ['Beto Inventado', false, false]]);
+  await trazer(para, copia);
+  const volta = await (await lia.ir(`${para}/copia`)).json();
+  assert.deepEqual(volta.festas, copia.festas, 'fica igual');
+  await trazer(para, copia);
+  assert.match(await lia.texto(para), /calendário vazio/);
+  assert.equal((await rui.ir(`${de}/copia`)).status, 404, 'R04: ninguém baixa o calendário do outro');
+  assert.equal(await trazer(de, dados, rui), 404);
+  for (const c of [de, para]) await lia.ir(`${c}/apagar`, { certeza: '1' });
+});

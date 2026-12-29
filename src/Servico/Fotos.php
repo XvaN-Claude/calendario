@@ -18,7 +18,12 @@ final class Fotos
 
     public function receber(Calendario $calendario, UploadedFile $arquivo): Foto
     {
-        return new Foto($calendario, $this->reduzir($arquivo->isValid() ? file_get_contents($arquivo->getPathname()) : ''));
+        return $this->nova($calendario, $arquivo->isValid() ? file_get_contents($arquivo->getPathname()) : '');
+    }
+
+    public function nova(Calendario $calendario, string $dados): Foto
+    {
+        return new Foto($calendario, $this->reduzir($dados));
     }
 
     /** Apaga as fotos que ninguém usa mais: apagar é apagar de verdade. */

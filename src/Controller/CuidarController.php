@@ -11,9 +11,11 @@ use App\Entity\Pessoa;
 use App\Entity\TipoCalendario;
 use App\Entity\TipoFesta;
 use App\Servico\Acesso;
+use App\Servico\Copia;
 use App\Servico\Fotos;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -209,6 +211,34 @@ final class CuidarController extends AbstractController
 
             return 'Ajustes guardados.';
         }, '#ajustes');
+    }
+
+    /** Leva o calendário inteiro para um arquivo (R50). */
+    #[Route('/copia', name: 'baixar_copia', methods: ['GET'])]
+    public function baixar(string $id, Copia $copia, #[CurrentUser] Conta $conta): Response
+    {
+        $calendario = $this->acesso->comoDono($id, $conta);
+
+        return $this->json($copia->baixar($calendario), headers: [
+            'Content-Disposition' => HeaderUtils::makeDisposition('attachment', 'calendario-'.date('Y-m-d').'.json'),
+            'Cache-Control' => 'private, no-store',
+        ]);
+    }
+
+    #[Route('/copia', name: 'trazer_copia', methods: ['POST'])]
+    #[IsCsrfTokenValid('app')]
+    public function trazer(string $id, Request $request, Copia $copia, #[CurrentUser] Conta $conta): Response
+    {
+        $calendario = $this->acesso->comoDono($id, $conta);
+
+        return $this->fazer($calendario, function () use ($calendario, $request, $copia) {
+            $arquivo = $request->files->get('arquivo');
+            if (!$arquivo?->isValid()) {
+                throw new \DomainException('Escolha o arquivo da cópia. Ele pode ter até 12 MB.');
+            }
+
+            return $copia->trazer($calendario, file_get_contents($arquivo->getPathname())).' pessoas entraram no calendário. Confira os nomes e as datas.';
+        }, '#pessoas');
     }
 
     #[Route('/link', name: 'trocar_link', methods: ['POST'])]

@@ -28,7 +28,7 @@ dokku domains:set "$app" "$endereco"
 dokku postgres:exists "$banco" >/dev/null 2>&1 || dokku postgres:create "$banco"
 [ -n "$(dokku config:get "$app" DATABASE_URL 2>/dev/null || true)" ] \
   || dokku postgres:link "$banco" "$app" --no-restart >/dev/null
-# Fotos de celular passam do limite padrão do servidor
+# Fotos e cópias de calendário passam do limite padrão de 1 MB
 dokku nginx:set "$app" client-max-body-size 15m >/dev/null
 dokku git:sync --build "$app" "$origem" main
 

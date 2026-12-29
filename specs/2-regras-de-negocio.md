@@ -63,6 +63,13 @@ As situações são:
 - **Quem abre o link já logado** passa a ver o calendário em "Meus calendários". Se o dono trocar o link, precisa receber o novo, a não ser que tenha entrado pelo convite pessoal (R39)
 - **Situação:** No ar
 
+### R50: O calendário vai e volta em um arquivo
+
+- **Está certo quando:** o dono baixa um arquivo com pessoas, fotos e datas, e traz esse arquivo para um calendário vazio, que fica igual
+- **Tudo ou nada:** se algo no arquivo estiver errado, a página diz o que é, e nada entra
+- **Não vai no arquivo:** contas, convites, desejos, presentes e favoritos
+- **Situação:** Espera aprovação. O código está pronto em um ramo à parte
+
 ### R06: O dono apaga o calendário
 
 - **Está certo quando:** depois de confirmar, pessoas, fotos, datas e avisos deixam de existir no banco

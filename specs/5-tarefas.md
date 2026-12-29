@@ -47,6 +47,7 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 - [x] T13: publicar no Dokku, com HTTPS, em um endereço de teste
 - [x] T22: cópia de segurança diária do banco e das fotos, no servidor
 - [ ] T36: levar a cópia de segurança para fora do servidor
+- [ ] T37: baixar e trazer o calendário em um arquivo (R50)
 - [ ] T14: criar o primeiro calendário real pela tela do dono, sem passar pelo repositório
 - [ ] T15: testar em um Android e em um iPhone reais (R23 a R26)
 - [ ] T16: abrir para todos, desligando a R31

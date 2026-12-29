@@ -27,6 +27,9 @@
     {{ campo.foto('Foto (opcional)') }}
     <button class="botao">Adicionar</button>
   </form>
+  {% if not pessoas %}<details><summary>Já tem a lista em um arquivo deste site?</summary>
+    <form method="post" action="{{ path('trazer_copia', rota) }}" enctype="multipart/form-data">{{ campo.token() }}<label>Arquivo da cópia<input type="file" name="arquivo" accept=".json,application/json" required></label><button class="botao">Trazer pessoas e datas</button></form>
+  </details>{% endif %}
   {% if pessoas and not eu %}<p class="recado-aviso">Qual dessas pessoas é você? Abra o seu nome e toque em “Sou eu”. Assim você monta a sua lista de desejos.</p>{% endif %}
   {% if pessoas %}<ul class="linhas">
   {% for p in pessoas %}
@@ -101,6 +104,7 @@
     <fieldset><legend>Mostrar também</legend><div class="escolhas">{% for v, n in {maes: 'Dia das Mães', pais: 'Dia dos Pais'} %}<label><input type="checkbox" name="comemorativas[]" value="{{ v }}"{{ v in calendario.comemorativas ? ' checked' }}>{{ n }}</label>{% endfor %}</div></fieldset>
     <button class="botao">Guardar</button>
   </form>
+  {% if pessoas %}<details><summary>Baixar uma cópia</summary><p>Um arquivo com nomes, fotos e datas, que você guarda ou leva para outro calendário. Convites, desejos e presentes não vão junto.</p><p><a class="leve" href="{{ path('baixar_copia', rota) }}" download>Baixar</a></p></details>{% endif %}
   {% if criador %}<details><summary>Apagar este calendário</summary>
     <form method="post" action="{{ path('calendario_apagar', rota) }}">{{ campo.token() }}<p>Pessoas, fotos e datas são apagadas de verdade, e não dá para desfazer.</p><label class="ok"><input type="checkbox" name="certeza" value="1" required>Tenho certeza</label><button class="perigo">Apagar tudo</button></form>
   </details>{% endif %}
