@@ -11,6 +11,7 @@ Nenhuma impede começar o código.
 - [x] **Quem não tem conta, como uma criança, pode ter lista de desejos?** Sim, outro envolvido na festa preenche (M021).
 - [x] **Uma conta pode responder por duas pessoas, trocando de perfil?** Não, uma conta é uma pessoa só (M021).
 - [x] **O grupo vê que alguém já comprou o presente?** Sim, menos os envolvidos na festa (M024).
+- [ ] O que acontece com uma festa quando a vida muda, como em uma separação ou uma morte?
 - [ ] Como é a capa de cada tipo? Proposta na demonstração: árvore para família, prédio para trabalho e balões para amigos.
 - [x] Onde o produto fica hospedado? Em servidor próprio, com Dokku (M009).
 - [ ] Será sempre grátis?

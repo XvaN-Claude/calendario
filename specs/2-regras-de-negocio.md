@@ -220,6 +220,12 @@ As situações são:
 - **Está certo quando:** a semana começa no domingo, os dias batem com o calendário oficial, dá para escolher entre este ano e o próximo e, em dezembro, o próximo já abre primeiro
 - **Situação:** Na demonstração
 
+### R47: O calendário é um só e se repete todo ano
+
+- **Está certo quando:** o dono cadastra cada data uma vez, e ela aparece em todos os anos, no dia da semana certo, sem criar nem copiar calendário na virada
+- **O nome não leva ano:** o calendário se chama, por exemplo, "Turma da Praça", e o ano é só o que está na tela
+- **Situação:** Na demonstração, a repetição das datas
+
 ### R18: A foto fica no dia da festa
 
 - **Está certo quando:** aniversário é foto redonda, os outros tipos são foto quadrada, e a legenda explica isso
