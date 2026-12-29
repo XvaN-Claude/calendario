@@ -148,6 +148,13 @@ As situações são:
 - **Uma conta, uma pessoa:** em cada calendário, a conta representa só uma pessoa, e não existe troca de perfil. Quem cuida da festa de um filho entra como envolvido, sendo ele mesmo
 - **Situação:** A fazer
 
+### R44: O envolvido tira fotos do ar, mas não exclui
+
+- **Está certo quando:** o envolvido com login tira uma foto da festa, e ela some da página na hora, para todos
+- **Não é exclusão:** a foto vai para o histórico (R37), e o dono pode colocar de volta. Excluir de vez é só com o dono
+- **Vale mesmo com a troca proibida (R38):** a proibição impede colocar foto nova, e não impede o envolvido de tirar
+- **Situação:** A fazer
+
 ### R43: O envolvido pode esconder a festa
 
 - **Está certo quando:** um envolvido com login esconde a festa, sem precisar explicar o motivo, e ela some para todos: do calendário, das próximas festas, da mensagem do mês e dos avisos
