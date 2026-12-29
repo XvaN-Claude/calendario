@@ -26,6 +26,12 @@ As situações são:
 - **Está certo quando:** alguém que nunca usou cria a conta, dá um nome ao calendário e cadastra o primeiro aniversário sem ajuda
 - **Situação:** A fazer
 
+### R33: O dono é quem cria o calendário
+
+- **Está certo quando:** quem cria vira dono na hora, sem precisar pedir nem configurar nada, e só ele vê as opções de cuidar daquele calendário
+- **Vale por calendário:** a mesma pessoa pode ser dona de um e só participar de outro
+- **Situação:** A fazer
+
 ### R02: O calendário tem um tipo
 
 - **Está certo quando:** o dono escolhe família, trabalho, amigos ou outro, e a escolha muda só a capa, os textos e as sugestões

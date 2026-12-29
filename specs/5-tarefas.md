@@ -17,7 +17,7 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 - [ ] T17: entrar com o Google (R30)
 - [ ] T18, responsável: cadastrar o produto no Google e guardar a chave na configuração do Dokku (R30)
 - [ ] T19: liberar quem pode criar calendário (R31)
-- [ ] T05: criar, trocar e apagar calendário (R01 a R03, R06)
+- [ ] T05: criar, trocar e apagar calendário (R01 a R03, R06, R33)
 - [ ] T06: cadastro de pessoas, festas e fotos (R07 a R12)
 - [ ] T07: convite e participação (R05)
 - [ ] T08: testes de separação entre calendários (R04, R27)

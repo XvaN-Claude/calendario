@@ -4,6 +4,7 @@ Cada mudança ganha um número, da mais nova para a mais antiga. Quem pede não 
 
 | Nº | Data | O que mudou | Afeta | Situação |
 | --- | --- | --- | --- | --- |
+| M015 | 29/12/2026 | O dono é quem cria o calendário | R33 nova; T05 | Aprovada |
 | M014 | 29/12/2026 | Erros da página avisados por e-mail e uma rotina diária para preparar correções ficam como ideia, para depois da publicação | Decisões em aberto | Concluída |
 | M013 | 29/12/2026 | O repositório não guarda nada sobre o servidor, e ganha um passo a passo para qualquer pessoa instalar no próprio Dokku | R28; Publicação | Concluída |
 | M012 | 29/12/2026 | Banco PostgreSQL com as primeiras tabelas; a tela segue em JavaScript simples, sem React por enquanto | T02; Dados; Plano técnico | Em construção |
