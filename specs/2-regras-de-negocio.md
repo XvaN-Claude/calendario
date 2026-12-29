@@ -183,9 +183,9 @@ As situações são:
 - **Está certo quando:** ela aparece no grupo, fora do calendário, com o lembrete de que falta a data
 - **Situação:** Na demonstração
 
-### R11: O ano de nascimento é opcional
+### R11: Com o ano, a página conta os anos
 
-- **Está certo quando:** só o dia e o mês são obrigatórios, e a idade não aparece se o ano não foi informado
+- **Está certo quando:** só o dia e o mês são obrigatórios; com o ano, a festa mostra a conta, como "faz 40 anos" ou "10 anos de casados"; sem o ano, diz só que é o aniversário, e nenhuma idade aparece
 - **Situação:** A fazer
 
 ### R12: O calendário pode ter datas comemorativas
@@ -229,7 +229,7 @@ As situações são:
 ### R48: A festa pode ter início e fim
 
 - **Está certo quando:** com um fim informado, a festa aparece até essa data e depois para de aparecer e de avisar; os anos anteriores ficam como estavam, com as fotos
-- **O início vem preenchido com o dia do cadastro:** a festa não aparece antes dele, e o dono muda se quiser. Não é o ano de nascimento ou do casamento, que é outro campo e continua opcional (R11)
+- **O início é a própria data da festa:** com o ano informado (R11), ela vale desde aquele ano. Sem o ano, vale desde o ano em que foi cadastrada, de janeiro a dezembro. Não existe outro campo para preencher
 - **O fim é opcional:** sem fim, a festa se repete todo ano. Para ela voltar, basta o dono tirar o fim
 - **Apagar é outra coisa:** serve para cadastro errado, e tira a festa de todos os anos
 - **As pessoas ficam:** pôr fim em um casamento não mexe no aniversário de ninguém
