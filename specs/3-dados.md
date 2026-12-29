@@ -6,7 +6,7 @@ Tudo o que identifica alguém fica no banco de dados e no armazenamento privado 
 
 | Tabela | O que tem | Ligada a |
 | --- | --- | --- |
-| Contas | E-mail e nome de quem entra | |
+| Contas | E-mail e nome de quem entra, e se usa o Google ou o código | |
 | Calendários | Nome, tipo, tema, fuso e link de convite | Conta do dono |
 | Participantes | Quem participa de cada calendário e com qual papel | Conta e calendário |
 | Pessoas | Nome, foto, destaque na capa | Calendário |

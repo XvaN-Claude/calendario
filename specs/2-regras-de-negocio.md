@@ -41,6 +41,12 @@ As situações são:
 - **Está certo quando:** depois de confirmar, pessoas, fotos, datas e avisos deixam de existir no banco
 - **Situação:** A fazer
 
+### R30: A pessoa pode entrar com o Google
+
+- **Está certo quando:** a tela oferece "Entrar com o Google" e "Receber código por e-mail", as duas levam à mesma conta quando o e-mail é o mesmo, e ninguém é obrigado a ter conta do Google
+- **Do Google, só usamos:** nome e e-mail
+- **Situação:** A fazer
+
 ## Pessoas e festas
 
 ### R07: O dono cuida das pessoas pelo celular

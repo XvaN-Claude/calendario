@@ -10,7 +10,9 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 
 ## 2. Cada um cria o seu
 
-- [ ] T04: conta e entrada (R01)
+- [ ] T04: conta e entrada, com código por e-mail (R01, R30)
+- [ ] T17: entrar com o Google (R30)
+- [ ] T18, responsável: cadastrar o produto no Google e guardar a chave no cofre da Cloudflare (R30)
 - [ ] T05: criar, trocar e apagar calendário (R01 a R03, R06)
 - [ ] T06: cadastro de pessoas, festas e fotos (R07 a R12)
 - [ ] T07: convite e participação (R05)
