@@ -9,4 +9,4 @@ As três primeiras mudam o que será construído. As outras podem esperar.
 - [ ] O dono pode nomear ajudantes para cadastrar pessoas?
 - [ ] Como é a capa de cada tipo? A árvore combina com família; trabalho e amigos precisam de um desenho próprio.
 - [ ] Será sempre grátis?
-- [ ] O repositório será público ou privado?
+- [x] O repositório será público ou privado? **Público**, porque não guarda dado pessoal.
