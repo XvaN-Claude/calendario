@@ -39,7 +39,7 @@ As situações são:
 - **Exige login:** sem entrar na conta, ninguém é dono, mesmo tendo o link do calendário
 - **Quem recebeu pode:** cadastrar pessoas, fotos e datas, e convidar o grupo
 - **Só quem criou pode:** apagar o calendário e tirar outros donos
-- **Situação:** No ar
+- **Situação:** Pronta
 
 ### R02: O calendário tem um tipo
 
@@ -129,13 +129,13 @@ As situações são:
 - **O próprio dono não precisa de convite:** toca em "Sou eu" no seu nome
 - **Vale uma vez só:** depois de usado, o link não liga mais ninguém, e o dono pode cancelar ou desfazer a ligação
 - **É diferente do link do calendário (R05):** aquele é para o grupo todo ver; este é de uma pessoa
-- **Situação:** No ar
+- **Situação:** Pronta
 
 ### R40: Os envolvidos montam a lista de desejos da festa
 
 - **Está certo quando:** cada festa tem a sua lista; só os envolvidos (R41), com login, escrevem, mudam e apagam desejos; e quem vê o calendário vê a lista ao abrir a festa
 - **Quem não tem conta:** a lista é preenchida por outro envolvido, como o pai ou a mãe de uma criança
-- **Situação:** No ar
+- **Situação:** Pronta
 
 ### R46: O desejo vem do link da loja ou é preenchido à mão
 
@@ -143,7 +143,7 @@ As situações são:
 - **Se a loja não informar algo, ou a pessoa preferir:** ela preenche o nome, a foto e o preço à mão. Só o nome é obrigatório
 - **O preço traz o dia:** aparece como "R$ 120,00 em 29/12/2026", porque a loja pode mudar o valor depois
 - **O link fica no desejo:** quem vai comprar toca e abre a loja
-- **Situação:** No ar, falta conferir com lojas reais
+- **Situação:** Pronta, falta conferir com lojas reais
 
 ### R45: O grupo vê o que já foi comprado, e os envolvidos não
 
@@ -151,7 +151,7 @@ As situações são:
 - **Para a surpresa não vazar:** só vê a marca quem está logado e ligado ao próprio nome (R39). Sem login, ou com uma conta que o calendário ainda não sabe de quem é, a marca não aparece
 - **Quem comprou:** a marca não diz o nome, e só quem marcou pode desmarcar
 - **As anotações pessoais (R22) continuam só de quem anotou**
-- **Situação:** No ar
+- **Situação:** Pronta
 
 ### R41: Cada festa tem título, quem faz a festa e os envolvidos
 
@@ -165,7 +165,7 @@ As situações são:
 
 - **Está certo quando:** o dono cadastra todo mundo como pessoa, mesmo quem nunca vai entrar, e o convite pessoal (R39) liga uma conta a uma pessoa
 - **Uma conta, uma pessoa:** em cada calendário, a conta representa só uma pessoa, e não existe troca de perfil. Quem cuida da festa de um filho entra como envolvido, sendo ele mesmo
-- **Situação:** No ar
+- **Situação:** Pronta
 
 ### R44: O envolvido tira fotos do ar, mas não exclui
 
@@ -179,7 +179,7 @@ As situações são:
 - **Está certo quando:** um envolvido com login esconde a festa, sem precisar explicar o motivo, e ela some para todos: do calendário, das próximas festas, da mensagem do mês e dos avisos
 - **Continuam vendo:** os donos e os envolvidos com login, com a indicação escrita "Escondida"
 - **Esconder não apaga:** um envolvido ou um dono pode mostrar de novo, com fotos e desejos como estavam. Apagar é só com o dono
-- **Situação:** No ar
+- **Situação:** Pronta
 
 ### R10: A pessoa pode ficar sem data
 
@@ -232,7 +232,7 @@ As situações são:
 - **Está certo quando:** a página abre nas próximas festas e no mês em que estamos; setas levam ao mês anterior e ao seguinte, passando de um ano para o outro sem limite; e um toque volta para hoje
 - **O ano inteiro também aparece:** um botão mostra os 12 meses de uma vez, e as setas passam a andar de ano em ano
 - **Datas certas:** a semana começa no domingo, e os dias batem com o calendário oficial
-- **Situação:** No ar
+- **Situação:** Pronta
 
 ### R47: O calendário é um só e se repete todo ano
 

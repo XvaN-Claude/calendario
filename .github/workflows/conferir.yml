@@ -33,6 +33,7 @@ jobs:
           grep -q "amigo secreto de todos os dias" pagina.html || { docker logs teste; exit 1; }
           for a in estilo.css pagina.js cuidar.js exemplos/familia.json; do curl -fsS -o /dev/null "localhost:5000/$a"; done
           test "$(curl -s -o /dev/null -w '%{http_code}' localhost:5000/nao-existe)" = 404
+          curl -s localhost:5000/nao-existe | grep -q 'Não achamos esta página'
           curl -sI localhost:5000/pagina.js | grep -qi 'cache-control: no-cache'
       - name: Entrar pela imagem, por HTTPS, com o código tirado no servidor
         run: node testes/imagem.mjs 5000 docker exec teste php bin/console app:codigo || { docker logs teste | tail -20; exit 1; }

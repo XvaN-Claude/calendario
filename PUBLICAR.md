@@ -65,7 +65,7 @@ Quando quiser abrir a criação para todos: `dokku config:set calendario CRIACAO
 
 ## 6. Daí em diante
 
-A cada 5 minutos, o servidor confere este repositório e só publica quando algo mudou. Para desligar, apague `/etc/cron.d/calendario`.
+A cada 5 minutos, o servidor confere este repositório e só publica quando algo mudou. O resultado da última conferência fica em `/var/log/calendario-publicar.log`. Para publicar na hora, rode o script de novo. Para desligar, apague `/etc/cron.d/calendario`.
 
 As mudanças no formato do banco são aplicadas antes de cada versão entrar no ar. Se a versão nova não responder, o Dokku mantém a anterior no ar.
 

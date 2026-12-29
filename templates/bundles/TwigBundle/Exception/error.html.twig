@@ -1,0 +1,26 @@
+{% set sumiu = status_code in [403, 404] %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>{{ sumiu ? 'Página não encontrada' : 'Algo deu errado' }}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header class="barra"><a class="marca" href="/">Calendário de aniversários</a></header>
+<main class="folha"><section class="cartaz estreito">
+{% if sumiu %}
+  <h1>Não achamos esta página</h1>
+  <p>Se você veio por um link de calendário, ele pode ter sido trocado. Peça o novo a quem cuida do calendário.</p>
+{% else %}
+  <h1>Algo deu errado aqui</h1>
+  <p>O problema é nosso. Espere um minuto e tente de novo.</p>
+{% endif %}
+  <div class="acoes"><a class="botao" href="/">Ir para o início</a></div>
+</section></main>
+</body>
+</html>

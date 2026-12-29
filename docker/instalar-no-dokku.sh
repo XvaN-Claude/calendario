@@ -9,6 +9,7 @@ app=calendario
 banco=calendario-banco
 origem=https://github.com/XvaN-Claude/calendario.git
 agenda="${AGENDA:-/etc/cron.d/calendario}"
+registro=/var/log/calendario-publicar.log
 
 [ "$(id -u)" = 0 ] || { echo "Rode como administrador (root)."; exit 1; }
 command -v dokku >/dev/null || { echo "O Dokku não foi encontrado neste servidor."; exit 1; }
@@ -29,7 +30,8 @@ dokku postgres:exists "$banco" >/dev/null 2>&1 || dokku postgres:create "$banco"
   || dokku postgres:link "$banco" "$app" --no-restart >/dev/null
 dokku git:sync --build "$app" "$origem" main
 
-echo "*/5 * * * * root PATH=/usr/local/bin:/usr/bin:/bin dokku git:sync --build-if-changes $app $origem main >/dev/null 2>&1" > "$agenda"
+echo "*/5 * * * * root PATH=/usr/local/bin:/usr/bin:/bin dokku git:sync --build-if-changes $app $origem main >$registro 2>&1" > "$agenda"
+chmod 644 "$agenda"
 echo "Publicação automática ligada: o servidor confere o GitHub a cada 5 minutos."
 
 # Cópia diária do banco, com as fotos, guardada por 14 dias. Só troca a do dia se a nova saiu inteira.
