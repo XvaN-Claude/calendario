@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test testes/*.test.js",
+    "test": "node --test --test-concurrency=1 testes/*.test.js",
     "ver": "php -d variables_order=EGPCS -S localhost:8000 -t public"
   }
 }
