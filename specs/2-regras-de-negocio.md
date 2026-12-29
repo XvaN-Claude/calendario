@@ -41,6 +41,12 @@ As situações são:
 - **Está certo quando:** depois de confirmar, pessoas, fotos, datas e avisos deixam de existir no banco
 - **Situação:** A fazer
 
+### R31: No começo, só cria calendário quem foi convidado
+
+- **Está certo quando:** o responsável pelo produto libera um e-mail, e só quem foi liberado vê a opção de criar; os outros leem que o produto ainda está em teste
+- **Para abrir a todos:** basta o responsável desligar esta regra, sem mexer em código
+- **Situação:** A fazer
+
 ### R30: A pessoa pode entrar com o Google
 
 - **Está certo quando:** a tela oferece "Entrar com o Google" e "Receber código por e-mail", as duas levam à mesma conta quando o e-mail é o mesmo, e ninguém é obrigado a ter conta do Google

@@ -1,8 +1,8 @@
 # Decisões em aberto
 
-A primeira e a terceira mudam o que será construído. As outras podem esperar.
+A terceira muda o que será construído. As outras podem esperar.
 
-- [ ] **Quem pode criar calendário?** Qualquer pessoa na internet, ou só quem for convidado no começo? Proposta: começar por convite e abrir depois.
+- [x] **Quem pode criar calendário?** No começo, só quem for convidado; depois abre para todos (M005).
 - [x] **Como o dono entra?** Com o Google, se quiser, ou com um código por e-mail (M004).
 - [ ] **O participante precisa de conta?** Proposta: não; basta o link do convite.
 - [ ] Qual é o nome do produto?
