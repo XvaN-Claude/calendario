@@ -134,6 +134,14 @@ As situações são:
 - **Quem não tem conta:** a lista é preenchida por outro envolvido, como o pai ou a mãe de uma criança
 - **Situação:** A fazer
 
+### R45: O grupo vê o que já foi comprado, e os envolvidos não
+
+- **Está certo quando:** alguém marca um desejo da lista como comprado; quem não é envolvido na festa vê "Já comprado" naquele desejo, e nenhum envolvido vê, nem percebe diferença na lista
+- **Para a surpresa não vazar:** só vê a marca quem está logado e ligado ao próprio nome (R39). Sem login, ou com uma conta que o calendário ainda não sabe de quem é, a marca não aparece
+- **Quem comprou:** a marca não diz o nome, e só quem marcou pode desmarcar
+- **As anotações pessoais (R22) continuam só de quem anotou**
+- **Situação:** A fazer
+
 ### R41: Cada festa tem título, quem faz a festa e os envolvidos
 
 - **Está certo quando:** ao criar a festa, o dono marca quem é festejado e, se quiser, mais alguém envolvido, inclusive ele mesmo
