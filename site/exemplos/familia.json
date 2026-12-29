@@ -1,0 +1,41 @@
+{
+  "id": "exemplo-familia",
+  "nome": "Família Jacarandá",
+  "tipo": "familia",
+  "destaque": { "pessoas": ["dalva", "benedito"], "texto": "onde tudo começou" },
+  "comemorativas": ["maes", "pais"],
+  "mensagens": { "1": "Ano novo, mesa cheia.", "6": "Mês de fogueira e canjica.", "12": "Quem chega por último lava a louça." },
+  "pessoas": [
+    { "id": "dalva", "nome": "Dalva", "desenho": 33 },
+    { "id": "benedito", "nome": "Benedito", "desenho": 9 },
+    { "id": "aurora", "nome": "Aurora", "desenho": 22 },
+    { "id": "cecilia", "nome": "Cecília", "desenho": 5 },
+    { "id": "eurico", "nome": "Eurico", "desenho": 29 },
+    { "id": "flora", "nome": "Flora", "desenho": 7 },
+    { "id": "gaspar", "nome": "Gaspar", "desenho": 11 },
+    { "id": "iolanda", "nome": "Iolanda", "desenho": 15 },
+    { "id": "jandira", "nome": "Jandira", "desenho": 42 },
+    { "id": "leopoldo", "nome": "Leopoldo", "desenho": 16 },
+    { "id": "malu", "nome": "Malu", "desenho": 38 },
+    { "id": "nestor", "nome": "Nestor", "desenho": 21 },
+    { "id": "olivia", "nome": "Olívia", "desenho": 47 },
+    { "id": "zeca", "nome": "Zeca", "desenho": 31 }
+  ],
+  "festas": [
+    { "tipo": "aniversario", "dia": 4, "mes": 1, "pessoas": ["malu"], "ano": 2018 },
+    { "tipo": "aniversario", "dia": 19, "mes": 1, "pessoas": ["gaspar"] },
+    { "tipo": "casamento", "dia": 8, "mes": 2, "pessoas": ["dalva", "benedito"] },
+    { "tipo": "aniversario", "dia": 29, "mes": 2, "pessoas": ["flora"] },
+    { "tipo": "aniversario", "dia": 15, "mes": 3, "pessoas": ["benedito"] },
+    { "tipo": "aniversario", "dia": 2, "mes": 5, "pessoas": ["iolanda"] },
+    { "tipo": "aniversario", "dia": 24, "mes": 6, "pessoas": ["zeca"] },
+    { "tipo": "aniversario", "dia": 24, "mes": 6, "pessoas": ["olivia"] },
+    { "tipo": "casamento", "dia": 12, "mes": 7, "pessoas": ["aurora", "eurico"] },
+    { "tipo": "aniversario", "dia": 30, "mes": 7, "pessoas": ["leopoldo"] },
+    { "tipo": "aniversario", "dia": 17, "mes": 8, "pessoas": ["aurora"] },
+    { "tipo": "aniversario", "dia": 5, "mes": 9, "pessoas": ["dalva"] },
+    { "tipo": "aniversario", "dia": 21, "mes": 10, "pessoas": ["eurico"] },
+    { "tipo": "aniversario", "dia": 11, "mes": 11, "pessoas": ["jandira"] },
+    { "tipo": "aniversario", "dia": 13, "mes": 12, "pessoas": ["cecilia"] }
+  ]
+}

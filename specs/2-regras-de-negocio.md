@@ -4,10 +4,20 @@ Cada regra tem um número, o critério que diz quando está certa e a situação
 
 As situações são:
 
-- **Testada no protótipo:** já funcionou em uma versão de teste, com um calendário só. Falta refazer para servir a qualquer grupo.
+- **Na demonstração:** funciona nos exemplos, com pessoas inventadas e sem banco de dados.
 - **A fazer:** ainda não existe.
+- **Concluída:** é uma regra do projeto, e já está valendo.
 - **No ar:** funciona na versão publicada.
 - **Retirada:** deixou de valer. O número não é usado de novo.
+
+## Página inicial
+
+### R32: A entrada do produto é uma propaganda
+
+- **Está certo quando:** quem chega entende em poucos segundos o que é, por que usar isto e não uma agenda comum, e abre um exemplo com um toque
+- **É honesta:** o que ainda não funciona aparece marcado como "Em breve"
+- **Acompanha as regras:** quando uma regra muda o que o produto oferece, a propaganda muda junto
+- **Situação:** Na demonstração
 
 ## Conta e calendários
 
@@ -74,7 +84,7 @@ As situações são:
 ### R10: A pessoa pode ficar sem data
 
 - **Está certo quando:** ela aparece no grupo, fora do calendário, com o lembrete de que falta a data
-- **Situação:** Testada no protótipo
+- **Situação:** Na demonstração
 
 ### R11: O ano de nascimento é opcional
 
@@ -91,37 +101,37 @@ As situações são:
 ### R13: A capa apresenta o grupo
 
 - **Está certo quando:** mostra o nome do calendário, o rosto das pessoas e, se o dono quiser, alguém em destaque
-- **Situação:** Testada no protótipo
+- **Situação:** Na demonstração
 
 ### R14: O topo diz qual é a próxima festa
 
 - **Está certo quando:** traz o nome e quantos dias faltam
-- **Situação:** Testada no protótipo
+- **Situação:** Na demonstração
 
 ### R15: A página lista as próximas festas
 
 - **Está certo quando:** aparecem as seis seguintes, da mais próxima para a mais distante
-- **Situação:** Testada no protótipo
+- **Situação:** Na demonstração
 
 ### R16: O que está perto ganha destaque
 
 - **Está certo quando:** com 7 dias ou menos, o cartão muda e diz "Hora do presente"; no dia, "Mande os parabéns"
-- **Situação:** Testada no protótipo
+- **Situação:** Na demonstração
 
 ### R17: O calendário mostra os 12 meses do ano
 
-- **Está certo quando:** a semana começa no domingo, os dias batem com o calendário oficial e, em 1º de janeiro, o ano novo aparece sozinho
-- **Situação:** A fazer
+- **Está certo quando:** a semana começa no domingo, os dias batem com o calendário oficial, dá para escolher entre este ano e o próximo e, em dezembro, o próximo já abre primeiro
+- **Situação:** Na demonstração
 
 ### R18: A foto fica no dia da festa
 
 - **Está certo quando:** aniversário é foto redonda, os outros tipos são foto quadrada, e a legenda explica isso
-- **Situação:** Testada no protótipo
+- **Situação:** Na demonstração
 
 ### R19: Festas no mesmo dia ficam juntas
 
 - **Está certo quando:** o dia mostra "+1" ou "+2", e a ficha abre todas as pessoas
-- **Situação:** Testada no protótipo
+- **Situação:** Na demonstração
 
 ### R20: Cada mês traz os nomes e, se o dono quiser, uma mensagem
 
@@ -131,12 +141,12 @@ As situações são:
 ### R21: Tocar em alguém abre a ficha
 
 - **Está certo quando:** mostra foto, nome, tipo de festa, dia da semana e quantos dias faltam
-- **Situação:** Testada no protótipo
+- **Situação:** Na demonstração
 
 ### R22: Cada participante anota ideias de presente
 
 - **Está certo quando:** a anotação e a marca "Presente comprado" são de uma pessoa só e ficam no aparelho de quem anotou
-- **Situação:** A fazer
+- **Situação:** Na demonstração
 
 ## Avisos
 
@@ -170,7 +180,7 @@ As situações são:
 ### R28: O projeto não guarda dados reais
 
 - **Está certo quando:** uma verificação automática não encontra foto nem dado pessoal nos arquivos, e todo exemplo usa pessoas inventadas
-- **Situação:** A fazer
+- **Situação:** Concluída, com verificação automática a cada teste
 
 ### R29: Quem foi cadastrado pode pedir para sair
 

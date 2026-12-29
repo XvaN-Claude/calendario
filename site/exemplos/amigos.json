@@ -1,0 +1,28 @@
+{
+  "id": "exemplo-amigos",
+  "nome": "Turma da Praça",
+  "tipo": "amigos",
+  "destaque": null,
+  "comemorativas": [],
+  "mensagens": {},
+  "pessoas": [
+    { "id": "nina", "nome": "Nina", "desenho": 2 },
+    { "id": "otto", "nome": "Otto", "desenho": 36 },
+    { "id": "pilar", "nome": "Pilar", "desenho": 40 },
+    { "id": "raul", "nome": "Raul", "desenho": 24 },
+    { "id": "sonia", "nome": "Sônia", "desenho": 48 },
+    { "id": "tadeu", "nome": "Tadeu", "desenho": 26 },
+    { "id": "ursula", "nome": "Úrsula" },
+    { "id": "xisto", "nome": "Xisto", "desenho": 44 }
+  ],
+  "festas": [
+    { "tipo": "aniversario", "dia": 5, "mes": 1, "pessoas": ["otto"] },
+    { "tipo": "aniversario", "dia": 20, "mes": 2, "pessoas": ["nina"] },
+    { "tipo": "aniversario", "dia": 7, "mes": 4, "pessoas": ["raul"] },
+    { "tipo": "outra", "nome": "Dia em que a turma se conheceu", "dia": 16, "mes": 6, "ano": 2009, "pessoas": ["nina", "raul"] },
+    { "tipo": "aniversario", "dia": 1, "mes": 8, "pessoas": ["pilar"] },
+    { "tipo": "aniversario", "dia": 19, "mes": 9, "pessoas": ["tadeu"] },
+    { "tipo": "aniversario", "dia": 31, "mes": 10, "pessoas": ["xisto"] },
+    { "tipo": "aniversario", "dia": 28, "mes": 12, "pessoas": ["sonia"] }
+  ]
+}

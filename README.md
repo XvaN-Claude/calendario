@@ -2,7 +2,7 @@
 
 Página em que qualquer pessoa cria o calendário do seu grupo, seja família, trabalho ou amigos, e todos recebem um aviso uma semana antes e no dia.
 
-**Situação:** regras em aprovação. O código começa depois.
+**Situação:** a propaganda e os exemplos funcionam, com pessoas inventadas. Criar calendário, entrar e receber avisos ainda não.
 
 ## Onde está cada coisa
 
@@ -14,6 +14,7 @@ Página em que qualquer pessoa cria o calendário do seu grupo, seja família, t
 | Como funciona por dentro | [Plano técnico](specs/4-plano-tecnico.md) |
 | O que falta fazer | [Tarefas](specs/5-tarefas.md) |
 | O que ainda precisa ser decidido | [Decisões em aberto](specs/6-decisoes-em-aberto.md) |
+| O código da página | [site](site) |
 | O que já mudou e quando | [Mudanças](MUDANCAS.md) |
 
 ## Como mudar alguma coisa
@@ -29,3 +30,7 @@ A regra muda primeiro, o código depois.
 ## Dados pessoais
 
 Este repositório não guarda nome, foto nem data de pessoas reais. Tudo isso fica no banco de dados. Exemplos e testes usam pessoas inventadas.
+
+## Ver no computador
+
+Com Node.js e Python instalados: `npm run ver` e abra `http://localhost:8000`. Para rodar os testes, `npm test`.

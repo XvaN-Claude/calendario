@@ -4,15 +4,17 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 
 ## 1. Base genérica
 
-- [ ] T01: página do calendário para qualquer grupo, com um grupo inventado de exemplo (R10, R13 a R22)
+- [x] T01: página do calendário para qualquer grupo, com um grupo inventado de exemplo (R10, R13 a R22)
 - [ ] T02: formato do banco de dados (R01 a R12)
-- [ ] T03: verificação automática contra dados pessoais no repositório (R28)
+- [x] T03: verificação automática contra dados pessoais no repositório (R28)
+
+- [x] T20: página inicial de propaganda (R32)
 
 ## 2. Cada um cria o seu
 
 - [ ] T04: conta e entrada, com código por e-mail (R01, R30)
 - [ ] T17: entrar com o Google (R30)
-- [ ] T18, responsável: cadastrar o produto no Google e guardar a chave no cofre da Cloudflare (R30)
+- [ ] T18, responsável: cadastrar o produto no Google e guardar a chave na configuração do Dokku (R30)
 - [ ] T19: liberar quem pode criar calendário (R31)
 - [ ] T05: criar, trocar e apagar calendário (R01 a R03, R06)
 - [ ] T06: cadastro de pessoas, festas e fotos (R07 a R12)
@@ -28,7 +30,9 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 
 ## 4. Publicar
 
-- [ ] T13: publicar em um endereço de teste
+- [ ] T21, responsável: dar acesso de publicação ao servidor e escolher o endereço
+- [ ] T13: publicar no Dokku, com HTTPS, em um endereço de teste
+- [ ] T22: cópia de segurança diária do banco e das fotos
 - [ ] T14: criar o primeiro calendário real pela tela do dono, sem passar pelo repositório
 - [ ] T15: testar em um Android e em um iPhone reais (R23 a R26)
 - [ ] T16: abrir para todos, desligando a R31

@@ -7,7 +7,8 @@ Nenhuma impede começar o código.
 - [x] **O participante precisa de conta?** Para ver e receber avisos, não: basta o link (M006). Algumas ações vão pedir login; ver as ideias abaixo.
 - [ ] Qual é o nome do produto?
 - [ ] O dono pode nomear ajudantes para cadastrar pessoas?
-- [ ] Como é a capa de cada tipo? A árvore combina com família; trabalho e amigos precisam de um desenho próprio.
+- [ ] Como é a capa de cada tipo? Proposta na demonstração: árvore para família, prédio para trabalho e balões para amigos.
+- [x] Onde o produto fica hospedado? Em servidor próprio, com Dokku (M009).
 - [ ] Será sempre grátis?
 - [x] O repositório será público ou privado? **Público**, porque não guarda dado pessoal.
 
@@ -16,4 +17,5 @@ Nenhuma impede começar o código.
 Ainda não são regras. Servem para o projeto não fechar portas.
 
 - Quem entra com a sua conta ganha mais opções do que quem só abre o link.
+- O aniversariante monta a sua lista de desejos, e o grupo vê: "o amigo secreto de todos os dias, só que sem segredo".
 - A pessoa cadastrada troca a própria foto, quando não gostar da que o dono escolheu.

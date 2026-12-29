@@ -4,6 +4,9 @@ Cada mudança ganha um número, da mais nova para a mais antiga. Quem pede não 
 
 | Nº | Data | O que mudou | Afeta | Situação |
 | --- | --- | --- | --- | --- |
+| M009 | 29/12/2026 | O produto passa a ser hospedado em servidor próprio, com Dokku, no lugar da Cloudflare | Plano técnico; T13, T21 e T22 | Aprovada |
+| M008 | 29/12/2026 | O calendário deixa escolher este ano ou o próximo, e em dezembro abre o próximo | R17 | Na demonstração |
+| M007 | 29/12/2026 | A página inicial vira a propaganda do produto; lista de desejos do aniversariante entra como ideia | R32 nova; T20 | Na demonstração |
 | M006 | 29/12/2026 | Ver o calendário pede só o link; ações extras para quem tem login ficam como ideia | R05 | Aprovada |
 | M005 | 29/12/2026 | No começo, só convidados criam calendário | R31 nova; R01; T16 e T19 | Aprovada |
 | M004 | 29/12/2026 | Entrar com o Google passa a ser uma opção, ao lado do código por e-mail | R30 nova; R01; T04, T17 e T18 | Aprovada |
@@ -16,5 +19,6 @@ Cada mudança ganha um número, da mais nova para a mais antiga. Quem pede não 
 - **Aguardando aprovação:** a regra foi escrita, e falta o sim do responsável.
 - **Aprovada:** pode virar código.
 - **Em construção:** o código está sendo feito.
+- **Na demonstração:** dá para testar nos exemplos, com pessoas inventadas.
 - **Concluída:** os critérios de aceite foram conferidos.
 - **Cancelada:** desistimos, e o motivo fica anotado.
