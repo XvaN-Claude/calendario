@@ -41,6 +41,7 @@ testes/           testes das regras
 
 ## Riscos
 
+- **Link da loja:** algumas lojas bloqueiam a leitura automática. Nesse caso, a pessoa preenche à mão, e o produto não tenta contornar o bloqueio. O servidor só abre endereços públicos da internet, com limite de tempo e de tamanho, para um link não servir de porta para a rede interna.
 - **Vazamento entre calendários:** é a falha mais grave possível. Terá testes próprios, que tentam entrar no calendário errado.
 - **Dados de terceiros e de crianças:** o dono cadastra outras pessoas. Antes de abrir ao público, é preciso ter aviso de privacidade, forma de remoção e revisão de alguém que entenda da LGPD.
 - **Servidor próprio:** atualização, cópia de segurança e espaço em disco são por nossa conta. A cópia precisa ficar fora do servidor.

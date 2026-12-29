@@ -134,6 +134,14 @@ As situações são:
 - **Quem não tem conta:** a lista é preenchida por outro envolvido, como o pai ou a mãe de uma criança
 - **Situação:** A fazer
 
+### R46: O desejo vem do link da loja ou é preenchido à mão
+
+- **Está certo quando:** a pessoa cola o link de um produto, e a página traz sozinha o nome, a foto e o preço; ela confere e salva
+- **Se a loja não informar algo, ou a pessoa preferir:** ela preenche o nome, a foto e o preço à mão. Só o nome é obrigatório
+- **O preço traz o dia:** aparece como "R$ 120,00 em 29/12/2026", porque a loja pode mudar o valor depois
+- **O link fica no desejo:** quem vai comprar toca e abre a loja
+- **Situação:** A fazer
+
 ### R45: O grupo vê o que já foi comprado, e os envolvidos não
 
 - **Está certo quando:** alguém marca um desejo da lista como comprado; quem não é envolvido na festa vê "Já comprado" naquele desejo, e nenhum envolvido vê, nem percebe diferença na lista

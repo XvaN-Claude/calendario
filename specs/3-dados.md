@@ -11,7 +11,7 @@ Tudo o que identifica alguém fica no banco de dados e no armazenamento privado 
 | Calendários | Nome, tipo, tema, fuso e link de convite | Conta de quem criou |
 | Participantes | Quem tem conta e participa de cada calendário e com qual papel | Conta e calendário |
 | Pessoas | Nome, foto, destaque na capa e código do convite pessoal | Calendário e, se houver, conta |
-| Desejos | O que os festejados gostariam de ganhar, e quem escreveu | Festa e pessoa |
+| Desejos | Nome, link, foto, preço com o dia em que foi visto, e quem escreveu | Festa e pessoa |
 | Envolvidos | Quem faz parte da festa, e se é festejado ou ajuda | Festa e pessoa |
 | Festas | Tipo, dia, mês, ano opcional, título e se está escondida | Calendário |
 | Fotos da festa | Uma ou mais fotos daquela data | Festa |

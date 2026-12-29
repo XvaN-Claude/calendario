@@ -13,7 +13,7 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 
 ## 2. Cada um cria o seu
 
-- [ ] T27: ajustar as tabelas para vários donos, envolvidos, desejos, presentes e histórico de fotos (R34 a R45)
+- [ ] T27: ajustar as tabelas para vários donos, envolvidos, desejos, presentes e histórico de fotos (R34 a R46)
 - [ ] T04: conta e entrada, com código por e-mail (R01, R30)
 - [ ] T17: entrar com o Google (R30)
 - [ ] T18, responsável: cadastrar o produto no Google e guardar a chave na configuração do Dokku (R30)
@@ -24,6 +24,7 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 - [ ] T25: troca de fotos por quem está logado, com histórico e proibição (R36 a R38, R44)
 - [ ] T07: convite e participação (R05)
 - [ ] T26: convite pessoal e lista de desejos (R39 a R42)
+- [ ] T28: desejo a partir do link da loja, conferido com lojas reais (R46)
 - [ ] T08: testes de separação entre calendários (R04, R27)
 - [ ] T09: pedido de remoção e aviso de privacidade (R29)
 
