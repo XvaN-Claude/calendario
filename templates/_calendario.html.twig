@@ -1,0 +1,32 @@
+<header class="capa">
+  <div id="confetes" aria-hidden="true"></div>
+  <svg class="bandeiras" id="bandeiras" aria-hidden="true"></svg>
+  <h1 id="nome">{{ nome|default('Calendário de aniversários') }}</h1>
+  <button class="proximo" id="proximo" hidden></button>
+  <div class="cenario" id="cenario"></div>
+  <div class="faixa" id="faixa"></div>
+</header>
+
+<section class="prox"><div class="miolo">
+  <div id="lembrar" hidden>
+    <h2>Para não esquecer</h2>
+    <ul class="lista" id="lembretes"></ul>
+  </div>
+  <h2 id="titulo-prox" tabindex="-1">Próximas festas</h2>
+  <p class="dica" id="dica" hidden>Toque no coração de quem você não quer esquecer. A festa fica na sua lista até você marcar “Concluído”.</p>
+  <p class="recado-erro" id="recado" role="alert" hidden></p>
+  <ul class="lista" id="lista"></ul>
+</div></section>
+
+<section class="ano"><div class="miolo">
+  <div class="tit"><h2 id="titulo-ano">O ano</h2><div class="anos" id="anos" role="group" aria-label="Escolher o ano"></div></div>
+  <p class="leg"><span><i></i>Foto redonda: aniversário</span><span><i class="q"></i>Foto quadrada: outra festa</span></p>
+  <nav class="nav" id="nav" aria-label="Meses"></nav>
+  <div class="meses" id="meses"></div>
+  <div class="semdata" id="semdata"></div>
+</div></section>
+
+<dialog id="ficha" aria-label="Ficha">
+  <div class="topo"><button class="fechar" id="fechar">Fechar</button></div>
+  <div id="gente"></div>
+</dialog>

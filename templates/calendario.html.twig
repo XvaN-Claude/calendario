@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+{% block titulo %}{{ calendario.nome }}{% endblock %}
+{% block corpo_dados %} data-dados="{{ path('calendario_dados', {convite: calendario.convite}) }}"{% endblock %}
+{% block corpo %}
+<div class="demo">
+{% if app.user %}
+  <a class="volta" href="{{ path('meus') }}">Meus calendários</a>
+  {% if dono %}<a href="{{ path('cuidar', {id: calendario.id}) }}">Cuidar deste calendário</a>{% endif %}
+{% else %}
+  <span>Quer ver seus favoritos em qualquer aparelho?</span><a href="{{ path('calendario_entrar', {convite: calendario.convite}) }}">Entrar</a>
+{% endif %}
+</div>
+<main id="calendario">{{ include('_calendario.html.twig', {nome: calendario.nome}) }}</main>
+<script type="module" src="/pagina.js"></script>
+{% endblock %}

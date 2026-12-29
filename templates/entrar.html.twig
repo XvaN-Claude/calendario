@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block titulo %}Entrar{% endblock %}
+{% block conteudo %}
+<section class="cartaz estreito">
+  <h1>Entrar</h1>
+  <p>Não precisa de senha. {{ envia ? 'Você recebe um código por e-mail.' : 'Você entra com um código.' }} Se for a sua primeira vez, a conta é criada na hora.</p>
+  <form method="post">
+    <input type="hidden" name="_token" value="{{ csrf_token('app') }}">
+    <label>Seu e-mail<input type="email" name="email" required autocomplete="email" maxlength="254" autofocus></label>
+    <button class="botao">Continuar</button>
+  </form>
+</section>
+{% endblock %}

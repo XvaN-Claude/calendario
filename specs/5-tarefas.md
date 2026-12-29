@@ -13,20 +13,23 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 
 ## 2. Cada um cria o seu
 
-- [ ] T27: ajustar as tabelas para vários donos, envolvidos, desejos, presentes e histórico de fotos (R34 a R48)
-- [ ] T04: conta e entrada, com código por e-mail (R01, R30)
+- [x] T27: tabelas para envolvidos, presentes, favoritos e fotos. As de desejos, compras e histórico nascem com cada parte (R22, R41, R49)
+- [x] T04: conta e entrada, com código por e-mail (R01, R30)
 - [ ] T17: entrar com o Google (R30)
 - [ ] T18, responsável: cadastrar o produto no Google e guardar a chave na configuração do Dokku (R30)
-- [ ] T19: liberar quem pode criar calendário (R31)
-- [ ] T05: criar, trocar e apagar calendário (R01 a R03, R06, R33, R34)
-- [ ] T06: cadastro de pessoas, festas e fotos (R07 a R12, R35, R41, R43, R47, R48)
-- [ ] T24: ideias de presente e "comprado" na conta de quem está logado, e a marca que o grupo vê (R22, R45)
+- [x] T19: liberar quem pode criar calendário (R31)
+- [x] T05: criar, trocar e apagar calendário (R01 a R03, R06, R33)
+- [ ] T30: compartilhar a permissão de dono (R34)
+- [x] T06: cadastro de pessoas, festas e fotos (R07 a R12, R41, R47, R48)
+- [ ] T31: várias fotos por festa e esconder a festa (R35, R43)
+- [x] T24: ideias de presente e "comprado" na conta de quem está logado (R22)
+- [ ] T32: a marca de comprado que o grupo vê, menos os envolvidos (R45)
 - [ ] T25: troca de fotos por quem está logado, com histórico e proibição (R36 a R38, R44)
-- [ ] T29: favoritos e "Para não esquecer" (R49)
+- [x] T29: favoritos e "Para não esquecer" (R49)
 - [ ] T07: convite e participação (R05)
 - [ ] T26: convite pessoal e lista de desejos (R39 a R42)
 - [ ] T28: desejo a partir do link da loja, conferido com lojas reais (R46)
-- [ ] T08: testes de separação entre calendários (R04, R27)
+- [x] T08: testes de separação entre calendários (R04, R27)
 - [ ] T09: pedido de remoção e aviso de privacidade (R29)
 
 ## 3. Avisos

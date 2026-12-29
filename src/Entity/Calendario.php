@@ -14,9 +14,6 @@ class Calendario
     #[ORM\Column(type: UuidType::NAME)]
     public readonly Uuid $id;
 
-    #[ORM\Column(length: 40)]
-    public string $tema = 'padrao';
-
     #[ORM\Column(length: 64)]
     public string $fuso = 'America/Sao_Paulo';
 
@@ -29,9 +26,10 @@ class Calendario
     public array $comemorativas = [];
 
     public function __construct(
+        /** Quem criou é o único que apaga o calendário e tira donos (R34). */
         #[ORM\ManyToOne]
         #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
-        public readonly Conta $dono,
+        public readonly Conta $criador,
         #[ORM\Column(length: 120)]
         public string $nome,
         #[ORM\Column(length: 20)]

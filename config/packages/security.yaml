@@ -1,0 +1,19 @@
+security:
+    providers:
+        contas:
+            entity: { class: App\Entity\Conta, property: email }
+    firewalls:
+        main:
+            lazy: true
+            provider: contas
+            custom_authenticators: [App\Security\CodigoAuthenticator]
+            # Menos passos: quem entra continua dentro por 90 dias
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 7776000
+                always_remember_me: true
+                signature_properties: [email]
+                samesite: lax
+            logout: { path: sair, target: inicio }
+    access_control:
+        - { path: ^/(meus|cuidar), roles: ROLE_USER }

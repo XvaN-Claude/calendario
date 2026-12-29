@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>{% block titulo %}Calendário de aniversários{% endblock %}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body{% block corpo_dados %}{% endblock %}>
+{% block corpo %}
+<header class="barra"><a class="marca" href="/">Calendário de aniversários</a>{% if app.user %}<nav><a href="{{ path('meus') }}">Meus calendários</a><a href="/sair">Sair</a></nav>{% endif %}</header>
+<main class="folha">
+{% for tipo, recados in app.flashes %}{% for r in recados %}<p class="recado-{{ tipo }}" role="{{ tipo == 'erro' ? 'alert' : 'status' }}">{{ tipo == 'erro' ? 'Não deu: ' }}{{ r }}</p>{% endfor %}{% endfor %}
+{% block conteudo %}{% endblock %}
+</main>
+{% endblock %}
+</body>
+</html>

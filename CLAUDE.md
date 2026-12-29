@@ -10,4 +10,5 @@
 - Nunca grave senhas ou chaves no repositório, nem informação do servidor: IP, domínio, provedor ou usuário. Nos guias, use exemplos.
 - O produto serve para qualquer grupo: não escreva textos que suponham uma família.
 - Nunca use só a cor para passar informação.
+- Todo acesso a um calendário passa por `src/Servico/Acesso.php`, e toda ação nova ganha um caso em `testes/fluxo.test.js` tentando mexer no calendário de outra pessoa.
 - Ao terminar, confira os critérios de aceite e atualize a situação da regra, da tarefa e da mudança.

@@ -1,0 +1,101 @@
+{% extends 'base.html.twig' %}
+{% import '_campos.html.twig' as campo %}
+{% block titulo %}Cuidar: {{ calendario.nome }}{% endblock %}
+{% set nomes = {familia: 'Família', trabalho: 'Trabalho', amigos: 'Amigos', outro: 'Outro grupo'} %}
+{% set meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'] %}
+{% set rota = {id: calendario.id} %}
+{% block conteudo %}
+<div class="cabeca"><h1>{{ calendario.nome }}</h1><a class="botao" href="{{ path('calendario', {convite: calendario.convite}) }}">Ver o calendário</a></div>
+
+<section class="cartaz" id="link">
+  <h2>Link do grupo</h2>
+  <p>Quem tem este link vê o calendário, sem precisar de conta. Mande só para o grupo.</p>
+  <div class="copiar"><input readonly aria-label="Link do calendário" value="{{ url('calendario', {convite: calendario.convite}) }}" id="endereco"><button class="botao" type="button" id="copiar">Copiar</button><button class="leve" type="button" id="compartilhar" hidden>Compartilhar</button></div>
+  <details><summary>O link caiu na mão errada?</summary>
+    <form method="post" action="{{ path('trocar_link', rota) }}" data-confirma="O link atual para de funcionar para todo mundo. Trocar?">{{ campo.token() }}<p>Troque por outro. O antigo para de abrir, e você manda o novo para o grupo.</p><button class="leve">Trocar o link</button></form>
+  </details>
+</section>
+
+<section class="cartaz" id="pessoas">
+  <h2>Pessoas</h2>
+  <form method="post" action="{{ path('pessoa', rota) }}" enctype="multipart/form-data" class="nova">
+    {{ campo.token() }}
+    <h3>Adicionar alguém</h3>
+    <label>Nome<input name="nome" required maxlength="120"></label>
+    <fieldset><legend>Aniversário</legend>{{ campo.data('', '', '', false) }}<p class="miudo">Com o ano, o calendário conta a idade. Sem ele, diz só que é aniversário.</p></fieldset>
+    {{ campo.foto('Foto (opcional)') }}
+    <button class="botao">Adicionar</button>
+  </form>
+  {% if pessoas %}<ul class="linhas">
+  {% for p in pessoas %}
+    <li><details><summary><span class="r">{% if p.foto %}<img src="{{ path('foto', {convite: calendario.convite, id: p.foto.id}) }}" alt="" loading="lazy">{% else %}<span class="semfoto">{{ p.nome|slice(0, 1)|upper }}</span>{% endif %}</span><b>{{ p.nome }}</b></summary>
+      <form method="post" action="{{ path('pessoa', rota|merge({pessoa: p.id})) }}" enctype="multipart/form-data">
+        {{ campo.token() }}
+        <label>Nome<input name="nome" required maxlength="120" value="{{ p.nome }}"></label>
+        {{ campo.foto(p.foto ? 'Trocar a foto' : 'Colocar uma foto') }}
+        {% if p.foto %}<label class="ok"><input type="checkbox" name="sem_foto" value="1">Tirar a foto</label>{% endif %}
+        <label class="ok"><input type="checkbox" name="destaque" value="1"{{ p.destaque ? ' checked' }}>Destaque na capa</label>
+        <button class="botao">Guardar</button>
+      </form>
+      <form method="post" action="{{ path('pessoa_apagar', rota|merge({pessoa: p.id})) }}" data-confirma="Tirar {{ p.nome }} do calendário? A foto e o aniversário também são apagados.">{{ campo.token() }}<button class="perigo">Tirar do calendário</button></form>
+    </details></li>
+  {% endfor %}
+  </ul>{% endif %}
+</section>
+
+<section class="cartaz" id="festas">
+  <h2>Festas</h2>
+  {% if pessoas %}
+  <details class="nova"><summary>Adicionar casamento ou outra festa</summary>
+    <form method="post" action="{{ path('festa', rota) }}">
+      {{ campo.token() }}
+      <label>Que festa é?<select name="tipo" data-tipo><option value="casamento">Casamento</option><option value="outra">Outra, com o nome que eu quiser</option><option value="aniversario">Aniversário</option></select></label>
+      <label data-titulo hidden>Nome da festa<input name="titulo" maxlength="80" placeholder="Tempo de casa"></label>
+      {{ campo.data('', '', '', true) }}
+      <fieldset><legend>De quem é a festa?</legend>{{ campo.gente('festejados', pessoas, []) }}</fieldset>
+      <button class="botao">Adicionar</button>
+    </form>
+  </details>
+  {% else %}<p>Adicione as pessoas primeiro. O aniversário de cada uma aparece aqui.</p>{% endif %}
+  {% if festas %}<ul class="linhas">
+  {% for f in festas %}{% set festejados = f.festejados %}
+    <li><details><summary><b>{{ f.nome }}</b><span>{{ f.dia }} de {{ meses[f.mes - 1] }}{{ f.ano ? ' de ' ~ f.ano }}{{ f.fim ? ', até ' ~ f.fim|date('d/m/Y') }}</span></summary>
+      <form method="post" action="{{ path('festa', rota|merge({festa: f.id})) }}">
+        {{ campo.token() }}<input type="hidden" name="tipo" value="{{ f.tipo.value }}">
+        <label>{{ f.tipo.value == 'outra' ? 'Nome da festa' : 'Título (opcional)' }}<input name="titulo" maxlength="80" value="{{ f.titulo }}" placeholder="{{ f.titulo ? '' : f.nome }}"{{ f.tipo.value == 'outra' ? ' required' }}></label>
+        {{ campo.data(f.dia, f.mes, f.ano, true) }}
+        {% if f.tipo.value == 'aniversario' %}{% for p in festejados %}<input type="hidden" name="festejados[]" value="{{ p.id }}">{% endfor %}
+        {% else %}<fieldset><legend>De quem é a festa?</legend>{{ campo.gente('festejados', pessoas, festejados) }}</fieldset>{% endif %}
+        {% set outros = pessoas|filter(p => f.tipo.value != 'aniversario' or p not in festejados) %}
+        {% if outros %}<details{{ f.ajudantes ? ' open' }}><summary>Mais alguém envolvido?</summary><p class="miudo">Por exemplo, o pai ou a mãe no aniversário de uma criança.</p>{{ campo.gente('ajudantes', outros, f.ajudantes) }}</details>{% endif %}
+        <label>Aparece até <small>(opcional)</small><input type="date" name="fim" value="{{ f.fim ? f.fim|date('Y-m-d') }}"></label>
+        <p class="miudo">Depois dessa data, a festa para de aparecer, e os anos que passaram ficam como estavam.</p>
+        <button class="botao">Guardar</button>
+      </form>
+      <form method="post" action="{{ path('festa_apagar', rota|merge({festa: f.id})) }}" data-confirma="Apagar esta festa de todos os anos? Se ela só acabou, use “Aparece até”.">{{ campo.token() }}<button class="perigo">Apagar, foi cadastrada errada</button></form>
+    </details></li>
+  {% endfor %}
+  </ul>{% endif %}
+</section>
+
+<section class="cartaz" id="ajustes">
+  <h2>Ajustes</h2>
+  <form method="post" action="{{ path('ajustes', rota) }}">
+    {{ campo.token() }}
+    <label>Nome do calendário<input name="nome" required maxlength="120" value="{{ calendario.nome }}"></label>
+    <fieldset><legend>Para quem é?</legend><div class="escolhas">{% for t in tipos %}<label><input type="radio" name="tipo" value="{{ t.value }}"{{ t == calendario.tipo ? ' checked' }}>{{ nomes[t.value] }}</label>{% endfor %}</div></fieldset>
+    <fieldset><legend>Mostrar também</legend><div class="escolhas">{% for v, n in {maes: 'Dia das Mães', pais: 'Dia dos Pais'} %}<label><input type="checkbox" name="comemorativas[]" value="{{ v }}"{{ v in calendario.comemorativas ? ' checked' }}>{{ n }}</label>{% endfor %}</div></fieldset>
+    <button class="botao">Guardar</button>
+  </form>
+  {% if criador %}<details><summary>Apagar este calendário</summary>
+    <form method="post" action="{{ path('calendario_apagar', rota) }}">{{ campo.token() }}<p>Pessoas, fotos e datas são apagadas de verdade, e não dá para desfazer.</p><label class="ok"><input type="checkbox" name="certeza" value="1" required>Tenho certeza</label><button class="perigo">Apagar tudo</button></form>
+  </details>{% endif %}
+</section>
+
+<dialog id="recorte" aria-label="Ajustar a foto">
+  <div class="cartaz"><h2>Ajuste a foto</h2><p>Arraste para centralizar o rosto.</p><canvas width="320" height="320"></canvas>
+  <label>Aproximar<input type="range" min="1" max="4" step="0.01" value="1"></label>
+  <div class="acoes"><button class="botao" type="button" data-usar>Usar esta foto</button><button class="leve" type="button" data-cancelar>Cancelar</button></div></div>
+</dialog>
+<script type="module" src="/cuidar.js"></script>
+{% endblock %}

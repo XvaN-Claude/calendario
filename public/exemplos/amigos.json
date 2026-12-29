@@ -19,7 +19,7 @@
     { "tipo": "aniversario", "dia": 5, "mes": 1, "pessoas": ["otto"] },
     { "tipo": "aniversario", "dia": 20, "mes": 2, "pessoas": ["nina"] },
     { "tipo": "aniversario", "dia": 7, "mes": 4, "pessoas": ["raul"] },
-    { "tipo": "outra", "nome": "Dia em que a turma se conheceu", "dia": 16, "mes": 6, "ano": 2009, "pessoas": ["nina", "raul"] },
+    { "tipo": "outra", "titulo": "Dia em que a turma se conheceu", "dia": 16, "mes": 6, "ano": 2009, "pessoas": ["nina", "raul"] },
     { "tipo": "aniversario", "dia": 1, "mes": 8, "pessoas": ["pilar"] },
     { "tipo": "aniversario", "dia": 19, "mes": 9, "pessoas": ["tadeu"] },
     { "tipo": "aniversario", "dia": 31, "mes": 10, "pessoas": ["xisto"] },

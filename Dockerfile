@@ -10,10 +10,13 @@ FROM php:8.4-apache
 ENV APP_ENV=prod APP_DEBUG=0 PORT=5000
 WORKDIR /app
 COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
-RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev \
-    && docker-php-ext-install pdo_pgsql && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev libpng-dev libjpeg62-turbo-dev libwebp-dev \
+    && docker-php-ext-configure gd --with-jpeg --with-webp \
+    && docker-php-ext-install pdo_pgsql gd && rm -rf /var/lib/apt/lists/*
+# variables_order com E: a configuração do Dokku vale mais do que o arquivo .env
 RUN echo 'Listen ${PORT}' > /etc/apache2/ports.conf \
     && echo 'ServerName localhost' >> /etc/apache2/apache2.conf \
-    && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+    && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && printf 'variables_order=EGPCS\nupload_max_filesize=12M\npost_max_size=13M\nmemory_limit=256M\nexpose_php=Off\n' > "$PHP_INI_DIR/conf.d/calendario.ini"
 COPY --from=pacotes /app /app
 RUN php bin/console cache:clear && chown -R www-data:www-data var

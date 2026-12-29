@@ -1,22 +1,26 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<title>Calendário de aniversários</title>
-<meta name="claude:search" content="Apresentação e demonstração de um calendário de aniversários com fotos para qualquer grupo: família, trabalho ou amigos. Traz exemplos com capa ilustrada, próximas festas, os doze meses do ano e ficha com ideias de presente. Todas as pessoas são inventadas.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="estilo.css">
-</head>
-<body>
+{% extends 'base.html.twig' %}
+{% block meta %}<meta name="description" content="Um calendário com a foto de cada pessoa do seu grupo: família, trabalho ou amigos. Ninguém esquece uma data.">{% endblock %}
+{% block corpo %}
 <main id="inicio">
-<section class="anuncio"><div class="miolo">
+<section class="anuncio">
+<div class="barra"><span class="marca">Calendário de aniversários</span><nav><a href="{{ path('meus') }}">{{ app.user ? 'Meus calendários' : 'Entrar' }}</a></nav></div>
+<div class="miolo">
   <div>
     <h1>O amigo secreto de todos os dias, só que sem segredo</h1>
-    <p>Um calendário com a foto de cada pessoa do seu grupo. Todo mundo sabe quem faz festa, em que dia, e a tempo de comprar o presente.</p>
-    <div class="acoes"><a class="botao" href="#familia">Ver um calendário pronto</a></div>
+    <p>Um calendário com a foto de cada pessoa do seu grupo. Todo mundo sabe quem faz festa, e a tempo de comprar o presente.</p>
+    <div class="acoes"><a class="botao" href="{{ path('meus') }}">Criar o meu calendário</a><a class="leve" href="#familia">Ver um pronto</a></div>
   </div>
   <div class="vitrine"><div class="cenario" id="vitrine"></div><div class="recado"><b>Hoje é o dia da Nina!</b>Mande os parabéns.</div></div>
+</div></section>
+
+<section class="porque"><div class="miolo">
+  <h2>Por que não usar a agenda de sempre?</h2>
+  <ul class="razoes">
+    <li><h3>Aqui você vê o rosto</h3><p>Na agenda, o aniversário é mais uma linha entre reuniões. Aqui, é a foto da pessoa no dia dela.</p></li>
+    <li><h3>Um link, e o grupo todo vê</h3><p>Uma pessoa cadastra as datas uma vez. Elas se repetem todo ano, e ninguém precisa criar conta para olhar.</p></li>
+    <li><h3>Quem importa não passa em branco</h3><p>Marque com um coração, e a festa fica na sua lista até você dar o parabéns. Mesmo que o dia já tenha passado.</p></li>
+    <li><h3>Presente certo, sem repetir</h3><p>O aniversariante monta a lista de desejos, e o grupo vê o que já foi comprado. Ele, não.</p><small>Em breve</small></li>
+  </ul>
 </div></section>
 
 <section class="grupos"><div class="miolo">
@@ -24,56 +28,15 @@
   <div class="tres" id="grupos"></div>
 </div></section>
 
-<section class="porque"><div class="miolo">
-  <h2>Por que não usar a agenda de sempre?</h2>
-  <ul class="razoes">
-    <li><h3>Aqui você vê o rosto</h3><p>Na agenda, o aniversário é mais uma linha entre reuniões. Aqui, é a foto da pessoa no dia dela.</p></li>
-    <li><h3>É do grupo inteiro</h3><p>Uma pessoa cadastra, e todos veem o mesmo calendário pelo link. Ninguém precisa anotar as mesmas datas.</p><small>Em breve</small></li>
-    <li><h3>O presente entra na conta</h3><p>A página conta os dias, avisa quando é hora do presente e guarda as suas ideias para cada pessoa.</p></li>
-    <li><h3>Quem faz festa diz o que quer</h3><p>O aniversariante monta a própria lista de desejos, e o grupo acerta no presente.</p><small>Em breve</small></li>
-    <li><h3>Aviso com uma semana de folga</h3><p>O celular lembra você sete dias antes e de novo no dia, sem instalar nada de loja.</p><small>Em breve</small></li>
-    <li><h3>Não é só aniversário</h3><p>Casamento, tempo de casa, o dia em que a turma se conheceu: toda data que o grupo gosta de lembrar.</p></li>
-  </ul>
-</div></section>
-
 <section class="fim"><div class="miolo">
   <h2>Estamos em teste</h2>
-  <p>Por enquanto, só convidados vão poder criar um calendário. Os exemplos já estão abertos para qualquer pessoa mexer.</p>
-  <div class="acoes"><a class="botao" href="#amigos">Experimentar um exemplo</a></div>
+  <p>Por enquanto, só convidados criam calendário. Os exemplos estão abertos para qualquer pessoa mexer.</p>
 </div></section>
 </main>
 
 <main id="calendario" hidden>
 <div class="demo"><a class="volta" href="#inicio">Voltar ao início</a><span id="exemplos"></span><span>Pessoas inventadas</span></div>
-
-<header class="capa">
-  <div id="confetes" aria-hidden="true"></div>
-  <svg class="bandeiras" id="bandeiras" aria-hidden="true"></svg>
-  <h1 id="nome">Calendário de aniversários</h1>
-  <button class="proximo" id="proximo" hidden></button>
-  <div class="cenario" id="cenario"></div>
-  <div class="faixa" id="faixa"></div>
-</header>
-
-<section class="prox"><div class="miolo">
-  <h2>Próximas festas</h2>
-  <ul class="lista" id="lista"></ul>
-</div></section>
-
-<section class="ano"><div class="miolo">
-  <div class="tit"><h2 id="titulo-ano">O ano</h2><div class="anos" id="anos" role="group" aria-label="Escolher o ano"></div></div>
-  <p class="leg"><span><i></i>Foto redonda: aniversário</span><span><i class="q"></i>Foto quadrada: outra festa</span></p>
-  <nav class="nav" id="nav" aria-label="Meses"></nav>
-  <div class="meses" id="meses"></div>
-  <div class="semdata" id="semdata"></div>
-</div></section>
+{{ include('_calendario.html.twig') }}
 </main>
-
-<dialog id="ficha" aria-label="Ficha">
-  <div class="topo"><button class="fechar" id="fechar">Fechar</button></div>
-  <div id="gente"></div>
-</dialog>
-
-<script type="module" src="pagina.js"></script>
-</body>
-</html>
+<script type="module" src="/pagina.js"></script>
+{% endblock %}

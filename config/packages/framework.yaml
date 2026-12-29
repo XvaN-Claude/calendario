@@ -3,3 +3,19 @@ framework:
     # O Dokku recebe o HTTPS e repassa o pedido por uma rede interna
     trusted_proxies: 'private_ranges'
     trusted_headers: ['x-forwarded-for', 'x-forwarded-proto', 'x-forwarded-port']
+    session:
+        cookie_secure: auto
+        cookie_samesite: lax
+    csrf_protection:
+        stateless_token_ids: ['app']
+    mailer:
+        dsn: '%env(MAILER_DSN)%'
+    rate_limiter:
+        # Pedidos de código de entrada
+        por_email: { policy: sliding_window, limit: 5, interval: '1 hour', lock_factory: null }
+        por_aparelho: { policy: sliding_window, limit: 30, interval: '1 hour', lock_factory: null }
+
+# No servidor, o segredo vem da configuração; sem ele, a entrada não funciona
+when@dev:
+    framework:
+        secret: 'so-para-desenvolver'

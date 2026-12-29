@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Security;
+
+use App\Servico\Entrada;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
+use Symfony\Component\Security\Core\Exception\AuthenticationException;
+use Symfony\Component\Security\Core\Exception\CustomUserMessageAuthenticationException;
+use Symfony\Component\Security\Http\Authenticator\AbstractAuthenticator;
+use Symfony\Component\Security\Http\Authenticator\Passport\Badge\CsrfTokenBadge;
+use Symfony\Component\Security\Http\Authenticator\Passport\Badge\RememberMeBadge;
+use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
+use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
+use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPassport;
+use Symfony\Component\Security\Http\EntryPoint\AuthenticationEntryPointInterface;
+use Symfony\Component\Security\Http\Util\TargetPathTrait;
+
+final class CodigoAuthenticator extends AbstractAuthenticator implements AuthenticationEntryPointInterface
+{
+    use TargetPathTrait;
+
+    public function __construct(private readonly Entrada $entrada, private readonly UrlGeneratorInterface $rotas)
+    {
+    }
+
+    public function supports(Request $request): bool
+    {
+        return $request->isMethod('POST') && 'codigo' === $request->attributes->get('_route');
+    }
+
+    public function authenticate(Request $request): Passport
+    {
+        $email = (string) $request->getSession()->get('email');
+        $conta = $email ? $this->entrada->conferir($email, $request->request->getString('codigo')) : null;
+        if (!$conta) {
+            throw new CustomUserMessageAuthenticationException('Esse código não confere ou já venceu. Confira os números ou peça outro.');
+        }
+
+        return new SelfValidatingPassport(new UserBadge($conta->email, fn () => $conta), [
+            new CsrfTokenBadge('app', $request->request->getString('_token')),
+            new RememberMeBadge(),
+        ]);
+    }
+
+    public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): Response
+    {
+        $request->getSession()->remove('email');
+
+        return new RedirectResponse($this->getTargetPath($request->getSession(), $firewallName) ?? $this->rotas->generate('meus'));
+    }
+
+    public function onAuthenticationFailure(Request $request, AuthenticationException $exception): Response
+    {
+        $request->getSession()->getFlashBag()->add('erro', strtr($exception->getMessageKey(), $exception->getMessageData()));
+
+        return new RedirectResponse($this->rotas->generate('codigo'));
+    }
+
+    public function start(Request $request, ?AuthenticationException $authException = null): Response
+    {
+        return new RedirectResponse($this->rotas->generate('entrar'));
+    }
+}

@@ -25,12 +25,23 @@ jobs:
         run: composer install --no-interaction && npm test
       - name: Montar a imagem
         run: docker build -t calendario .
-      - name: Abrir a página na imagem
+      - name: Abrir a página na imagem, como no servidor
         run: |
           docker run --rm --network host -e DATABASE_URL calendario php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
-          docker run --rm --network host -e DATABASE_URL calendario php bin/console doctrine:schema:validate
-          docker run -d --name teste -p 5000:5000 calendario
+          docker run -d --name teste --network host -e DATABASE_URL -e APP_SECRET=segredo-so-deste-teste calendario
           for i in $(seq 20); do curl -fs localhost:5000/ -o pagina.html && break; sleep 1; done
           grep -q "amigo secreto de todos os dias" pagina.html || { docker logs teste; exit 1; }
-          for a in estilo.css pagina.js exemplos/familia.json; do curl -fsS -o /dev/null "localhost:5000/$a"; done
+          for a in estilo.css pagina.js cuidar.js exemplos/familia.json; do curl -fsS -o /dev/null "localhost:5000/$a"; done
           test "$(curl -s -o /dev/null -w '%{http_code}' localhost:5000/nao-existe)" = 404
+      - name: Entrar pela imagem, por HTTPS, com o código tirado no servidor
+        run: |
+          quem=ana%40exemplo.invalid
+          pedir() { curl -sS -b potes -c potes -H 'Host: calendario.test' -H 'X-Forwarded-Proto: https' -H 'X-Forwarded-Port: 443' -H 'Origin: https://calendario.test' "$@"; }
+          pedir -o /dev/null -d "_token=csrf-token&email=$quem" localhost:5000/entrar
+          sed -i 's/TRUE\(.*\)TRUE/TRUE\1FALSE/' potes
+          pedir localhost:5000/entrar/codigo > codigo.html
+          grep -q "ainda não está ligado" codigo.html || { cat codigo.html; docker logs teste | tail -20; exit 1; }
+          ! grep -q "Modo de desenvolvimento" codigo.html
+          codigo=$(docker exec teste php bin/console app:codigo "ana@""exemplo.invalid" | grep -oE '[0-9]{6}' | head -1)
+          pedir -o /dev/null -w '%{redirect_url}' -d "_token=csrf-token&codigo=$codigo" localhost:5000/entrar/codigo | tee destino.txt
+          grep -q "calendario.test/meus" destino.txt

@@ -2,6 +2,11 @@ services:
     _defaults:
         autowire: true
         autoconfigure: true
+        bind:
+            bool $criacaoAberta: '%env(bool:CRIACAO_ABERTA)%'
+            string $remetente: '%env(EMAIL_REMETENTE)%'
+            string $mailerDsn: '%env(MAILER_DSN)%'
+            bool $debug: '%kernel.debug%'
 
     App\:
         resource: '../src/'

@@ -9,7 +9,7 @@ const base = 'http://127.0.0.1:8123';
 let servidor;
 
 before(async () => {
-  servidor = spawn('php', ['-S', '127.0.0.1:8123', '-t', 'public'], { cwd: raiz, stdio: 'ignore' });
+  servidor = spawn('php', ['-d', 'variables_order=EGPCS', '-S', '127.0.0.1:8123', '-t', 'public'], { cwd: raiz, stdio: 'ignore' });
   for (let i = 0; i < 50; i++) {
     try { await fetch(base); return; } catch { await new Promise((ok) => setTimeout(ok, 100)); }
   }

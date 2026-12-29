@@ -19,11 +19,11 @@
   ],
   "festas": [
     { "tipo": "aniversario", "dia": 6, "mes": 1, "pessoas": ["estela"] },
-    { "tipo": "outra", "nome": "Tempo de casa", "dia": 1, "mes": 3, "ano": 2016, "pessoas": ["moacir"] },
+    { "tipo": "outra", "titulo": "Tempo de casa", "dia": 1, "mes": 3, "ano": 2016, "pessoas": ["moacir"] },
     { "tipo": "aniversario", "dia": 22, "mes": 3, "pessoas": ["amaro"] },
     { "tipo": "aniversario", "dia": 9, "mes": 4, "pessoas": ["bruna"] },
     { "tipo": "aniversario", "dia": 18, "mes": 5, "pessoas": ["celio"] },
-    { "tipo": "outra", "nome": "Tempo de casa", "dia": 10, "mes": 6, "ano": 2021, "pessoas": ["dirce"] },
+    { "tipo": "outra", "titulo": "Tempo de casa", "dia": 10, "mes": 6, "ano": 2021, "pessoas": ["dirce"] },
     { "tipo": "aniversario", "dia": 27, "mes": 7, "pessoas": ["fausto"] },
     { "tipo": "aniversario", "dia": 14, "mes": 8, "pessoas": ["dirce"] },
     { "tipo": "aniversario", "dia": 3, "mes": 10, "pessoas": ["gloria"] },

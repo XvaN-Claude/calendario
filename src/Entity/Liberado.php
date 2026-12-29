@@ -20,6 +20,6 @@ class Liberado
     public function __construct(string $email)
     {
         $this->id = Uuid::v7();
-        $this->email = mb_strtolower(trim($email));
+        $this->email = Conta::normalizar($email);
     }
 }

@@ -4,11 +4,12 @@ namespace App\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Types\UuidType;
+use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Uid\Uuid;
 
 /** Quem entra no produto. Do Google, só nome e e-mail (R30). */
 #[ORM\Entity]
-class Conta
+class Conta implements UserInterface
 {
     #[ORM\Id]
     #[ORM\Column(type: UuidType::NAME)]
@@ -18,18 +19,32 @@ class Conta
     public readonly string $email;
 
     #[ORM\Column]
-    public bool $usaGoogle = false;
-
-    #[ORM\Column]
     public readonly \DateTimeImmutable $criadaEm;
 
-    public function __construct(
-        string $email,
-        #[ORM\Column(length: 120)]
-        public string $nome,
-    ) {
+    public function __construct(string $email)
+    {
         $this->id = Uuid::v7();
-        $this->email = mb_strtolower(trim($email));
+        $this->email = self::normalizar($email);
         $this->criadaEm = new \DateTimeImmutable();
+    }
+
+    /** O mesmo e-mail é sempre a mesma conta, com ou sem maiúsculas. */
+    public static function normalizar(string $email): string
+    {
+        return mb_strtolower(trim($email));
+    }
+
+    public function getUserIdentifier(): string
+    {
+        return $this->email;
+    }
+
+    public function getRoles(): array
+    {
+        return ['ROLE_USER'];
+    }
+
+    public function eraseCredentials(): void
+    {
     }
 }

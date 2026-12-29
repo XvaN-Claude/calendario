@@ -6,7 +6,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Component\Uid\Uuid;
 
-/** Alguém do grupo. Não precisa ter conta nem festa com data (R10). */
+/** Alguém do grupo. Não precisa ter conta nem festa com data (R10, R42). */
 #[ORM\Entity]
 class Pessoa
 {
@@ -14,9 +14,9 @@ class Pessoa
     #[ORM\Column(type: UuidType::NAME)]
     public readonly Uuid $id;
 
-    /** Nome do arquivo na pasta privada de fotos; sem foto, aparecem as iniciais (R08). */
-    #[ORM\Column(length: 80, nullable: true)]
-    public ?string $foto = null;
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(onDelete: 'SET NULL')]
+    public ?Foto $foto = null;
 
     #[ORM\Column]
     public bool $destaque = false;

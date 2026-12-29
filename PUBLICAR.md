@@ -41,7 +41,29 @@ bash instalar-no-dokku.sh calendario.exemplo.com
 
 O [script](docker/instalar-no-dokku.sh) cria o aplicativo `calendario` e o banco `calendario-banco`, publica a página, liga o HTTPS e agenda a publicação automática. Ele não mexe nos outros aplicativos e pode ser rodado de novo.
 
-## 5. Daí em diante
+## 5. A primeira entrada
+
+Só cria calendário quem foi liberado. Libere o seu e-mail:
+
+```bash
+dokku run calendario php bin/console app:liberar SEU_EMAIL
+```
+
+Enquanto o envio de e-mail não estiver configurado, o código de entrada sai por este comando. Peça a entrada na página, rode o comando e digite o código:
+
+```bash
+dokku run calendario php bin/console app:codigo SEU_EMAIL
+```
+
+Para o código chegar sozinho por e-mail, informe os dados de envio do seu provedor. Se a senha tiver símbolos, troque cada um pelo código de URL, como `%40` no lugar de `@`:
+
+```bash
+dokku config:set calendario EMAIL_REMETENTE=SEU_REMETENTE MAILER_DSN='smtps://USUARIO:SENHA@SERVIDOR:465'
+```
+
+Quando quiser abrir a criação para todos: `dokku config:set calendario CRIACAO_ABERTA=1`.
+
+## 6. Daí em diante
 
 A cada 5 minutos, o servidor confere este repositório e só publica quando algo mudou. Para desligar, apague `/etc/cron.d/calendario`.
 

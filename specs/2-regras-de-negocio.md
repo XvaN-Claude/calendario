@@ -4,7 +4,7 @@ Cada regra tem um número, o critério que diz quando está certa e a situação
 
 As situações são:
 
-- **Na demonstração:** funciona nos exemplos, com pessoas inventadas e sem banco de dados.
+- **Pronta:** funciona e passou nos testes automáticos. Falta entrar no ar.
 - **A fazer:** ainda não existe.
 - **Concluída:** é uma regra do projeto, e já está valendo.
 - **No ar:** funciona na versão publicada.
@@ -18,20 +18,20 @@ As situações são:
 - **É curta:** mostra só o mais interessante, em poucas frases, e não a lista de regras
 - **É honesta:** o que ainda não funciona aparece marcado como "Em breve"
 - **Acompanha as regras:** quando uma regra muda o que o produto oferece, a propaganda muda junto
-- **Situação:** Na demonstração
+- **Situação:** Pronta
 
 ## Conta e calendários
 
 ### R01: Qualquer pessoa cria um calendário
 
 - **Está certo quando:** alguém que nunca usou cria a conta, dá um nome ao calendário e cadastra o primeiro aniversário sem ajuda
-- **Situação:** A fazer
+- **Situação:** Pronta
 
 ### R33: O dono é quem cria o calendário
 
 - **Está certo quando:** quem cria vira dono na hora, sem precisar pedir nem configurar nada, e só os donos veem as opções de cuidar daquele calendário
 - **Vale por calendário:** a mesma pessoa pode ser dona de um e só participar de outro
-- **Situação:** A fazer
+- **Situação:** Pronta
 
 ### R34: O dono pode compartilhar a permissão de dono
 
@@ -44,57 +44,58 @@ As situações são:
 ### R02: O calendário tem um tipo
 
 - **Está certo quando:** o dono escolhe família, trabalho, amigos ou outro, e a escolha muda só a capa, os textos e as sugestões
-- **Situação:** A fazer
+- **Situação:** Pronta
 
 ### R03: Uma conta pode ter vários calendários
 
 - **Está certo quando:** a pessoa troca de um para outro, vendo quais são dela e de quais só participa
-- **Situação:** A fazer
+- **Situação:** Pronta
 
 ### R04: Cada calendário é separado dos outros
 
 - **Está certo quando:** quem participa de um calendário não consegue ver nem alterar nada de outro, mesmo mudando o endereço da página
-- **Situação:** A fazer
+- **Situação:** Pronta
 
 ### R05: O dono convida por link
 
 - **Está certo quando:** o link abre o calendário para qualquer pessoa que o tenha, sem conta, e trocar o link invalida o anterior
 - **O link é secreto:** tem um código impossível de adivinhar e não aparece em buscadores
-- **Situação:** A fazer
+- **Quem abre o link já logado** passa a ver o calendário em "Meus calendários". Se o dono trocar o link, precisa receber o novo
+- **Situação:** Pronta
 
 ### R06: O dono apaga o calendário
 
 - **Está certo quando:** depois de confirmar, pessoas, fotos, datas e avisos deixam de existir no banco
-- **Situação:** A fazer
+- **Situação:** Pronta
 
 ### R31: No começo, só cria calendário quem foi convidado
 
 - **Está certo quando:** o responsável pelo produto libera um e-mail, e só quem foi liberado vê a opção de criar; os outros leem que o produto ainda está em teste
 - **Para abrir a todos:** basta o responsável desligar esta regra, sem mexer em código
-- **Situação:** A fazer
+- **Situação:** Pronta
 
 ### R30: A pessoa pode entrar com o Google
 
 - **Está certo quando:** a tela oferece "Entrar com o Google" e "Receber código por e-mail", as duas levam à mesma conta quando o e-mail é o mesmo, e ninguém é obrigado a ter conta do Google
 - **Do Google, só usamos:** nome e e-mail
-- **Situação:** A fazer
+- **Situação:** Entrar com código, pronta. Falta o Google
 
 ## Pessoas e festas
 
 ### R07: O dono cuida das pessoas pelo celular
 
 - **Está certo quando:** ele inclui, corrige e remove alguém sem mexer em código, e a mudança aparece para todos
-- **Situação:** A fazer
+- **Situação:** Pronta
 
 ### R08: Cada pessoa pode ter foto
 
 - **Está certo quando:** o dono envia a foto e ajusta o enquadramento; sem foto, aparecem as iniciais
-- **Situação:** A fazer
+- **Situação:** Pronta
 
 ### R09: A festa pode ser de vários tipos
 
 - **Está certo quando:** o dono escolhe aniversário, casamento ou outra data com nome livre, como "tempo de casa"
-- **Situação:** A fazer
+- **Situação:** Pronta
 
 ### R35: Cada festa pode ter uma ou mais fotos
 
@@ -157,13 +158,13 @@ As situações são:
 - **Festejado:** de quem é a festa. É uma pessoa no aniversário, e duas ou mais em um casamento. O rosto dele aparece no calendário
 - **Envolvido:** todo festejado é envolvido. O dono pode juntar outros que ajudam, como o pai no aniversário do filho; eles cuidam da lista, mas a festa e os avisos continuam em nome do festejado
 - **O título vem pronto:** como "Aniversário de Joãozinho", e o dono muda se quiser
-- **Situação:** A fazer
+- **Situação:** Pronta
 
 ### R42: Pessoa e conta são coisas separadas
 
 - **Está certo quando:** o dono cadastra todo mundo como pessoa, mesmo quem nunca vai entrar, e o convite pessoal (R39) liga uma conta a uma pessoa
 - **Uma conta, uma pessoa:** em cada calendário, a conta representa só uma pessoa, e não existe troca de perfil. Quem cuida da festa de um filho entra como envolvido, sendo ele mesmo
-- **Situação:** A fazer
+- **Situação:** O cadastro de quem não entra, pronta. Falta o convite pessoal (R39)
 
 ### R44: O envolvido tira fotos do ar, mas não exclui
 
@@ -182,39 +183,39 @@ As situações são:
 ### R10: A pessoa pode ficar sem data
 
 - **Está certo quando:** ela aparece no grupo, fora do calendário, com o lembrete de que falta a data
-- **Situação:** Na demonstração
+- **Situação:** Pronta
 
 ### R11: Com o ano, a página conta os anos
 
 - **Está certo quando:** só o dia e o mês são obrigatórios; com o ano, a festa mostra a conta, como "faz 40 anos" ou "10 anos de casados"; sem o ano, diz só que é o aniversário, e nenhuma idade aparece
-- **Situação:** A fazer
+- **Situação:** Pronta
 
 ### R12: O calendário pode ter datas comemorativas
 
 - **Está certo quando:** o dono liga ou desliga datas como Dia das Mães e Dia dos Pais, e elas caem no dia certo de cada ano
-- **Situação:** A fazer
+- **Situação:** Pronta
 
 ## Página do calendário
 
 ### R13: A capa apresenta o grupo
 
 - **Está certo quando:** mostra o nome do calendário, o rosto das pessoas e, se o dono quiser, alguém em destaque
-- **Situação:** Na demonstração
+- **Situação:** Pronta
 
 ### R14: O topo diz qual é a próxima festa
 
 - **Está certo quando:** traz o nome e quantos dias faltam
-- **Situação:** Na demonstração
+- **Situação:** Pronta
 
 ### R15: A página lista as próximas festas
 
 - **Está certo quando:** aparecem as seis seguintes, da mais próxima para a mais distante
-- **Situação:** Na demonstração
+- **Situação:** Pronta
 
 ### R16: O que está perto ganha destaque
 
 - **Está certo quando:** com 7 dias ou menos, o cartão muda e diz "Hora do presente"; no dia, "Mande os parabéns"
-- **Situação:** Na demonstração
+- **Situação:** Pronta
 
 ### R49: O favorito só sai da lista quando a pessoa conclui
 
@@ -223,18 +224,18 @@ As situações são:
 - **Não cobra o que já passou:** uma festa marcada hoje só vale das próximas datas em diante
 - **É de cada um:** ninguém vê os favoritos dos outros. Sem login, ficam no aparelho; com login, na conta, como na R22
 - **O coração cheio ou vazio vem com texto para quem usa leitor de tela**
-- **Situação:** A fazer
+- **Situação:** Pronta
 
 ### R17: O calendário mostra os 12 meses do ano
 
 - **Está certo quando:** a semana começa no domingo, os dias batem com o calendário oficial, dá para escolher entre este ano e o próximo e, em dezembro, o próximo já abre primeiro
-- **Situação:** Na demonstração
+- **Situação:** Pronta
 
 ### R47: O calendário é um só e se repete todo ano
 
 - **Está certo quando:** o dono cadastra cada data uma vez, e ela aparece em todos os anos, no dia da semana certo, sem criar nem copiar calendário na virada
 - **O nome não leva ano:** o calendário se chama, por exemplo, "Turma da Praça", e o ano é só o que está na tela
-- **Situação:** Na demonstração, a repetição das datas
+- **Situação:** Pronta
 
 ### R48: A festa pode ter início e fim
 
@@ -243,27 +244,27 @@ As situações são:
 - **O fim é opcional:** sem fim, a festa se repete todo ano. Para ela voltar, basta o dono tirar o fim
 - **Apagar é outra coisa:** serve para cadastro errado, e tira a festa de todos os anos
 - **As pessoas ficam:** pôr fim em um casamento não mexe no aniversário de ninguém
-- **Situação:** A fazer
+- **Situação:** Pronta
 
 ### R18: A foto fica no dia da festa
 
 - **Está certo quando:** aniversário é foto redonda, os outros tipos são foto quadrada, e a legenda explica isso
-- **Situação:** Na demonstração
+- **Situação:** Pronta
 
 ### R19: Festas no mesmo dia ficam juntas
 
 - **Está certo quando:** o dia mostra "+1" ou "+2", e a ficha abre todas as pessoas
-- **Situação:** Na demonstração
+- **Situação:** Pronta
 
 ### R20: Cada mês traz os nomes e, se o dono quiser, uma mensagem
 
 - **Está certo quando:** todo nome do mês está escrito abaixo dos dias, e a mensagem só aparece se foi preenchida
-- **Situação:** A fazer
+- **Situação:** Os nomes, pronta. Falta a tela para o dono escrever a mensagem
 
 ### R21: Tocar em alguém abre a ficha
 
 - **Está certo quando:** mostra foto, nome, tipo de festa, dia da semana e quantos dias faltam
-- **Situação:** Na demonstração
+- **Situação:** Pronta
 
 ### R22: Cada participante anota ideias de presente
 
@@ -271,7 +272,7 @@ As situações são:
 - **Sem login:** ficam só no aparelho, e somem se a pessoa trocar de celular ou limpar o navegador
 - **Com login:** ficam no banco e aparecem em qualquer aparelho em que ela entrar
 - **Ao entrar na conta:** o que estava no aparelho vai junto, sem apagar o que já havia na conta
-- **Situação:** Na demonstração, só a parte sem login
+- **Situação:** Pronta
 
 ## Avisos
 
@@ -300,7 +301,7 @@ As situações são:
 ### R27: Sem convite, nada aparece
 
 - **Está certo quando:** quem não é do grupo, um buscador ou alguém com o endereço direto de uma foto não vê nenhum dado
-- **Situação:** A fazer
+- **Situação:** Pronta
 
 ### R28: O projeto não guarda dados reais
 

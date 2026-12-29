@@ -1,5 +1,5 @@
 // Monta a página de um calendário. Os dados chegam prontos; nada de pessoal fica aqui.
-import { MESES, SEMANA, semHora, ultimoDia, noAno, diasAte, emDias, porExtenso, proximas, COMEMORATIVAS } from './datas.js';
+import { MESES, SEMANA, semHora, ultimoDia, noAno, vale, iso, proxima, diasAte, emDias, porExtenso, proximas, anos, lembretes, COMEMORATIVAS } from './datas.js';
 import { retrato, capa, esc } from './desenhos.js';
 
 const $ = (id) => document.getElementById(id);
@@ -8,17 +8,22 @@ const CORES = ['#D92B62', '#0E7564', '#7A3FC0', '#C2410C'];
 const PAPEL = ['#D92B62', '#2350CC', '#fff', '#0E7564', '#F47B20'];
 const hoje = semHora(new Date());
 
+const DADOS = document.body.dataset.dados; // endereço dos dados de um calendário de verdade
 let cal, gente, atual = '', aberta = null;
 let ano = hoje.getFullYear() + (hoje.getMonth() === 11 ? 1 : 0); // em dezembro já abre o ano que vem
 
-const nomes = (f) => f.pessoas.map((id) => gente.get(id).nome).join(' e ');
+const nomes = (f) => f.pessoas.map((id) => gente.get(id).nome).join(', ').replace(/, ([^,]*)$/, ' e $1');
 const redonda = (f) => f.tipo === 'aniversario';
-const tipo = (f) => ({ aniversario: 'Aniversário', casamento: 'Casamento' })[f.tipo] || f.nome;
+const tipo = (f) => ({ aniversario: 'Aniversário', casamento: 'Casamento' })[f.tipo] || f.titulo;
 const foto = (f, titulo) => {
-  const p = f.pessoas.map((id) => gente.get(id));
+  const p = f.pessoas.slice(0, 2).map((id) => gente.get(id));
   return `<span class="r ${redonda(f) ? '' : 'q'} ${p.length > 1 ? 'dupla' : ''}">${p.map((x) => retrato(x, titulo ? x.nome : '')).join('')}</span>`;
 };
 const chave = (f) => `${f.mes}-${f.dia}`;
+const coracao = (f) => {
+  const sim = !!marcas.favoritos[f.id];
+  return `<button class="coracao" data-fav="${esc(f.id)}" aria-pressed="${sim}" aria-label="${sim ? 'Tirar dos favoritos' : 'Marcar como favorito'}: ${esc(nomes(f))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.500 2.500 12 2.500 8.300 2.500 5.400 4.700 3.300 7.300 3.300c1.900 0 3.600 1 4.700 2.700 1.100-1.700 2.800-2.700 4.700-2.700 2.600 0 4.800 2.100 4.800 5 0 3.700-2.500 7.200-9.500 12.200z"/></svg></button>`;
+};
 
 function bandeiras() {
   const s = $('bandeiras'), l = s.clientWidth, a = s.clientHeight, n = Math.max(9, Math.round(l / 62)), p = l / n;
@@ -51,20 +56,24 @@ function montarCapa() {
 }
 
 function montarProximas() {
+  const pendentes = lembretes(cal.festas, marcas.favoritos, hoje);
+  $('lembrar').hidden = !pendentes.length;
+  $('lembretes').innerHTML = pendentes.map(({ festa: f, data, falta }) => `<li class="cartao tarefa"><button data-dia="${chave(f)}">${foto(f)}<span class="txt"><b>${esc(nomes(f))}</b>${redonda(f) ? '' : `${esc(tipo(f))}, `}${emDias(falta)}${anos(f, data) ? `, ${anos(f, data)}` : ''}</span></button>${coracao(f)}<button class="concluir" data-concluir="${esc(f.id)}" data-data="${iso(data)}">Concluído</button></li>`).join('');
+  $('dica').hidden = !cal.festas.length || Object.keys(marcas.favoritos).length > 0;
   $('lista').innerHTML = proximas(cal.festas, hoje).map((f) => {
-    const n = diasAte(f, hoje), perto = n <= 7;
-    return `<li><button class="${perto ? 'ja' : ''}" data-dia="${chave(f)}">${foto(f)}<span class="txt"><b>${esc(nomes(f))}</b>${redonda(f) ? '' : `${esc(tipo(f))}, `}${porExtenso(f, hoje)}${perto ? `<em>${n ? 'Hora do presente' : 'Mande os parabéns'}</em>` : ''}</span><span class="falta">${n || 'Hoje'}${n ? `<small>${n === 1 ? 'dia' : 'dias'}</small>` : ''}</span></button></li>`;
-  }).join('');
+    const n = diasAte(f, hoje), perto = n <= 7, conta = anos(f, proxima(f, hoje));
+    return `<li class="cartao ${perto ? 'ja' : ''}"><button data-dia="${chave(f)}">${foto(f)}<span class="txt"><b>${esc(nomes(f))}</b>${redonda(f) ? '' : `${esc(tipo(f))}, `}${porExtenso(f, hoje)}${conta ? `, ${conta}` : ''}${perto ? `<em>${n ? 'Hora do presente' : 'Mande os parabéns'}</em>` : ''}</span><span class="falta">${n || 'Hoje'}${n ? `<small>${n === 1 ? 'dia' : 'dias'}</small>` : ''}</span></button>${coracao(f)}</li>`;
+  }).join('') || '<li class="vazio">Ainda não há nenhuma festa com data.</li>';
 }
 
 function montarAno() {
   const este = hoje.getFullYear();
   $('titulo-ano').textContent = `O ano de ${ano}`;
-  $('anos').innerHTML = [este, este + 1].map((a) => `<button data-ano="${a}" aria-pressed="${a === ano}">${a}</button>`).join('');
+  $('anos').innerHTML = [...(cal.festas.some((f) => vale(f, este - 1)) ? [este - 1] : []), este, este + 1].map((a) => `<button data-ano="${a}" aria-pressed="${a === ano}">${a}</button>`).join('');
   $('nav').innerHTML = MESES.map((m, k) => `<a href="#mes-${k + 1}" data-mes="${k + 1}" ${ano === este && k === hoje.getMonth() ? 'aria-current="date"' : ''} aria-label="${m}">${m.slice(0, 3)}</a>`).join('');
   const especiais = cal.comemorativas.map((c) => ({ ...COMEMORATIVAS[c], ...COMEMORATIVAS[c].em(ano) }));
   $('meses').innerHTML = MESES.map((m, k) => {
-    const mes = k + 1, doMes = cal.festas.filter((f) => f.mes === mes).map((f) => ({ f, dia: noAno(f, ano).getDate() }));
+    const mes = k + 1, doMes = cal.festas.filter((f) => f.mes === mes && vale(f, ano)).map((f) => ({ f, dia: noAno(f, ano).getDate() }));
     let grade = 'DSTQQSS'.split('').map((s, i) => `<span aria-label="${SEMANA[i]}">${s}</span>`).join('') + '<i></i>'.repeat(new Date(ano, k, 1).getDay());
     for (let dia = 1; dia <= ultimoDia(ano, mes); dia++) {
       const fs = doMes.filter((x) => x.dia === dia).map((x) => x.f), e = especiais.find((x) => x.mes === mes && x.dia === dia);
@@ -82,29 +91,56 @@ function montarAno() {
   $('semdata').innerHTML = sem.length ? `Falta a data de aniversário:<div>${sem.map((p) => `<button data-pessoa="${esc(p.id)}"><span class="r">${retrato(p)}</span>${esc(p.nome)}</button>`).join('')}</div>` : '';
 }
 
-// Ideias de presente: por pessoa e só neste aparelho (R22)
-const guarda = () => `presentes:${cal.id}`;
-const ler = () => { try { return JSON.parse(localStorage.getItem(guarda()) || '{}'); } catch { return {}; } };
-function anotar(id, muda) {
-  try { const x = ler(); x[id] = { ...x[id], ...muda }; localStorage.setItem(guarda(), JSON.stringify(x)); } catch { /* sem espaço para guardar */ }
+// Ideias de presente (R22) e favoritos (R49): na conta de quem entrou, ou só neste aparelho
+let marcas = { presentes: {}, favoritos: {} };
+const gaveta = () => `marcas:${cal.id}`;
+const doAparelho = () => { try { return { presentes: {}, favoritos: {}, ...JSON.parse(localStorage.getItem(gaveta()) || '{}') }; } catch { return { presentes: {}, favoritos: {} }; } };
+const enviar = async (dados) => {
+  const r = await fetch(DADOS.replace(/dados$/, 'marcas'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados), keepalive: true });
+  if (!r.ok) throw new Error(r.status);
+};
+const espera = {};
+function marcar(grupo, id, valor, calma = 0) {
+  if (valor) marcas[grupo][id] = valor; else delete marcas[grupo][id];
+  if (!cal.marcas) {
+    try { localStorage.setItem(gaveta(), JSON.stringify(marcas)); } catch { /* sem espaço para guardar */ }
+    return;
+  }
+  const k = grupo + id;
+  clearTimeout(espera[k]);
+  espera[k] = setTimeout(() => enviar({ [grupo]: { [id]: valor } }).then(() => avisar(''), () => avisar('Não deu para guardar agora. Confira a internet e tente de novo.')), calma);
+}
+const avisar = (t) => { $('recado').textContent = t; $('recado').hidden = !t; };
+
+async function abrirMarcas() {
+  const local = doAparelho();
+  if (!cal.marcas) { marcas = local; return; }
+  marcas = cal.marcas;
+  // Ao entrar na conta, o que estava no aparelho vai junto, sem apagar o que já havia nela
+  const novas = (grupo, existe) => Object.fromEntries(Object.entries(local[grupo]).filter(([id]) => existe(id) && !marcas[grupo][id]));
+  const levar = { presentes: novas('presentes', (id) => gente.has(id)), favoritos: novas('favoritos', (id) => cal.festas.some((f) => f.id === id)) };
+  if (Object.keys(levar.presentes).length + Object.keys(levar.favoritos).length) {
+    try { await enviar(levar); } catch { return; }
+    Object.assign(marcas.presentes, levar.presentes); Object.assign(marcas.favoritos, levar.favoritos);
+  }
+  try { localStorage.removeItem(gaveta()); } catch { /* nada a fazer */ }
 }
 
 function ficha(id, festas) {
-  const p = gente.get(id), g = ler()[id] || {};
+  const p = gente.get(id), g = marcas.presentes[id] || {};
   const linhas = festas.map((f) => {
-    const anos = f.ano ? diaAnos(f) : 0;
-    return `<p>${esc(tipo(f))}${f.pessoas.length > 1 ? ` de ${esc(nomes(f))}` : ''}: ${porExtenso(f, hoje)}, ${emDias(diasAte(f, hoje))}${anos > 0 ? `. Completa ${anos} ${anos === 1 ? 'ano' : 'anos'}` : ''}</p>`;
+    const d = proxima(f, hoje), conta = anos(f, d);
+    return `<p class="festa">${coracao(f)}<span>${esc(tipo(f))}${f.pessoas.length > 1 ? ` de ${esc(nomes(f))}` : ''}: ${porExtenso(f, hoje)}${d ? `, ${emDias(diasAte(f, hoje))}` : ''}${conta ? `, ${conta}` : ''}</span></p>`;
   }).join('') || '<p>Falta a data do aniversário</p>';
-  return `<div class="pessoa"><span class="r">${retrato(p, p.nome)}</span><h3>${esc(p.nome)}</h3>${linhas}<div class="presente"><label for="ideia-${esc(id)}">Ideias de presente</label><textarea id="ideia-${esc(id)}" data-ideia="${esc(id)}" placeholder="Tamanho, cor preferida, o que já ganhou…">${esc(g.texto || '')}</textarea><label class="ok"><input type="checkbox" data-comprado="${esc(id)}" ${g.comprado ? 'checked' : ''}>Presente comprado</label><small>Só você vê: fica guardado neste aparelho.</small></div></div>`;
+  return `<div class="pessoa"><span class="r">${retrato(p, p.nome)}</span><h3>${esc(p.nome)}</h3>${linhas}<div class="presente"><label for="ideia-${esc(id)}">Ideias de presente</label><textarea id="ideia-${esc(id)}" data-ideia="${esc(id)}" maxlength="5000" placeholder="Tamanho, cor preferida, o que já ganhou…">${esc(g.texto || '')}</textarea><label class="ok"><input type="checkbox" data-comprado="${esc(id)}" ${g.comprado ? 'checked' : ''}>Presente comprado</label><small>Só você vê: fica guardado ${cal.marcas ? 'na sua conta' : 'neste aparelho'}.</small></div></div>`;
 }
-const diaAnos = (f) => { const h = hoje.getFullYear(); return (noAno(f, h) < hoje ? h + 1 : h) - f.ano; };
 
 function abrir(alvo) {
   aberta = alvo;
   let html;
   if (alvo.pessoa) html = ficha(alvo.pessoa, cal.festas.filter((f) => f.pessoas.includes(alvo.pessoa)));
   else {
-    const fs = cal.festas.filter((f) => chave(f) === alvo.dia);
+    const fs = cal.festas.filter((f) => chave(f) === alvo.dia && (vale(f, ano) || vale(f, hoje.getFullYear()) || proxima(f, hoje)));
     html = [...new Set(fs.flatMap((f) => f.pessoas))].map((id) => ficha(id, fs.filter((f) => f.pessoas.includes(id)))).join('');
   }
   $('gente').innerHTML = html;
@@ -114,24 +150,39 @@ function abrir(alvo) {
 
 async function carregar(qual) {
   atual = qual;
-  const resposta = await fetch(`exemplos/${qual}.json`);
+  const resposta = await fetch(DADOS || `exemplos/${qual}.json`);
   cal = await resposta.json();
+  cal.festas.forEach((f) => { f.id ??= [f.tipo, f.mes, f.dia, ...f.pessoas].join('-'); });
   gente = new Map(cal.pessoas.map((p) => [p.id, p]));
+  await abrirMarcas();
   montarCapa(); montarProximas(); montarAno();
-  $('exemplos').innerHTML = Object.entries(EXEMPLOS).map(([k, n]) => `<a href="#${k}" ${k === qual ? 'aria-current="page"' : ''}>${n}</a>`).join('');
+  if (!DADOS) $('exemplos').innerHTML = Object.entries(EXEMPLOS).map(([k, n]) => `<a href="#${k}" ${k === qual ? 'aria-current="page"' : ''}>${n}</a>`).join('');
 }
 
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-mes],[data-ano],[data-dia],[data-pessoa]');
+  const b = e.target.closest('[data-mes],[data-ano],[data-fav],[data-concluir],[data-dia],[data-pessoa]');
   if (b?.dataset.mes) { e.preventDefault(); $(`mes-${b.dataset.mes}`).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
   else if (b?.dataset.ano) { ano = +b.dataset.ano; montarAno(); }
+  else if (b?.dataset.fav) {
+    const id = b.dataset.fav, naFicha = $('gente').contains(b);
+    marcar('favoritos', id, marcas.favoritos[id] ? null : { desde: iso(hoje), concluido: null });
+    montarProximas();
+    if (naFicha) b.outerHTML = coracao(cal.festas.find((f) => f.id === id));
+    (naFicha ? $('gente') : $('lista')).querySelector(`[data-fav="${CSS.escape(id)}"]`)?.focus();
+  } else if (b?.dataset.concluir) {
+    const id = b.dataset.concluir;
+    marcar('favoritos', id, { ...marcas.favoritos[id], concluido: b.dataset.data });
+    montarProximas();
+    $('titulo-prox').focus();
+  }
   else if (b?.dataset.dia) abrir({ dia: b.dataset.dia });
   else if (b?.dataset.pessoa) abrir({ pessoa: b.dataset.pessoa });
   else if (e.target === $('ficha')) $('ficha').close();
 });
 $('fechar').addEventListener('click', () => $('ficha').close());
 $('ficha').addEventListener('close', () => { aberta = null; });
-$('gente').addEventListener('input', (e) => { if (e.target.dataset.ideia) anotar(e.target.dataset.ideia, { texto: e.target.value }); });
+const anotar = (id, muda, calma) => marcar('presentes', id, { texto: '', comprado: false, ...marcas.presentes[id], ...muda }, calma);
+$('gente').addEventListener('input', (e) => { if (e.target.dataset.ideia) anotar(e.target.dataset.ideia, { texto: e.target.value }, 600); });
 $('gente').addEventListener('change', (e) => { if (e.target.dataset.comprado) anotar(e.target.dataset.comprado, { comprado: e.target.checked }); });
 new ResizeObserver(bandeiras).observe($('bandeiras'));
 confetes();
@@ -146,7 +197,7 @@ async function rota() {
   document.title = exemplo ? cal.nome : 'Calendário de aniversários';
   scrollTo(0, 0);
 }
-addEventListener('hashchange', rota);
+if (!DADOS) addEventListener('hashchange', rota);
 
 async function montarInicio() {
   const grupos = await Promise.all(Object.keys(EXEMPLOS).map(async (k) => (await fetch(`exemplos/${k}.json`)).json()));
@@ -157,5 +208,7 @@ async function montarInicio() {
 // Ao atualizar a página publicada, volta para onde a pessoa estava
 const quente = window.claude?.hot;
 quente?.snapshot?.(() => ({ aberta, ano }));
-const iniciar = async (d) => { if (d?.ano) ano = d.ano; await rota(); if (d?.aberta && atual) abrir(d.aberta); montarInicio(); };
+const iniciar = async (d) => {
+  if (DADOS) { await carregar('calendario'); return; }
+  if (d?.ano) ano = d.ano; await rota(); if (d?.aberta && atual) abrir(d.aberta); montarInicio(); };
 if (quente?.ready) quente.ready(iniciar); else iniciar();

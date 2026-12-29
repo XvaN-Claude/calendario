@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% block titulo %}Meus calendários{% endblock %}
+{% set nomes = {familia: 'Família', trabalho: 'Trabalho', amigos: 'Amigos', outro: 'Outro grupo'} %}
+{% block conteudo %}
+<h1>Meus calendários</h1>
+{% if participacoes %}
+<ul class="cartoes">
+{% for p in participacoes %}{% set c = p.calendario %}
+  <li class="cartaz"><h2>{{ c.nome }}</h2><p>{{ nomes[c.tipo.value] }}. {{ p.papel.value == 'dono' ? 'Você é dono.' : 'Você participa.' }}</p>
+  <div class="acoes"><a class="botao" href="{{ path('calendario', {convite: c.convite}) }}">Abrir</a>{% if p.papel.value == 'dono' %}<a class="leve" href="{{ path('cuidar', {id: c.id}) }}">Cuidar</a>{% endif %}</div></li>
+{% endfor %}
+</ul>
+{% else %}<p>Você ainda não tem nenhum. Quando alguém mandar o link de um calendário, abra com esta conta, e ele aparece aqui.</p>{% endif %}
+{% if pode_criar %}
+<section class="cartaz estreito">
+  <h2>Criar um calendário</h2>
+  <form method="post">
+    <input type="hidden" name="_token" value="{{ csrf_token('app') }}">
+    <label>Nome<input name="nome" required maxlength="120" placeholder="Turma da Praça"></label>
+    <fieldset><legend>Para quem é?</legend><div class="escolhas">{% for t in tipos %}<label><input type="radio" name="tipo" value="{{ t.value }}" required>{{ nomes[t.value] }}</label>{% endfor %}</div></fieldset>
+    <button class="botao">Criar</button>
+  </form>
+</section>
+{% else %}<p class="recado-aviso">O produto ainda está em teste. Por enquanto, só convidados criam calendário.</p>{% endif %}
+{% endblock %}

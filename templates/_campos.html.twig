@@ -1,0 +1,15 @@
+{% macro data(dia, mes, ano, obrigatoria) %}
+{% set meses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'] %}
+<div class="data">
+  <label>Dia<input type="number" name="dia" min="1" max="31" inputmode="numeric" value="{{ dia }}"{{ obrigatoria ? ' required' }}></label>
+  <label>Mês<select name="mes"{{ obrigatoria ? ' required' }}><option value=""></option>{% for m in meses %}<option value="{{ loop.index }}"{{ mes == loop.index ? ' selected' }}>{{ m }}</option>{% endfor %}</select></label>
+  <label>Ano <small>(opcional)</small><input type="number" name="ano" min="1800" max="2200" inputmode="numeric" value="{{ ano }}"></label>
+</div>
+{% endmacro %}
+{% macro foto(rotulo) %}
+<label class="foto">{{ rotulo }}<input type="file" name="foto" accept="image/*" data-foto><span class="previa" hidden></span></label>
+{% endmacro %}
+{% macro gente(campo, pessoas, marcadas) %}
+<div class="escolhas">{% for p in pessoas %}<label><input type="checkbox" name="{{ campo }}[]" value="{{ p.id }}"{{ p in marcadas ? ' checked' }}>{{ p.nome }}</label>{% endfor %}</div>
+{% endmacro %}
+{% macro token() %}<input type="hidden" name="_token" value="{{ csrf_token('app') }}">{% endmacro %}

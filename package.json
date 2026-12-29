@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test testes/*.test.js",
-    "ver": "php -S localhost:8000 -t public"
+    "ver": "php -d variables_order=EGPCS -S localhost:8000 -t public"
   }
 }

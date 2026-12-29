@@ -34,6 +34,10 @@ echo "Publicação automática ligada: o servidor confere o GitHub a cada 5 minu
 
 if dokku letsencrypt:enable "$app"; then
   echo "Pronto: https://$endereco"
+  echo "Agora libere o seu e-mail para criar calendário:"
+  echo "  dokku run $app php bin/console app:liberar SEU_EMAIL"
+  echo "E, para entrar, peça o código na página e veja qual é com:"
+  echo "  dokku run $app php bin/console app:codigo SEU_EMAIL"
 else
   echo "A página está no ar em http://$endereco, mas o HTTPS não foi ligado."
   echo "Confira se o endereço aponta para este servidor, sem proxy, e se o Let's Encrypt tem um e-mail configurado."

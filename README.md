@@ -2,7 +2,7 @@
 
 Página em que qualquer pessoa cria o calendário do seu grupo, seja família, trabalho ou amigos, e todos recebem um aviso uma semana antes e no dia.
 
-**Situação:** a propaganda e os exemplos funcionam, com pessoas inventadas. Criar calendário, entrar e receber avisos ainda não.
+**Situação:** já dá para entrar, criar um calendário, cadastrar pessoas com foto, mandar o link e marcar favoritos. Faltam a lista de desejos, os convites pessoais, os avisos no celular e a entrada com o Google.
 
 ## Onde está cada coisa
 
@@ -34,4 +34,4 @@ Este repositório não guarda nome, foto nem data de pessoas reais. Tudo isso fi
 
 ## Ver no computador
 
-Com PHP 8.2 ou mais novo, Composer e Node.js instalados: `composer install`, depois `npm run ver` e abra `http://localhost:8000`. Para rodar os testes, `npm test`.
+Com PHP 8.2 ou mais novo, Composer e Node.js instalados: `composer install`, um PostgreSQL em `DATABASE_URL` (no arquivo `.env.local`), `php bin/console doctrine:migrations:migrate`, depois `npm run ver` e abra `http://localhost:8000`. Para rodar os testes, `npm test`.
