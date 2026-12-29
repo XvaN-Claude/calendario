@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Cria o aplicativo no Dokku, liga o HTTPS e agenda a publicação automática.
+# Uso, como administrador do servidor: bash instalar-no-dokku.sh ENDERECO
+# Pode ser rodado de novo: o que já existe é mantido.
+set -euo pipefail
+
+endereco="${1:?Informe o endereço, por exemplo: calendario.exemplo.com}"
+app=calendario
+origem=https://github.com/XvaN-Claude/calendario.git
+agenda="${AGENDA:-/etc/cron.d/calendario}"
+
+[ "$(id -u)" = 0 ] || { echo "Rode como administrador (root)."; exit 1; }
+command -v dokku >/dev/null || { echo "O Dokku não foi encontrado neste servidor."; exit 1; }
+
+dokku apps:exists "$app" >/dev/null 2>&1 || dokku apps:create "$app"
+dokku domains:set "$app" "$endereco"
+[ -n "$(dokku config:get "$app" APP_SECRET 2>/dev/null || true)" ] \
+  || dokku config:set --no-restart "$app" APP_SECRET="$(openssl rand -hex 32)" >/dev/null
+dokku git:sync --build "$app" "$origem" main
+
+echo "*/5 * * * * root PATH=/usr/local/bin:/usr/bin:/bin dokku git:sync --build-if-changes $app $origem main >/dev/null 2>&1" > "$agenda"
+echo "Publicação automática ligada: o servidor confere o GitHub a cada 5 minutos."
+
+if dokku letsencrypt:enable "$app"; then
+  echo "Pronto: https://$endereco"
+else
+  echo "A página está no ar em http://$endereco, mas o HTTPS não foi ligado."
+  echo "Confira se o endereço aponta para este servidor, sem proxy, e se o Let's Encrypt tem um e-mail configurado."
+  exit 1
+fi
