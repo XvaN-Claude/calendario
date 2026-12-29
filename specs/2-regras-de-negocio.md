@@ -33,7 +33,8 @@ As situações são:
 
 ### R05: O dono convida por link
 
-- **Está certo quando:** o link abre o calendário no celular do convidado, e trocar o link invalida o anterior
+- **Está certo quando:** o link abre o calendário para qualquer pessoa que o tenha, sem conta, e trocar o link invalida o anterior
+- **O link é secreto:** tem um código impossível de adivinhar e não aparece em buscadores
 - **Situação:** A fazer
 
 ### R06: O dono apaga o calendário
