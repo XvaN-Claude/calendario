@@ -12,6 +12,8 @@ Tudo o que identifica alguém fica no banco de dados e no armazenamento privado 
 | Participantes | Quem tem conta e participa de cada calendário e com qual papel | Conta e calendário |
 | Pessoas | Nome, foto, destaque na capa | Calendário |
 | Festas | Tipo, dia, mês, ano opcional e nome livre | Calendário e uma ou duas pessoas |
+| Fotos da festa | Uma ou mais fotos daquela data | Festa |
+| Presentes | Ideia anotada e se já foi comprado | Conta e pessoa |
 | Mensagens do mês | Texto que o dono escreveu para cada mês | Calendário |
 | Aparelhos | Endereço técnico para enviar o aviso | Calendário e, se houver, conta |
 | Avisos enviados | O que já foi mandado, para não repetir | Festa e aparelho |
@@ -23,7 +25,7 @@ Tudo o que identifica alguém fica no banco de dados e no armazenamento privado 
 - As fotos não têm endereço público: passam sempre pelo servidor.
 - Pessoa cadastrada não precisa ter conta.
 - Apagar um calendário apaga tudo o que está ligado a ele.
-- Ideias de presente não vão para o banco: ficam no aparelho.
+- Ideias de presente só vão para o banco quando a pessoa está logada, e só ela lê. Sem login, ficam no aparelho.
 
 ## Exemplos e testes
 

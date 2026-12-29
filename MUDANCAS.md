@@ -4,6 +4,8 @@ Cada mudança ganha um número, da mais nova para a mais antiga. Quem pede não 
 
 | Nº | Data | O que mudou | Afeta | Situação |
 | --- | --- | --- | --- | --- |
+| M018 | 29/12/2026 | A marca "Presente comprado" e as ideias ficam no aparelho sem login, e no banco com login | R22; Dados; T24 | Aprovada |
+| M017 | 29/12/2026 | Cada festa pode ter uma ou mais fotos | R35 nova; Dados; T06 | Aprovada |
 | M016 | 29/12/2026 | O dono pode compartilhar a permissão de dono com outras pessoas, que precisam ter login | R34 nova; R33; Dados; T05 | Aprovada |
 | M015 | 29/12/2026 | O dono é quem cria o calendário | R33 nova; T05 | Aprovada |
 | M014 | 29/12/2026 | Erros da página avisados por e-mail e uma rotina diária para preparar correções ficam como ideia, para depois da publicação | Decisões em aberto | Concluída |

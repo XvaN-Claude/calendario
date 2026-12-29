@@ -95,6 +95,12 @@ As situações são:
 - **Está certo quando:** o dono escolhe aniversário, casamento ou outra data com nome livre, como "tempo de casa"
 - **Situação:** A fazer
 
+### R35: Cada festa pode ter uma ou mais fotos
+
+- **Está certo quando:** o dono junta fotos que representem aquela data, como as do casamento, e elas aparecem ao abrir o dia
+- **Sem foto da festa:** aparece a foto da pessoa
+- **Situação:** A fazer
+
 ### R10: A pessoa pode ficar sem data
 
 - **Está certo quando:** ela aparece no grupo, fora do calendário, com o lembrete de que falta a data
@@ -159,8 +165,11 @@ As situações são:
 
 ### R22: Cada participante anota ideias de presente
 
-- **Está certo quando:** a anotação e a marca "Presente comprado" são de uma pessoa só e ficam no aparelho de quem anotou
-- **Situação:** Na demonstração
+- **Está certo quando:** a anotação e a marca "Presente comprado" são de quem anotou, e ninguém mais vê
+- **Sem login:** ficam só no aparelho, e somem se a pessoa trocar de celular ou limpar o navegador
+- **Com login:** ficam no banco e aparecem em qualquer aparelho em que ela entrar
+- **Ao entrar na conta:** o que estava no aparelho vai junto, sem apagar o que já havia na conta
+- **Situação:** Na demonstração, só a parte sem login
 
 ## Avisos
 
