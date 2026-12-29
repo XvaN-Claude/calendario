@@ -226,13 +226,13 @@ As situações são:
 - **O nome não leva ano:** o calendário se chama, por exemplo, "Turma da Praça", e o ano é só o que está na tela
 - **Situação:** Na demonstração, a repetição das datas
 
-### R48: O dono encerra uma festa sem apagar o passado
+### R48: A festa pode ter início e fim
 
-- **Está certo quando:** o dono escolhe "Encerrar", e a festa para de se repetir dali para a frente, sem aparecer nem avisar; os anos anteriores ficam como estavam, com as fotos
-- **O motivo é opcional:** como uma separação. Só os donos veem
-- **É reversível:** o dono reabre, e a festa volta a se repetir
+- **Está certo quando:** com um fim informado, a festa aparece até essa data e depois para de aparecer e de avisar; os anos anteriores ficam como estavam, com as fotos
+- **O início é a data que se comemora:** como o nascimento ou o casamento. A festa não aparece antes dele, e o ano dele é opcional (R11)
+- **O fim é opcional:** sem fim, a festa se repete todo ano. Para ela voltar, basta o dono tirar o fim
 - **Apagar é outra coisa:** serve para cadastro errado, e tira a festa de todos os anos
-- **As pessoas ficam:** encerrar um casamento não mexe no aniversário de ninguém
+- **As pessoas ficam:** pôr fim em um casamento não mexe no aniversário de ninguém
 - **Situação:** A fazer
 
 ### R18: A foto fica no dia da festa
