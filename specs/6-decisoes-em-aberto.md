@@ -6,7 +6,8 @@ Nenhuma impede começar o código.
 - [x] **Como o dono entra?** Com o Google, se quiser, ou com um código por e-mail (M004).
 - [x] **O participante precisa de conta?** Para ver e receber avisos, não: basta o link (M006). Algumas ações vão pedir login; ver as ideias abaixo.
 - [ ] Qual é o nome do produto?
-- [ ] O dono pode nomear ajudantes para cadastrar pessoas?
+- [x] **O dono pode ter ajuda para cuidar do calendário?** Sim, compartilhando a permissão de dono com quem tem conta (M016).
+- [ ] Quem recebeu a permissão de dono pode apagar o calendário e tirar outros donos? (R34)
 - [ ] Como é a capa de cada tipo? Proposta na demonstração: árvore para família, prédio para trabalho e balões para amigos.
 - [x] Onde o produto fica hospedado? Em servidor próprio, com Dokku (M009).
 - [ ] Será sempre grátis?

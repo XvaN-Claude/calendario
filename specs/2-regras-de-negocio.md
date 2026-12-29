@@ -28,8 +28,15 @@ As situações são:
 
 ### R33: O dono é quem cria o calendário
 
-- **Está certo quando:** quem cria vira dono na hora, sem precisar pedir nem configurar nada, e só ele vê as opções de cuidar daquele calendário
+- **Está certo quando:** quem cria vira dono na hora, sem precisar pedir nem configurar nada, e só os donos veem as opções de cuidar daquele calendário
 - **Vale por calendário:** a mesma pessoa pode ser dona de um e só participar de outro
+- **Situação:** A fazer
+
+### R34: O dono pode compartilhar a permissão de dono
+
+- **Está certo quando:** o dono escolhe outra pessoa, ela entra com a própria conta e passa a cuidar do calendário também
+- **Exige login:** sem entrar na conta, ninguém é dono, mesmo tendo o link do calendário
+- **Falta decidir:** se quem recebeu a permissão também pode apagar o calendário e tirar outros donos
 - **Situação:** A fazer
 
 ### R02: O calendário tem um tipo

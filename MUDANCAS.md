@@ -4,6 +4,7 @@ Cada mudança ganha um número, da mais nova para a mais antiga. Quem pede não 
 
 | Nº | Data | O que mudou | Afeta | Situação |
 | --- | --- | --- | --- | --- |
+| M016 | 29/12/2026 | O dono pode compartilhar a permissão de dono com outras pessoas, que precisam ter login | R34 nova; R33; Dados; T05 | Aprovada, falta um detalhe |
 | M015 | 29/12/2026 | O dono é quem cria o calendário | R33 nova; T05 | Aprovada |
 | M014 | 29/12/2026 | Erros da página avisados por e-mail e uma rotina diária para preparar correções ficam como ideia, para depois da publicação | Decisões em aberto | Concluída |
 | M013 | 29/12/2026 | O repositório não guarda nada sobre o servidor, e ganha um passo a passo para qualquer pessoa instalar no próprio Dokku | R28; Publicação | Concluída |

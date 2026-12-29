@@ -8,7 +8,7 @@ Tudo o que identifica alguém fica no banco de dados e no armazenamento privado 
 | --- | --- | --- |
 | Contas | E-mail e nome de quem entra, e se usa o Google ou o código | |
 | Liberados | E-mails que podem criar calendário na fase de teste | |
-| Calendários | Nome, tipo, tema, fuso e link de convite | Conta do dono |
+| Calendários | Nome, tipo, tema, fuso e link de convite | Conta de quem criou |
 | Participantes | Quem tem conta e participa de cada calendário e com qual papel | Conta e calendário |
 | Pessoas | Nome, foto, destaque na capa | Calendário |
 | Festas | Tipo, dia, mês, ano opcional e nome livre | Calendário e uma ou duas pessoas |
@@ -18,6 +18,7 @@ Tudo o que identifica alguém fica no banco de dados e no armazenamento privado 
 
 ## Regras dos dados
 
+- Um calendário pode ter vários donos. Quem é dono fica em Participantes, pelo papel.
 - Toda consulta informa o calendário, e o servidor confere se a pessoa participa dele.
 - As fotos não têm endereço público: passam sempre pelo servidor.
 - Pessoa cadastrada não precisa ter conta.
