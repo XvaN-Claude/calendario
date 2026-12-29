@@ -4,6 +4,7 @@ Cada mudança ganha um número, da mais nova para a mais antiga. Quem pede não 
 
 | Nº | Data | O que mudou | Afeta | Situação |
 | --- | --- | --- | --- | --- |
+| M021 | 29/12/2026 | A festa tem título, festejados e envolvidos, que cuidam da lista de desejos; pessoa e conta são separadas, sem troca de perfil | R40; R41 e R42 novas; Dados; T27 | Aprovada |
 | M020 | 29/12/2026 | O convite pessoal liga a conta ao nome, e o aniversariante monta a sua lista de desejos; "poucos passos" vira princípio | R39 e R40 novas; Princípios; Dados; T26 | Aprovada |
 | M019 | 29/12/2026 | Quem está logado troca as fotos; o dono vê o histórico, desfaz e pode proibir a troca | R36, R37 e R38 novas; Dados; T25 | Aprovada |
 | M018 | 29/12/2026 | A marca "Presente comprado" e as ideias ficam no aparelho sem login, e no banco com login | R22; Dados; T24 | Aprovada |

@@ -128,9 +128,24 @@ As situações são:
 - **É diferente do link do calendário (R05):** aquele é para o grupo todo ver; este é de uma pessoa
 - **Situação:** A fazer
 
-### R40: O aniversariante monta a sua lista de desejos
+### R40: Os envolvidos montam a lista de desejos da festa
 
-- **Está certo quando:** quem está ligado ao próprio nome escreve, muda e apaga os seus desejos, e quem vê o calendário vê a lista na ficha dele
+- **Está certo quando:** cada festa tem a sua lista; só os envolvidos (R41), com login, escrevem, mudam e apagam desejos; e quem vê o calendário vê a lista ao abrir a festa
+- **Quem não tem conta:** a lista é preenchida por outro envolvido, como o pai ou a mãe de uma criança
+- **Situação:** A fazer
+
+### R41: Cada festa tem título, quem faz a festa e os envolvidos
+
+- **Está certo quando:** ao criar a festa, o dono marca quem é festejado e, se quiser, mais alguém envolvido, inclusive ele mesmo
+- **Festejado:** de quem é a festa. É uma pessoa no aniversário, e duas ou mais em um casamento. O rosto dele aparece no calendário
+- **Envolvido:** todo festejado é envolvido. O dono pode juntar outros que ajudam, como o pai no aniversário do filho; eles cuidam da lista, mas a festa e os avisos continuam em nome do festejado
+- **O título vem pronto:** como "Aniversário de Joãozinho", e o dono muda se quiser
+- **Situação:** A fazer
+
+### R42: Pessoa e conta são coisas separadas
+
+- **Está certo quando:** o dono cadastra todo mundo como pessoa, mesmo quem nunca vai entrar, e o convite pessoal (R39) liga uma conta a uma pessoa
+- **Uma conta, uma pessoa:** em cada calendário, a conta representa só uma pessoa, e não existe troca de perfil. Quem cuida da festa de um filho entra como envolvido, sendo ele mesmo
 - **Situação:** A fazer
 
 ### R10: A pessoa pode ficar sem data

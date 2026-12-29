@@ -8,7 +8,8 @@ Nenhuma impede começar o código.
 - [ ] Qual é o nome do produto?
 - [x] **O dono pode ter ajuda para cuidar do calendário?** Sim, compartilhando a permissão de dono com quem tem conta (M016).
 - [x] **Quem recebeu a permissão de dono pode apagar o calendário e tirar outros donos?** Não, só quem criou (M016).
-- [ ] Quem não tem conta, como uma criança, pode ter lista de desejos? (R40)
+- [x] **Quem não tem conta, como uma criança, pode ter lista de desejos?** Sim, outro envolvido na festa preenche (M021).
+- [x] **Uma conta pode responder por duas pessoas, trocando de perfil?** Não, uma conta é uma pessoa só (M021).
 - [ ] Quem está logado vê que outra pessoa já comprou o presente, menos o aniversariante? Por enquanto, cada um vê só a própria marca (R22).
 - [ ] Como é a capa de cada tipo? Proposta na demonstração: árvore para família, prédio para trabalho e balões para amigos.
 - [x] Onde o produto fica hospedado? Em servidor próprio, com Dokku (M009).
