@@ -1,6 +1,6 @@
 # Plano técnico
 
-Um site instalável em servidor próprio, publicado com o Dokku, com banco de dados, fotos em pasta privada e uma rotina que envia os avisos.
+Um site instalável em servidor próprio, publicado com o Dokku, com banco de dados e uma rotina que envia os avisos.
 
 ## As partes
 
@@ -12,7 +12,7 @@ Um site instalável em servidor próprio, publicado com o Dokku, com banco de da
 | Servidor | Confere quem é a pessoa e o que ela pode ver | Symfony 7.4, a versão de suporte longo, em um aplicativo do Dokku | R03 a R06, R27 |
 | Entrada | Login com o Google, opcional, ou código por e-mail | OpenID Connect do Google e um serviço de envio de e-mail, a escolher na T04 | R01, R30 |
 | Banco | Guarda contas, calendários, pessoas e festas | PostgreSQL, pelo plugin do Dokku | R01 a R12 |
-| Fotos | Guarda as imagens sem endereço público | Pasta permanente do Dokku, fora do código | R08, R27 |
+| Fotos | Guarda as imagens sem endereço público | No próprio PostgreSQL, já reduzidas e sem a localização que o celular grava | R08, R27 |
 | HTTPS | Protege o acesso; sem ele os avisos não funcionam | Let's Encrypt, pelo plugin do Dokku | R23 a R27 |
 | Instalação | Vira ícone e recebe notificação com a página fechada | Manifesto e service worker | R23 a R26 |
 | Rotina de avisos | Procura as festas de hoje e de daqui a 7 dias | Tarefa agendada do Dokku e Web Push | R23, R24 |
@@ -38,6 +38,8 @@ config/           configuração do Symfony, sem nenhum segredo
 migrations/       formato das tabelas, sem nenhum dado (nasce na T02)
 testes/           testes das regras
 ```
+- **Fotos no banco:** uma cópia de segurança leva tudo junto, e apagar uma pessoa apaga a foto de verdade. Se um dia o volume pesar, muda-se para uma pasta.
+- **Primeira entrada:** sem o envio de e-mail configurado, o responsável tira o código de entrada por um comando no servidor.
 
 ## Riscos
 

@@ -15,6 +15,7 @@ As situações são:
 ### R32: A entrada do produto é uma propaganda
 
 - **Está certo quando:** quem chega entende em poucos segundos o que é, por que usar isto e não uma agenda comum, e abre um exemplo com um toque
+- **É curta:** mostra só o mais interessante, em poucas frases, e não a lista de regras
 - **É honesta:** o que ainda não funciona aparece marcado como "Em breve"
 - **Acompanha as regras:** quando uma regra muda o que o produto oferece, a propaganda muda junto
 - **Situação:** Na demonstração
@@ -214,6 +215,15 @@ As situações são:
 
 - **Está certo quando:** com 7 dias ou menos, o cartão muda e diz "Hora do presente"; no dia, "Mande os parabéns"
 - **Situação:** Na demonstração
+
+### R49: O favorito só sai da lista quando a pessoa conclui
+
+- **Está certo quando:** cada festa tem um coração; quem toca nele marca como favorita, e ela entra em "Para não esquecer" uma semana antes, continua lá depois que o dia passa ("foi ontem", "foi há 3 dias") e só sai quando a pessoa toca em "Concluído"
+- **Volta sozinha:** no ano seguinte, a festa favorita aparece de novo
+- **Não cobra o que já passou:** uma festa marcada hoje só vale das próximas datas em diante
+- **É de cada um:** ninguém vê os favoritos dos outros. Sem login, ficam no aparelho; com login, na conta, como na R22
+- **O coração cheio ou vazio vem com texto para quem usa leitor de tela**
+- **Situação:** A fazer
 
 ### R17: O calendário mostra os 12 meses do ano
 

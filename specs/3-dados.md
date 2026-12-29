@@ -1,6 +1,6 @@
 # Dados
 
-Tudo o que identifica alguém fica no banco de dados e no armazenamento privado de fotos. O repositório guarda só o formato.
+Tudo o que identifica alguém fica no banco de dados, inclusive as fotos. O repositório guarda só o formato.
 
 ## O que o banco guarda
 
@@ -18,6 +18,8 @@ Tudo o que identifica alguém fica no banco de dados e no armazenamento privado 
 | Histórico de fotos | Foto anterior, quem trocou e quando | Pessoa ou festa, e conta |
 | Presentes | Ideia anotada só para si e se já foi comprado | Conta e pessoa |
 | Compras | Desejo da lista já comprado, e por quem | Desejo e conta |
+| Favoritos | Desde quando e até que data foi concluído | Festa e conta |
+| Códigos de entrada | Código de uso único, embaralhado, com validade curta | E-mail |
 | Mensagens do mês | Texto que o dono escreveu para cada mês | Calendário |
 | Aparelhos | Endereço técnico para enviar o aviso | Calendário e, se houver, conta |
 | Avisos enviados | O que já foi mandado, para não repetir | Festa e aparelho |

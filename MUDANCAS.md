@@ -4,6 +4,9 @@ Cada mudança ganha um número, da mais nova para a mais antiga. Quem pede não 
 
 | Nº | Data | O que mudou | Afeta | Situação |
 | --- | --- | --- | --- | --- |
+| M033 | 29/12/2026 | As fotos ficam no próprio banco, em vez de uma pasta à parte | Dados; Plano técnico | Em construção |
+| M032 | 29/12/2026 | A página inicial é um resumo do mais interessante, com o caminho para entrar e criar | R32; T20 | Em construção |
+| M031 | 29/12/2026 | Favoritos com coração, que funcionam como tarefa: só saem da lista com "Concluído" | R49 nova; Dados; T29 | Em construção |
 | M030 | 29/12/2026 | Com o ano da data, a página conta os anos e a festa vale desde então; sem ele, vale desde o ano do cadastro | R11 e R48; Dados | Aprovada |
 | M029 | 29/12/2026 | Por padrão, o início da festa é o dia em que ela foi cadastrada | R48; Dados | Aprovada |
 | M028 | 29/12/2026 | No lugar de "encerrar", a festa tem início e fim: passou do fim, para de aparecer | R48; Dados; T06 e T27 | Aprovada |

@@ -22,6 +22,7 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 - [ ] T06: cadastro de pessoas, festas e fotos (R07 a R12, R35, R41, R43, R47, R48)
 - [ ] T24: ideias de presente e "comprado" na conta de quem está logado, e a marca que o grupo vê (R22, R45)
 - [ ] T25: troca de fotos por quem está logado, com histórico e proibição (R36 a R38, R44)
+- [ ] T29: favoritos e "Para não esquecer" (R49)
 - [ ] T07: convite e participação (R05)
 - [ ] T26: convite pessoal e lista de desejos (R39 a R42)
 - [ ] T28: desejo a partir do link da loja, conferido com lojas reais (R46)
