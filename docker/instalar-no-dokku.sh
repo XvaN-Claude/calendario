@@ -1,21 +1,32 @@
 #!/usr/bin/env bash
-# Cria o aplicativo no Dokku, liga o HTTPS e agenda a publicação automática.
+# Cria o aplicativo e o banco no Dokku, liga o HTTPS e agenda a publicação automática.
 # Uso, como administrador do servidor: bash instalar-no-dokku.sh ENDERECO
 # Pode ser rodado de novo: o que já existe é mantido.
 set -euo pipefail
 
 endereco="${1:?Informe o endereço, por exemplo: calendario.exemplo.com}"
 app=calendario
+banco=calendario-banco
 origem=https://github.com/XvaN-Claude/calendario.git
 agenda="${AGENDA:-/etc/cron.d/calendario}"
 
 [ "$(id -u)" = 0 ] || { echo "Rode como administrador (root)."; exit 1; }
 command -v dokku >/dev/null || { echo "O Dokku não foi encontrado neste servidor."; exit 1; }
+for plugin in postgres letsencrypt; do
+  dokku plugin:installed "$plugin" >/dev/null 2>&1 || {
+    echo "Falta o plugin $plugin. Instale com:"
+    echo "  dokku plugin:install https://github.com/dokku/dokku-$plugin.git --name $plugin"
+    exit 1
+  }
+done
 
 dokku apps:exists "$app" >/dev/null 2>&1 || dokku apps:create "$app"
 dokku domains:set "$app" "$endereco"
 [ -n "$(dokku config:get "$app" APP_SECRET 2>/dev/null || true)" ] \
   || dokku config:set --no-restart "$app" APP_SECRET="$(openssl rand -hex 32)" >/dev/null
+dokku postgres:exists "$banco" >/dev/null 2>&1 || dokku postgres:create "$banco"
+[ -n "$(dokku config:get "$app" DATABASE_URL 2>/dev/null || true)" ] \
+  || dokku postgres:link "$banco" "$app" --no-restart >/dev/null
 dokku git:sync --build "$app" "$origem" main
 
 echo "*/5 * * * * root PATH=/usr/local/bin:/usr/bin:/bin dokku git:sync --build-if-changes $app $origem main >/dev/null 2>&1" > "$agenda"

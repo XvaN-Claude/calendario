@@ -17,6 +17,14 @@ test('Nenhum e-mail, telefone ou CPF escrito nos arquivos', () => {
   assert.deepEqual(achados, []);
 });
 
+test('Nenhum endereço de servidor escrito nos arquivos', () => {
+  const locais = /^(127\.|0\.0\.0\.0$)/;
+  // O composer.lock só tem versões de pacotes, que parecem endereços
+  const achados = arquivos.filter((a) => a !== 'composer.lock').flatMap((a) => (readFileSync(new URL(a, raiz), 'utf8').match(/(?<![\w.])(\d{1,3}\.){3}\d{1,3}(?![\w.])/g) ?? [])
+    .filter((ip) => !locais.test(ip)).map((ip) => `${a}: ${ip}`));
+  assert.deepEqual(achados, []);
+});
+
 test('Todo exemplo se declara como exemplo e não traz foto', () => {
   for (const a of arquivos.filter((x) => x.startsWith('public/exemplos/'))) {
     const c = JSON.parse(readFileSync(new URL(a, raiz), 'utf8'));

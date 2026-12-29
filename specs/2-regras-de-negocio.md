@@ -179,7 +179,7 @@ As situações são:
 
 ### R28: O projeto não guarda dados reais
 
-- **Está certo quando:** uma verificação automática não encontra foto nem dado pessoal nos arquivos, e todo exemplo usa pessoas inventadas
+- **Está certo quando:** uma verificação automática não encontra foto, dado pessoal nem endereço de servidor nos arquivos, e todo exemplo usa pessoas inventadas
 - **Situação:** Concluída, com verificação automática a cada teste
 
 ### R29: Quem foi cadastrado pode pedir para sair

@@ -2,11 +2,35 @@
 
 O servidor busca o código neste repositório, que é público. Por isso não existe chave nem senha para guardar no GitHub.
 
-## 1. O endereço
+Este passo a passo serve para qualquer pessoa que queira ter o produto no próprio servidor. Os endereços e e-mails são exemplos: troque pelos seus e nunca os grave no repositório.
 
-Na Cloudflare, crie um registro do tipo A com o endereço escolhido e o IP do servidor, **sem proxy** (só DNS, com a nuvem cinza). Assim o Let's Encrypt fala direto com o servidor.
+## 1. Um servidor com Dokku
 
-## 2. Uma vez só, no servidor
+Se você já usa o Dokku, pule para o passo 2.
+
+É preciso um servidor novo com Ubuntu ou Debian e pelo menos 1 GB de memória. Pegue a versão atual na [página oficial de instalação](https://dokku.com/docs/getting-started/installation/) e rode, trocando `VERSAO`:
+
+```bash
+wget -NP . https://dokku.com/install/VERSAO/bootstrap.sh
+sudo DOKKU_TAG=VERSAO bash bootstrap.sh
+```
+
+## 2. Banco e HTTPS
+
+Como administrador, instale os dois plugins, uma vez por servidor. O e-mail serve para o Let's Encrypt avisar de problemas no certificado:
+
+```bash
+dokku plugin:install https://github.com/dokku/dokku-postgres.git --name postgres
+dokku plugin:install https://github.com/dokku/dokku-letsencrypt.git --name letsencrypt
+dokku letsencrypt:set --global email SEU_EMAIL
+dokku letsencrypt:cron-job --add
+```
+
+## 3. O endereço
+
+Onde você cuida do seu domínio, crie um registro do tipo A com o endereço escolhido e o IP do servidor. Na Cloudflare, deixe **sem proxy** (só DNS, com a nuvem cinza). Assim o Let's Encrypt fala direto com o servidor.
+
+## 4. Instalar o calendário
 
 Como administrador, troque `calendario.exemplo.com` pelo endereço escolhido:
 
@@ -15,14 +39,18 @@ curl -fsSLO https://raw.githubusercontent.com/XvaN-Claude/calendario/main/docker
 bash instalar-no-dokku.sh calendario.exemplo.com
 ```
 
-O [script](docker/instalar-no-dokku.sh) cria o aplicativo `calendario`, publica a página, liga o HTTPS e agenda a publicação automática. Ele não mexe nos outros aplicativos e pode ser rodado de novo. É preciso ter o plugin do Let's Encrypt, com um e-mail configurado.
+O [script](docker/instalar-no-dokku.sh) cria o aplicativo `calendario` e o banco `calendario-banco`, publica a página, liga o HTTPS e agenda a publicação automática. Ele não mexe nos outros aplicativos e pode ser rodado de novo.
 
-## 3. Daí em diante
+## 5. Daí em diante
 
 A cada 5 minutos, o servidor confere este repositório e só publica quando algo mudou. Para desligar, apague `/etc/cron.d/calendario`.
 
-Se a versão nova não responder, o Dokku mantém a anterior no ar.
+As mudanças no formato do banco são aplicadas antes de cada versão entrar no ar. Se a versão nova não responder, o Dokku mantém a anterior no ar.
 
 ## O que ainda não faz parte
 
-O banco (PostgreSQL) entra na T02, com os comandos anotados aqui.
+A cópia de segurança automática do banco e das fotos (T22). Até lá, não cadastre dados que você não possa perder. Para copiar o banco à mão:
+
+```bash
+dokku postgres:export calendario-banco > calendario.dump
+```

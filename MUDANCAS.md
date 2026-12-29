@@ -4,6 +4,9 @@ Cada mudança ganha um número, da mais nova para a mais antiga. Quem pede não 
 
 | Nº | Data | O que mudou | Afeta | Situação |
 | --- | --- | --- | --- | --- |
+| M014 | 29/12/2026 | Erros da página avisados por e-mail e uma rotina diária para preparar correções ficam como ideia, para depois da publicação | Decisões em aberto | Concluída |
+| M013 | 29/12/2026 | O repositório não guarda nada sobre o servidor, e ganha um passo a passo para qualquer pessoa instalar no próprio Dokku | R28; Publicação | Concluída |
+| M012 | 29/12/2026 | Banco PostgreSQL com as primeiras tabelas; a tela segue em JavaScript simples, sem React por enquanto | T02; Dados; Plano técnico | Em construção |
 | M011 | 29/12/2026 | O endereço aponta direto para o servidor, sem o proxy da Cloudflare, e a instalação no Dokku vira um comando só | Publicação; T13 e T21 | Em construção |
 | M010 | 29/12/2026 | O servidor passa a ser feito em Symfony, e cada mudança no GitHub é publicada sozinha no Dokku | Plano técnico; T13, T21 e T23 | Em construção |
 | M009 | 29/12/2026 | O produto passa a ser hospedado em servidor próprio, com Dokku, no lugar da Cloudflare | Plano técnico; T13, T21 e T22 | Aprovada |

@@ -5,7 +5,7 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 ## 1. Base genérica
 
 - [x] T01: página do calendário para qualquer grupo, com um grupo inventado de exemplo (R10, R13 a R22)
-- [ ] T02: formato do banco de dados (R01 a R12)
+- [x] T02: formato do banco de dados (R01 a R12)
 - [x] T03: verificação automática contra dados pessoais no repositório (R28)
 
 - [x] T20: página inicial de propaganda (R32)

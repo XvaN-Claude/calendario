@@ -1,4 +1,9 @@
 {
+  "scripts": {
+    "dokku": {
+      "predeploy": "php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration"
+    }
+  },
   "healthchecks": {
     "web": [
       { "type": "startup", "name": "a página inicial responde", "path": "/", "attempts": 5, "wait": 3 }

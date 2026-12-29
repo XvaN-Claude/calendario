@@ -9,11 +9,11 @@ Tudo o que identifica alguém fica no banco de dados e no armazenamento privado 
 | Contas | E-mail e nome de quem entra, e se usa o Google ou o código | |
 | Liberados | E-mails que podem criar calendário na fase de teste | |
 | Calendários | Nome, tipo, tema, fuso e link de convite | Conta do dono |
-| Participantes | Quem participa de cada calendário e com qual papel | Conta e calendário |
+| Participantes | Quem tem conta e participa de cada calendário e com qual papel | Conta e calendário |
 | Pessoas | Nome, foto, destaque na capa | Calendário |
-| Festas | Tipo, dia, mês e ano opcional | Calendário e uma ou duas pessoas |
+| Festas | Tipo, dia, mês, ano opcional e nome livre | Calendário e uma ou duas pessoas |
 | Mensagens do mês | Texto que o dono escreveu para cada mês | Calendário |
-| Aparelhos | Endereço técnico para enviar o aviso | Participante e calendário |
+| Aparelhos | Endereço técnico para enviar o aviso | Calendário e, se houver, conta |
 | Avisos enviados | O que já foi mandado, para não repetir | Festa e aparelho |
 
 ## Regras dos dados

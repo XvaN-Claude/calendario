@@ -1,0 +1,15 @@
+doctrine:
+    dbal:
+        # No servidor, o Dokku informa DATABASE_URL quando o banco é ligado ao aplicativo
+        url: '%env(DATABASE_URL)%'
+        # Versão mínima do PostgreSQL; as mais novas também servem
+        server_version: '16.0'
+    orm:
+        naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
+        controller_resolver:
+            auto_mapping: false
+        mappings:
+            App:
+                type: attribute
+                dir: '%kernel.project_dir%/src/Entity'
+                prefix: 'App\Entity'

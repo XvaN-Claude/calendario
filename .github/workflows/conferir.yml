@@ -9,6 +9,16 @@ permissions:
 jobs:
   conferir:
     runs-on: ubuntu-24.04
+    services:
+      banco:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: calendario
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 20
+    env:
+      DATABASE_URL: postgres://postgres:teste@localhost:5432/calendario
     steps:
       - uses: actions/checkout@v4
       - name: Testes
@@ -17,6 +27,8 @@ jobs:
         run: docker build -t calendario .
       - name: Abrir a página na imagem
         run: |
+          docker run --rm --network host -e DATABASE_URL calendario php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
+          docker run --rm --network host -e DATABASE_URL calendario php bin/console doctrine:schema:validate
           docker run -d --name teste -p 5000:5000 calendario
           for i in $(seq 20); do curl -fs localhost:5000/ -o pagina.html && break; sleep 1; done
           grep -q "amigo secreto de todos os dias" pagina.html || { docker logs teste; exit 1; }

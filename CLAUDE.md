@@ -7,7 +7,7 @@
 - Número nunca é reaproveitado: regra que sai fica marcada como "Retirada", com o número da mudança.
 - Respeite os princípios de `specs/1-objetivo-e-principios.md`.
 - Nunca grave nome, foto, data ou e-mail de pessoas reais em arquivo, exemplo, teste ou mensagem de commit. Use pessoas inventadas.
-- Nunca grave senhas ou chaves no repositório.
+- Nunca grave senhas ou chaves no repositório, nem informação do servidor: IP, domínio, provedor ou usuário. Nos guias, use exemplos.
 - O produto serve para qualquer grupo: não escreva textos que suponham uma família.
 - Nunca use só a cor para passar informação.
 - Ao terminar, confira os critérios de aceite e atualize a situação da regra, da tarefa e da mudança.

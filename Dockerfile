@@ -10,6 +10,8 @@ FROM php:8.4-apache
 ENV APP_ENV=prod APP_DEBUG=0 PORT=5000
 WORKDIR /app
 COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
+RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev \
+    && docker-php-ext-install pdo_pgsql && rm -rf /var/lib/apt/lists/*
 RUN echo 'Listen ${PORT}' > /etc/apache2/ports.conf \
     && echo 'ServerName localhost' >> /etc/apache2/apache2.conf \
     && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
