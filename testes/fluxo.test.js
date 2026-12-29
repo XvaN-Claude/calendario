@@ -38,6 +38,12 @@ class Pessoa {
     const codigo = (await this.texto('/entrar/codigo')).match(/código é (\d{6})/)[1];
     return this.ir('/entrar/codigo', { codigo });
   }
+  // Como o navegador faz dentro da página do calendário
+  async agir(caminho, dados = {}, origem = base) {
+    const f = new FormData();
+    Object.entries(dados).forEach(([k, v]) => f.set(k, v));
+    return this.ir(caminho, f, { headers: { Origin: origem } });
+  }
   async marcar(link, dados, origem = base) {
     return this.ir(`${link}/marcas`, null, { method: 'POST', body: JSON.stringify(dados), headers: { 'Content-Type': 'application/json', Origin: origem } });
   }
@@ -121,4 +127,96 @@ test('Do convite ao calendário no ar, sem vazar nada', pular, async () => {
   await lia.ir(`${cuidar}/apagar`, { certeza: '1' });
   assert.equal((await visita.ir(novo)).status, 404, 'R06: apagado de verdade');
   await rui.ir(`${doRui}/apagar`, { certeza: '1' });
+});
+
+test('Convite pessoal, dono junto, lista de desejos e surpresa', pular, async () => {
+  const [lia, ana, beto, caio, visita] = Array.from({ length: 5 }, () => new Pessoa());
+  const emails = Object.fromEntries(['lia', 'ana', 'beto', 'caio'].map((n) => [n, email(n)]));
+  await lia.entrar(emails.lia);
+  php('bin/console', 'app:liberar', emails.lia);
+  const cuidar = new URL((await lia.ir('/meus', { nome: 'Turma da Surpresa', tipo: 'amigos' })).headers.get('location'), base).pathname;
+  for (const [nome, dia] of [['Lia Inventada', 1], ['Ana Inventada', 2], ['Beto Inventado', 3], ['Caio Inventado', 4]]) await lia.ir(`${cuidar}/pessoa`, { nome, dia, mes: 7 });
+  const link = (await lia.texto(cuidar)).match(/\/c\/[\w-]{43}/)[0];
+  const dados = async (quem) => (await quem.ir(`${link}/dados`)).json();
+  const inicio = await dados(visita), id = Object.fromEntries(inicio.pessoas.map((p) => [p.nome.split(' ')[0], p.id]));
+  const festaDe = (d, p) => d.festas.find((f) => f.pessoas.includes(p));
+  const festa = festaDe(inicio, id.Ana).id;
+  const convidar = async (quem, acao) => {
+    assert.equal((await lia.ir(`${cuidar}/pessoa/${id[quem]}/convite/${acao}`, {})).status, 302);
+    const tela = await lia.texto(cuidar);
+    return tela.match(/\/convite\/[\w-]{43}/)[0];
+  };
+
+  await lia.ir(`${cuidar}/pessoa/${id.Lia}/convite/eu`, {});
+  assert.equal((await dados(lia)).eu, id.Lia, 'R39: o dono toca em "Sou eu"');
+
+  const conviteAna = await convidar('Ana', 'convidar');
+  assert.match(await visita.texto(conviteAna), /Olá, Ana Inventada/, 'a prévia do link abre sem gastar o convite');
+  assert.match(await lia.texto(conviteAna), /Este convite é de Ana Inventada/, 'o dono testar o link não liga a conta dele');
+  await ana.ir(`${conviteAna}/entrar`);
+  assert.equal(new URL((await ana.entrar(emails.ana)).headers.get('location'), base).pathname, `${conviteAna}/entrar`, 'depois de entrar, volta ao convite');
+  assert.equal((await ana.ir(conviteAna)).headers.get('location'), link, 'R39: abriu, entrou, está ligada');
+  assert.equal((await dados(ana)).eu, id.Ana);
+  await beto.entrar(emails.beto);
+  assert.equal((await beto.ir(conviteAna)).status, 404, 'R39: o convite só vale uma vez');
+  assert.equal((await ana.ir(cuidar)).status, 404, 'convite comum não dá permissão de dono');
+
+  await beto.ir(await convidar('Beto', 'convidar'));
+  await caio.entrar(emails.caio);
+  await caio.ir(await convidar('Caio', 'dono'));
+  assert.equal((await caio.ir(cuidar)).status, 200, 'R34: convidado para cuidar junto, cuida');
+  assert.equal((await caio.ir(`${cuidar}/apagar`, { certeza: '1' })).status, 404, 'R34: só quem criou apaga');
+  assert.equal((await caio.ir(`${cuidar}/pessoa/${id.Lia}/convite/tirar-dono`, {})).status, 404, 'R34: só quem criou tira donos');
+  await caio.ir(`${cuidar}/pessoa/${id.Lia}/convite/desligar`, {});
+  assert.equal((await dados(lia)).eu, id.Lia, 'nem por outro caminho');
+
+  // Lista de desejos
+  const desejar = (quem, o = {}, origem) => quem.agir(`${link}/festa/${festa}/desejo`, { nome: 'Caneca azul', preco: '1.059,90', link: 'https://loja.invalid/caneca', ...o }, origem);
+  assert.equal((await desejar(ana)).status, 204);
+  assert.equal((await desejar(ana, { nome: '' })).status, 422);
+  assert.equal((await desejar(ana, { link: 'javascript:alert(1)' })).status, 422, 'link que não é de página é recusado');
+  for (const [quem, status] of [[beto, 404], [lia, 404], [visita, 403]]) assert.equal((await desejar(quem)).status, status, 'R40: só envolvido escreve');
+  assert.equal((await desejar(ana, {}, 'https://outro.invalid')).status, 403);
+  const desejo = festaDe(await dados(visita), id.Ana).desejos[0];
+  assert.deepEqual([desejo.nome, desejo.preco, 'comprado' in desejo], ['Caneca azul', 105990, false]);
+  assert.match(desejo.precoEm, /^\d{4}-\d\d-\d\d$/, 'R46: o preço traz o dia');
+
+  // Surpresa (R45)
+  const comprar = (quem, sim) => quem.agir(`${link}/desejo/${desejo.id}/comprado`, { sim });
+  const antes = JSON.stringify(await dados(ana));
+  assert.equal((await comprar(beto, '1')).status, 204);
+  assert.equal(JSON.stringify(await dados(ana)), antes, 'a envolvida recebe exatamente os mesmos dados: não percebe nada');
+  const doGrupo = async (quem) => { const d = festaDe(await dados(quem), id.Ana).desejos[0]; return [d.comprado, d.fuiEu]; };
+  assert.deepEqual(await doGrupo(beto), [true, true]);
+  assert.deepEqual(await doGrupo(caio), [true, false]);
+  assert.deepEqual(await doGrupo(visita), [undefined, undefined], 'sem login, nada');
+  assert.ok(!JSON.stringify(await dados(caio)).includes(emails.beto), 'não diz quem comprou');
+  assert.equal((await comprar(caio, '1')).status, 409, 'dois não compram o mesmo');
+  assert.equal((await comprar(caio, '')).status, 409, 'só quem marcou desmarca');
+  assert.equal((await comprar(ana, '1')).status, 404);
+  const outraConta = new Pessoa();
+  await outraConta.entrar(email('ana-disfarcada'));
+  await outraConta.ir(link);
+  assert.deepEqual(await doGrupo(outraConta), [undefined, undefined], 'nem com uma segunda conta a aniversariante descobre');
+
+  // Esconder (R43)
+  const esconder = (quem, sim) => quem.agir(`${link}/festa/${festa}/esconder`, { sim });
+  assert.equal((await esconder(beto, '1')).status, 404);
+  assert.equal((await esconder(ana, '1')).status, 204);
+  for (const [quem, ve] of [[ana, true], [lia, true], [caio, true], [beto, false], [visita, false]]) {
+    const d = await dados(quem);
+    assert.equal(!!festaDe(d, id.Ana), ve);
+    assert.ok(!d.semdata.includes(id.Ana), 'nem aparece como "falta a data"');
+  }
+  await esconder(ana, '');
+  assert.equal(festaDe(await dados(beto), id.Ana).desejos.length, 1, 'volta como estava');
+
+  // Trocar o link não derruba quem entrou pelo convite pessoal
+  await lia.ir(`${cuidar}/link`, {});
+  assert.match(await ana.texto('/meus'), /Turma da Surpresa/);
+  assert.ok(!(await outraConta.texto('/meus')).includes('Turma da Surpresa'));
+
+  await lia.ir(`${cuidar}/pessoa/${id.Caio}/convite/tirar-dono`, {});
+  assert.equal((await caio.ir(cuidar)).status, 404, 'R34: quem criou tira a permissão');
+  await lia.ir(`${cuidar}/apagar`, { certeza: '1' });
 });

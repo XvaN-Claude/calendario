@@ -16,7 +16,7 @@ class Festa
 {
     #[ORM\Id]
     #[ORM\Column(type: UuidType::NAME)]
-    public readonly Uuid $id;
+    public Uuid $id;
 
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
@@ -50,6 +50,10 @@ class Festa
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     public readonly \DateTimeImmutable $cadastradaEm;
+
+    /** Escondida por um envolvido: só donos e envolvidos continuam vendo (R43). */
+    #[ORM\Column(options: ['default' => false])]
+    public bool $escondida = false;
 
     /**
      * @param list<Pessoa> $festejados
@@ -155,6 +159,11 @@ class Festa
     public function ajudantes(): array
     {
         return $this->pessoas(false);
+    }
+
+    public function envolve(?Pessoa $pessoa): bool
+    {
+        return $pessoa && $this->envolvidos->exists(fn (int $k, Envolvido $e) => $e->pessoa === $pessoa);
     }
 
     /** Título escolhido, ou um que a página escreve (R41). */

@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+{% block titulo %}Convite{% endblock %}
+{% block conteudo %}
+<section class="cartaz estreito">
+{% if not pessoa %}
+  <h1>Este convite não vale mais</h1>
+  <p>Ele já foi usado ou foi cancelado. Se era para você, peça outro a quem cuida do calendário.</p>
+  {% if app.user %}<p>Se você já entrou por ele, o calendário está em <a href="{{ path('meus') }}">Meus calendários</a>.</p>{% endif %}
+{% elseif atual %}
+  <h1>Este convite é de {{ pessoa.nome }}</h1>
+  <p>Você já está em “{{ pessoa.calendario.nome }}” como <b>{{ atual.nome }}</b>. Mande este link para {{ pessoa.nome }}, que ele continua valendo.</p>
+  <div class="acoes"><a class="botao" href="{{ path('calendario', {convite: pessoa.calendario.convite}) }}">Abrir o calendário</a></div>
+{% elseif app.user %}
+  <h1>Você é {{ pessoa.nome }}?</h1>
+  <p>Este convite liga a sua conta a esse nome em “{{ pessoa.calendario.nome }}”, e só vale uma vez. Se era para outra pessoa, mande o link para ela.</p>
+  <form method="post"><input type="hidden" name="_token" value="{{ csrf_token('app') }}"><button class="botao">Sim, sou eu</button></form>
+  <p><a href="{{ path('meus') }}">Não, voltar</a></p>
+{% else %}
+  <h1>Olá, {{ pessoa.nome }}!</h1>
+  <p>Seu lugar em “{{ pessoa.calendario.nome }}” está guardado. Entre para ver as festas, montar a sua lista de desejos e combinar os presentes.</p>
+  <div class="acoes"><a class="botao" href="{{ path('convite_entrar', {codigo: codigo}) }}">Entrar</a></div>
+{% endif %}
+</section>
+{% endblock %}

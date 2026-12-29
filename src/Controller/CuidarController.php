@@ -32,8 +32,11 @@ final class CuidarController extends AbstractController
     public function ver(string $id, #[CurrentUser] Conta $conta): Response
     {
         $calendario = $this->acesso->comoDono($id, $conta);
+        $donos = array_map(fn (Participante $p) => $p->conta, $this->em->getRepository(Participante::class)->findBy(['calendario' => $calendario, 'papel' => Papel::Dono]));
 
         return $this->render('cuidar.html.twig', [
+            'eu' => $this->acesso->pessoa($calendario, $conta),
+            'donos' => $donos,
             'calendario' => $calendario,
             'criador' => $calendario->criador === $conta,
             'pessoas' => $this->em->getRepository(Pessoa::class)->findBy(['calendario' => $calendario], ['nome' => 'ASC']),
@@ -62,14 +65,10 @@ final class CuidarController extends AbstractController
                     $this->em->persist(new Festa($calendario, [$p], (int) $r->getString('dia'), (int) $r->getString('mes'), (int) $r->getString('ano') ?: null));
                 }
             }
-            $antiga = $p->foto;
             if ($arquivo = $request->files->get('foto')) {
                 $this->em->persist($p->foto = $this->fotos->receber($calendario, $arquivo));
             } elseif ($r->getBoolean('sem_foto')) {
                 $p->foto = null;
-            }
-            if ($antiga && $antiga !== $p->foto) {
-                $this->em->remove($antiga);
             }
 
             return $pessoa ? "$nome: mudança guardada." : "$nome já está no calendário.";
@@ -90,11 +89,74 @@ final class CuidarController extends AbstractController
                     $this->em->remove($f);
                 }
             }
-            $p->foto && $this->em->remove($p->foto);
+            // Se ela também cuidava do calendário, deixa de cuidar; quem criou continua
+            if ($p->conta() && $p->conta() !== $calendario->criador) {
+                $this->tirarDono($calendario, $p->conta());
+            }
             $this->em->remove($p);
 
             return "$p->nome saiu do calendário, com a foto e o aniversário.";
         }, '#pessoas');
+    }
+
+    /** Convite pessoal: gera, cancela, liga o próprio dono, desliga e muda a permissão (R34, R39). */
+    #[Route('/pessoa/{pessoa}/convite/{acao}', name: 'convite_pessoal', requirements: ['acao' => 'convidar|dono|cancelar|eu|desligar|tirar-dono'], methods: ['POST'], priority: 1)]
+    #[IsCsrfTokenValid('app')]
+    public function convite(string $id, string $pessoa, string $acao, #[CurrentUser] Conta $conta): Response
+    {
+        $calendario = $this->acesso->comoDono($id, $conta);
+        $p = $this->acesso->item(Pessoa::class, $pessoa, $calendario);
+        if ('tirar-dono' === $acao && $calendario->criador !== $conta) {
+            throw $this->createNotFoundException();
+        }
+
+        return $this->fazer($calendario, function () use ($calendario, $p, $acao, $conta) {
+            $dele = $p->conta();
+            switch ($acao) {
+                case 'convidar':
+                case 'dono':
+                    $p->convidar('dono' === $acao);
+
+                    return "Convite pronto: mande o link só para $p->nome.";
+                case 'cancelar':
+                    $p->cancelarConvite();
+
+                    return 'Convite cancelado. O link não abre mais.';
+                case 'eu':
+                    if ($dele || $this->acesso->pessoa($calendario, $conta)) {
+                        throw new \DomainException('Uma conta é uma pessoa só. Desligue a outra primeiro.');
+                    }
+                    $p->ligar($conta);
+
+                    return "Pronto: no calendário, você é $p->nome.";
+                case 'desligar':
+                    // Desligar outro dono tiraria a permissão dele, e isso é só de quem criou
+                    if ($dele && $dele !== $conta && Papel::Dono === $this->acesso->papel($calendario, $dele)) {
+                        if ($calendario->criador !== $conta) {
+                            throw new \DomainException('Só quem criou o calendário pode fazer isso com outro dono.');
+                        }
+                        $this->tirarDono($calendario, $dele);
+                    }
+                    $p->desligar();
+
+                    return "$p->nome não está mais ligado a uma conta.";
+                default:
+                    if ($dele === $calendario->criador) {
+                        throw new \DomainException('Quem criou o calendário é sempre dono.');
+                    }
+                    $dele && $this->tirarDono($calendario, $dele);
+
+                    return "$p->nome continua no grupo, e não cuida mais do calendário.";
+            }
+        }, '#p-'.$p->id);
+    }
+
+    private function tirarDono(Calendario $calendario, Conta $conta): void
+    {
+        $participante = $this->em->getRepository(Participante::class)->findOneBy(['calendario' => $calendario, 'conta' => $conta]);
+        if ($participante) {
+            $participante->papel = Papel::Participante;
+        }
     }
 
     #[Route('/festa/{festa}', name: 'festa', defaults: ['festa' => null], methods: ['POST'])]
@@ -158,7 +220,8 @@ final class CuidarController extends AbstractController
         return $this->fazer($calendario, function () use ($calendario) {
             $calendario->trocarConvite();
             // Quem entrou pelo link antigo também perde o acesso, até receber o novo (R05)
-            $this->em->createQuery('DELETE FROM '.Participante::class.' p WHERE p.calendario = :c AND p.papel = :papel')
+            $this->em->createQuery('DELETE FROM '.Participante::class.' p WHERE p.calendario = :c AND p.papel = :papel
+                AND p.conta NOT IN (SELECT IDENTITY(x.conta) FROM '.Pessoa::class.' x WHERE x.calendario = :c AND x.conta IS NOT NULL)')
                 ->setParameter('c', $calendario->id, 'uuid')->setParameter('papel', Papel::Participante)->execute();
 
             return 'Link trocado. O antigo não abre mais: mande o novo para o grupo.';
@@ -193,6 +256,7 @@ final class CuidarController extends AbstractController
         try {
             $recado = $mudanca();
             $this->em->flush();
+            $this->fotos->limpar($calendario);
             $this->addFlash('aviso', $recado);
         } catch (\DomainException $e) {
             $this->addFlash('erro', $e->getMessage());

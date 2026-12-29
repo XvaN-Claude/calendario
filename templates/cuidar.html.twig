@@ -1,5 +1,6 @@
 {% extends 'base.html.twig' %}
 {% import '_campos.html.twig' as campo %}
+{% macro acao(rota, p, nome, rotulo, classe, confirma) %}<form method="post" action="{{ path('convite_pessoal', rota|merge({pessoa: p.id, acao: nome})) }}"{% if confirma %} data-confirma="{{ confirma }}"{% endif %}><input type="hidden" name="_token" value="{{ csrf_token('app') }}"><button class="{{ classe }}">{{ rotulo }}</button></form>{% endmacro %}
 {% block titulo %}Cuidar: {{ calendario.nome }}{% endblock %}
 {% set nomes = {familia: 'Família', trabalho: 'Trabalho', amigos: 'Amigos', outro: 'Outro grupo'} %}
 {% set meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'] %}
@@ -10,7 +11,7 @@
 <section class="cartaz" id="link">
   <h2>Link do grupo</h2>
   <p>Quem tem este link vê o calendário, sem precisar de conta. Mande só para o grupo.</p>
-  <div class="copiar"><input readonly aria-label="Link do calendário" value="{{ url('calendario', {convite: calendario.convite}) }}" id="endereco"><button class="botao" type="button" id="copiar">Copiar</button><button class="leve" type="button" id="compartilhar" hidden>Compartilhar</button></div>
+  <div class="copiar"><input readonly aria-label="Link do calendário" value="{{ url('calendario', {convite: calendario.convite}) }}" ><button class="botao" type="button" data-copiar>Copiar</button><button class="leve" type="button" data-compartilhar hidden>Compartilhar</button></div>
   <details><summary>O link caiu na mão errada?</summary>
     <form method="post" action="{{ path('trocar_link', rota) }}" data-confirma="O link atual para de funcionar para todo mundo. Trocar?">{{ campo.token() }}<p>Troque por outro. O antigo para de abrir, e você manda o novo para o grupo.</p><button class="leve">Trocar o link</button></form>
   </details>
@@ -26,9 +27,22 @@
     {{ campo.foto('Foto (opcional)') }}
     <button class="botao">Adicionar</button>
   </form>
+  {% if pessoas and not eu %}<p class="recado-aviso">Qual dessas pessoas é você? Abra o seu nome e toque em “Sou eu”. Assim você monta a sua lista de desejos.</p>{% endif %}
   {% if pessoas %}<ul class="linhas">
   {% for p in pessoas %}
-    <li><details><summary><span class="r">{% if p.foto %}<img src="{{ path('foto', {convite: calendario.convite, id: p.foto.id}) }}" alt="" loading="lazy">{% else %}<span class="semfoto">{{ p.nome|slice(0, 1)|upper }}</span>{% endif %}</span><b>{{ p.nome }}</b></summary>
+    <li><details id="p-{{ p.id }}"><summary><span class="r">{% if p.foto %}<img src="{{ path('foto', {convite: calendario.convite, id: p.foto.id}) }}" alt="" loading="lazy">{% else %}<span class="semfoto">{{ p.nome|slice(0, 1)|upper }}</span>{% endif %}</span><b>{{ p.nome }}</b><span>{{ p == eu ? 'Você' : p.conta ? (p.conta in donos ? 'Já entrou, e cuida junto' : 'Já entrou') : p.convite ? 'Convite esperando' }}</span></summary>
+      <div class="convite">
+      {% if p.convite %}
+        <p>{{ p.conviteDeDono ? 'Convite para cuidar junto.' : 'Convite pessoal.' }} Mande só para {{ p.nome }}: vale uma vez.</p>
+        <div class="copiar"><input readonly aria-label="Convite de {{ p.nome }}" value="{{ url('convite', {codigo: p.convite}) }}"><button class="botao" type="button" data-copiar>Copiar</button><button class="leve" type="button" data-compartilhar hidden>Compartilhar</button></div>
+        {{ _self.acao(rota, p, 'cancelar', 'Cancelar o convite', 'leve') }}
+      {% elseif p.conta %}
+        {% if p.conta in donos and p != eu and criador %}{{ _self.acao(rota, p, 'tirar-dono', 'Não deixar mais cuidar', 'leve', 'Tirar a permissão de cuidar do calendário?') }}{% endif %}
+        {{ _self.acao(rota, p, 'desligar', p == eu ? 'Este não sou eu' : 'Desligar a conta deste nome', 'leve', 'A pessoa continua no calendário, mas a conta deixa de estar ligada a ela. Continuar?') }}
+      {% else %}
+        <div class="acoes">{% if not eu %}{{ _self.acao(rota, p, 'eu', 'Sou eu', 'botao') }}{% endif %}{{ _self.acao(rota, p, 'convidar', 'Convidar', eu ? 'botao' : 'leve') }}{{ _self.acao(rota, p, 'dono', 'Convidar para cuidar junto', 'leve') }}</div>
+      {% endif %}
+      </div>
       <form method="post" action="{{ path('pessoa', rota|merge({pessoa: p.id})) }}" enctype="multipart/form-data">
         {{ campo.token() }}
         <label>Nome<input name="nome" required maxlength="120" value="{{ p.nome }}"></label>
@@ -59,7 +73,7 @@
   {% else %}<p>Adicione as pessoas primeiro. O aniversário de cada uma aparece aqui.</p>{% endif %}
   {% if festas %}<ul class="linhas">
   {% for f in festas %}{% set festejados = f.festejados %}
-    <li><details><summary><b>{{ f.nome }}</b><span>{{ f.dia }} de {{ meses[f.mes - 1] }}{{ f.ano ? ' de ' ~ f.ano }}{{ f.fim ? ', até ' ~ f.fim|date('d/m/Y') }}</span></summary>
+    <li><details><summary><b>{{ f.nome }}</b><span>{{ f.dia }} de {{ meses[f.mes - 1] }}{{ f.ano ? ' de ' ~ f.ano }}{{ f.fim ? ', até ' ~ f.fim|date('d/m/Y') }}{{ f.escondida ? '. Escondida por um envolvido' }}</span></summary>
       <form method="post" action="{{ path('festa', rota|merge({festa: f.id})) }}">
         {{ campo.token() }}<input type="hidden" name="tipo" value="{{ f.tipo.value }}">
         <label>{{ f.tipo.value == 'outra' ? 'Nome da festa' : 'Título (opcional)' }}<input name="titulo" maxlength="80" value="{{ f.titulo }}" placeholder="{{ f.titulo ? '' : f.nome }}"{{ f.tipo.value == 'outra' ? ' required' }}></label>
@@ -67,7 +81,7 @@
         {% if f.tipo.value == 'aniversario' %}{% for p in festejados %}<input type="hidden" name="festejados[]" value="{{ p.id }}">{% endfor %}
         {% else %}<fieldset><legend>De quem é a festa?</legend>{{ campo.gente('festejados', pessoas, festejados) }}</fieldset>{% endif %}
         {% set outros = pessoas|filter(p => f.tipo.value != 'aniversario' or p not in festejados) %}
-        {% if outros %}<details{{ f.ajudantes ? ' open' }}><summary>Mais alguém envolvido?</summary><p class="miudo">Por exemplo, o pai ou a mãe no aniversário de uma criança.</p>{{ campo.gente('ajudantes', outros, f.ajudantes) }}</details>{% endif %}
+        {% if outros %}<details{{ f.ajudantes ? ' open' }}><summary>Mais alguém envolvido?</summary><p class="miudo">Por exemplo, o pai ou a mãe no aniversário de uma criança. Os envolvidos cuidam da lista de desejos.</p>{{ campo.gente('ajudantes', outros, f.ajudantes) }}</details>{% endif %}
         <label>Aparece até <small>(opcional)</small><input type="date" name="fim" value="{{ f.fim ? f.fim|date('Y-m-d') }}"></label>
         <p class="miudo">Depois dessa data, a festa para de aparecer, e os anos que passaram ficam como estavam.</p>
         <button class="botao">Guardar</button>

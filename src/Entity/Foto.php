@@ -13,7 +13,7 @@ class Foto
 {
     #[ORM\Id]
     #[ORM\Column(type: UuidType::NAME)]
-    public readonly Uuid $id;
+    public Uuid $id;
 
     /** @param resource|string $dados */
     public function __construct(

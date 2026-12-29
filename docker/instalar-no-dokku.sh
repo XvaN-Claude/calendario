@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cria o aplicativo e o banco no Dokku, liga o HTTPS e agenda a publicação automática.
+# Cria o aplicativo e o banco no Dokku, liga o HTTPS e agenda a publicação automática e a cópia de segurança.
 # Uso, como administrador do servidor: bash instalar-no-dokku.sh ENDERECO
 # Pode ser rodado de novo: o que já existe é mantido.
 set -euo pipefail
@@ -31,6 +31,25 @@ dokku git:sync --build "$app" "$origem" main
 
 echo "*/5 * * * * root PATH=/usr/local/bin:/usr/bin:/bin dokku git:sync --build-if-changes $app $origem main >/dev/null 2>&1" > "$agenda"
 echo "Publicação automática ligada: o servidor confere o GitHub a cada 5 minutos."
+
+# Cópia diária do banco, com as fotos, guardada por 14 dias. Só troca a do dia se a nova saiu inteira.
+copias="${COPIAS:-/var/backups/calendario}"
+tarefa="${TAREFA:-/etc/cron.daily/calendario-copia}"
+mkdir -p "$copias" && chmod 700 "$copias"
+cat > "$tarefa" <<COPIA
+#!/bin/bash
+set -euo pipefail
+export PATH=/usr/local/bin:/usr/bin:/bin
+umask 077
+nova=\$(mktemp "$copias/.nova.XXXXXX")
+trap 'rm -f "\$nova"' EXIT
+dokku postgres:export $banco > "\$nova"
+[ -s "\$nova" ]
+mv "\$nova" "$copias/\$(date +%F).dump"
+find "$copias" -name '*.dump' -mtime +14 -delete
+COPIA
+chmod 755 "$tarefa"
+"$tarefa" && echo "Cópia de segurança diária ligada, em $copias." || echo "ATENÇÃO: a cópia de segurança não funcionou. Rode $tarefa e veja o erro."
 
 if dokku letsencrypt:enable "$app"; then
   echo "Pronto: https://$endereco"

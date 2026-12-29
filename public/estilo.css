@@ -169,6 +169,40 @@ dialog::backdrop { background: #0E0D30c9; }
 .ok input { width: 24px; height: 24px; accent-color: var(--azul); }
 .presente small { font-size: 14px; color: var(--suave); }
 
+/* andar pelo calendário */
+.anos { flex-wrap: wrap; align-items: center; }
+.anos strong { color: #fff; font: 400 24px/1.1 Caprasimo, serif; min-width: 9.2em; text-align: center; }
+.anos [data-passo] { min-width: 48px; padding: 0; font-size: 26px; line-height: 1; }
+.meses.um { grid-template-columns: minmax(0, 600px); justify-content: center; }
+.mes h3 small { font-size: .62em; }
+.nomes .nada { display: block; font-weight: 400; color: var(--suave); }
+
+/* lista de desejos */
+.desejos { margin: 16px 22px 0; padding: 16px; border-radius: 20px; background: light-dark(#FFF3D1, #1B1A4D); }
+.desejos h4 { margin: 0; font: 400 22px/1.1 Caprasimo, serif; color: var(--titulo); }
+.desejos ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 14px; }
+.desejos li { display: flex; gap: 12px; align-items: flex-start; }
+.desejos li > img, .amostra { width: 76px; height: 76px; border-radius: 14px; object-fit: cover; background: #fff; flex: none; }
+.desejos li > div { flex: 1; display: grid; gap: 4px; justify-items: start; }
+.desejos li > div > details { width: 100%; }
+.desejos b { overflow-wrap: anywhere; }
+.desejos a { color: inherit; font-weight: 700; min-height: 32px; }
+.desejos p { margin: 8px 0; text-align: left; font-weight: 400; }
+.desejos summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; text-decoration: underline; }
+.desejos small { color: var(--suave); }
+.comprar { min-height: 44px; padding: 0 16px; border-radius: 99px; background: var(--folha); color: #fff; font-weight: 800; text-align: left; }
+.comprado { padding: 8px 0; }
+.desejo-form { display: grid; gap: 12px; justify-items: start; margin-bottom: 14px; }
+.desejo-form label { width: 100%; font-weight: 700; }
+.desejo-form input:not([type=file]) { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 8px 12px; border: 2px solid light-dark(#8A84B5, #8C89D0); border-radius: 14px; background: var(--papel); color: inherit; font: 16px Figtree, sans-serif; }
+.desejo-form input[type=file] { display: block; margin-top: 6px; max-width: 100%; }
+#recado-ficha { margin: 12px 18px; background: light-dark(#FFE3EC, #4A1430); }
+.convite { margin: 8px 0 18px; padding-bottom: 16px; border-bottom: 2px dashed var(--linha); }
+.convite .acoes { margin: 0; }
+.convite form { margin-top: 10px; }
+.convite .acoes form { margin: 0; }
+.faixa-aviso.faixa-aviso { margin: 0; border-radius: 0; text-align: center; border-left: 0; border-bottom: 6px solid var(--folha); }
+
 /* entrada e tela do dono */
 .barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; max-width: 1180px; margin: auto; padding: 10px 16px; font-weight: 700; }
 .barra a { color: inherit; min-height: 44px; display: inline-grid; place-items: center; }

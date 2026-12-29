@@ -4,8 +4,10 @@ namespace App\Servico;
 
 use App\Entity\Calendario;
 use App\Entity\Conta;
+use App\Entity\Festa;
 use App\Entity\Papel;
 use App\Entity\Participante;
+use App\Entity\Pessoa;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Uid\Uuid;
@@ -38,6 +40,20 @@ final class Acesso
     public function papel(Calendario $calendario, Conta $conta): ?Papel
     {
         return $this->em->getRepository(Participante::class)->findOneBy(['calendario' => $calendario, 'conta' => $conta])?->papel;
+    }
+
+    /** Quem esta conta é no calendário, se já entrou pelo convite pessoal (R39). */
+    public function pessoa(Calendario $calendario, ?Conta $conta): ?Pessoa
+    {
+        return $conta ? $this->em->getRepository(Pessoa::class)->findOneBy(['calendario' => $calendario, 'conta' => $conta]) : null;
+    }
+
+    /** Festa em que a conta é envolvida; para qualquer outra pessoa, ela "não existe" (R40, R43). */
+    public function comoEnvolvido(string $festa, Calendario $calendario, ?Conta $conta): Festa
+    {
+        $f = $this->item(Festa::class, $festa, $calendario);
+
+        return $f->envolve($this->pessoa($calendario, $conta)) ? $f : throw new NotFoundHttpException();
     }
 
     /**

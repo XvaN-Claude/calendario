@@ -14,7 +14,7 @@ class Presente
 {
     #[ORM\Id]
     #[ORM\Column(type: UuidType::NAME)]
-    public readonly Uuid $id;
+    public Uuid $id;
 
     #[ORM\Column(type: Types::TEXT)]
     public string $texto = '';

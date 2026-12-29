@@ -2,7 +2,7 @@
 
 Página em que qualquer pessoa cria o calendário do seu grupo, seja família, trabalho ou amigos, e todos recebem um aviso uma semana antes e no dia.
 
-**Situação:** já dá para entrar, criar um calendário, cadastrar pessoas com foto, mandar o link e marcar favoritos. Faltam a lista de desejos, os convites pessoais, os avisos no celular e a entrada com o Google.
+**Situação:** já dá para entrar, criar um calendário, cadastrar pessoas com foto, mandar o link e marcar favoritos. Também já há convite pessoal, lista de desejos e presente marcado sem estragar a surpresa. Faltam os avisos no celular, a troca de fotos pelo grupo e a entrada com o Google.
 
 ## Onde está cada coisa
 

@@ -14,7 +14,7 @@ class Favorito
 {
     #[ORM\Id]
     #[ORM\Column(type: UuidType::NAME)]
-    public readonly Uuid $id;
+    public Uuid $id;
 
     /** Última data da festa que já foi concluída. */
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]

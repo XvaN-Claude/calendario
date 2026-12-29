@@ -13,7 +13,7 @@ class Participante
 {
     #[ORM\Id]
     #[ORM\Column(type: UuidType::NAME)]
-    public readonly Uuid $id;
+    public Uuid $id;
 
     public function __construct(
         #[ORM\ManyToOne]

@@ -22,7 +22,7 @@
     { "id": "zeca", "nome": "Zeca", "desenho": 31 }
   ],
   "festas": [
-    { "tipo": "aniversario", "dia": 4, "mes": 1, "pessoas": ["malu"], "ano": 2018 },
+    { "desejos": [{ "id": "d1", "nome": "Quebra-cabeça de dinossauro", "preco": 8990, "precoEm": "2026-12-20", "comprado": true }, { "id": "d2", "nome": "Livro de colorir", "preco": 3500, "precoEm": "2026-12-20", "comprado": false }], "tipo": "aniversario", "dia": 4, "mes": 1, "pessoas": ["malu"], "ano": 2018 },
     { "tipo": "aniversario", "dia": 19, "mes": 1, "pessoas": ["gaspar"] },
     { "tipo": "casamento", "dia": 8, "mes": 2, "pessoas": ["dalva", "benedito"] },
     { "tipo": "aniversario", "dia": 29, "mes": 2, "pessoas": ["flora"] },

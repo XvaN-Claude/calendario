@@ -19,16 +19,19 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 - [ ] T18, responsável: cadastrar o produto no Google e guardar a chave na configuração do Dokku (R30)
 - [x] T19: liberar quem pode criar calendário (R31)
 - [x] T05: criar, trocar e apagar calendário (R01 a R03, R06, R33)
-- [ ] T30: compartilhar a permissão de dono (R34)
+- [x] T30: compartilhar a permissão de dono (R34)
 - [x] T06: cadastro de pessoas, festas e fotos (R07 a R12, R41, R47, R48)
-- [ ] T31: várias fotos por festa e esconder a festa (R35, R43)
+- [ ] T31: várias fotos por festa (R35)
+- [x] T33: esconder a festa (R43)
+- [x] T34: andar por mês e por ano (R17)
 - [x] T24: ideias de presente e "comprado" na conta de quem está logado (R22)
-- [ ] T32: a marca de comprado que o grupo vê, menos os envolvidos (R45)
+- [x] T32: a marca de comprado que o grupo vê, menos os envolvidos (R45)
 - [ ] T25: troca de fotos por quem está logado, com histórico e proibição (R36 a R38, R44)
 - [x] T29: favoritos e "Para não esquecer" (R49)
-- [ ] T07: convite e participação (R05)
-- [ ] T26: convite pessoal e lista de desejos (R39 a R42)
-- [ ] T28: desejo a partir do link da loja, conferido com lojas reais (R46)
+- [x] T07: convite e participação (R05)
+- [x] T26: convite pessoal e lista de desejos (R39 a R42)
+- [x] T28: desejo a partir do link da loja (R46)
+- [ ] T35: conferir o link com lojas reais (R46)
 - [x] T08: testes de separação entre calendários (R04, R27)
 - [ ] T09: pedido de remoção e aviso de privacidade (R29)
 
@@ -40,9 +43,10 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 
 ## 4. Publicar
 
-- [ ] T21, responsável: escolher o endereço e rodar no servidor os comandos de PUBLICAR.md
-- [ ] T13: publicar no Dokku, com HTTPS, em um endereço de teste
-- [ ] T22: cópia de segurança diária do banco e das fotos
+- [x] T21, responsável: escolher o endereço e rodar no servidor os comandos de PUBLICAR.md
+- [x] T13: publicar no Dokku, com HTTPS, em um endereço de teste
+- [x] T22: cópia de segurança diária do banco e das fotos, no servidor
+- [ ] T36: levar a cópia de segurança para fora do servidor
 - [ ] T14: criar o primeiro calendário real pela tela do dono, sem passar pelo repositório
 - [ ] T15: testar em um Android e em um iPhone reais (R23 a R26)
 - [ ] T16: abrir para todos, desligando a R31

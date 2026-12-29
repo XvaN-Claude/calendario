@@ -12,7 +12,7 @@ class Calendario
 {
     #[ORM\Id]
     #[ORM\Column(type: UuidType::NAME)]
-    public readonly Uuid $id;
+    public Uuid $id;
 
     #[ORM\Column(length: 64)]
     public string $fuso = 'America/Sao_Paulo';

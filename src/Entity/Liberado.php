@@ -12,7 +12,7 @@ class Liberado
 {
     #[ORM\Id]
     #[ORM\Column(type: UuidType::NAME)]
-    public readonly Uuid $id;
+    public Uuid $id;
 
     #[ORM\Column(length: 254, unique: true)]
     public readonly string $email;

@@ -10,6 +10,7 @@
   <span>Quer ver seus favoritos em qualquer aparelho?</span><a href="{{ path('calendario_entrar', {convite: calendario.convite}) }}">Entrar</a>
 {% endif %}
 </div>
+{% for tipo, recados in app.flashes %}{% for r in recados %}<p class="recado-{{ tipo }} faixa-aviso" role="status">{{ r }}</p>{% endfor %}{% endfor %}
 <main id="calendario">{{ include('_calendario.html.twig', {nome: calendario.nome}) }}</main>
 <script type="module" src="/pagina.js"></script>
 {% endblock %}

@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Calendario;
 use App\Entity\Conta;
+use App\Entity\Desejo;
 use App\Entity\Favorito;
 use App\Entity\Festa;
 use App\Entity\Foto;
@@ -12,7 +13,10 @@ use App\Entity\Papel;
 use App\Entity\Participante;
 use App\Entity\Pessoa;
 use App\Entity\Presente;
+use App\Entity\TipoFesta;
 use App\Servico\Acesso;
+use App\Servico\Fotos;
+use App\Servico\LinkDaLoja;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -20,9 +24,11 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Uid\Uuid;
 
 /** O calendário visto por quem tem o link (R05). */
 #[Route('/c/{convite}', requirements: ['convite' => '[\w-]{43}'])]
@@ -60,6 +66,20 @@ final class CalendarioController extends AbstractController
         $calendario = $this->acesso->peloLink($convite);
         $pessoas = $this->em->getRepository(Pessoa::class)->findBy(['calendario' => $calendario], ['nome' => 'ASC']);
         $festas = $this->em->createQuery('SELECT f, e, p FROM '.Festa::class.' f JOIN f.envolvidos e JOIN e.pessoa p WHERE f.calendario = :c')->setParameter('c', $calendario->id, 'uuid')->getResult();
+        $eu = $this->acesso->pessoa($calendario, $conta);
+        $dono = $conta && Papel::Dono === $this->acesso->papel($calendario, $conta);
+        $comAniversario = [];
+        foreach ($festas as $f) {
+            foreach (TipoFesta::Aniversario === $f->tipo() ? $f->festejados() : [] as $p) {
+                $comAniversario[(string) $p->id] = true;
+            }
+        }
+        // Festa escondida nem sai do servidor para quem não pode ver (R43)
+        $festas = array_values(array_filter($festas, fn (Festa $f) => !$f->escondida || $dono || $f->envolve($eu)));
+        $desejos = [];
+        foreach ($this->em->createQuery('SELECT d FROM '.Desejo::class.' d JOIN d.festa f WHERE f.calendario = :c ORDER BY d.id')->setParameter('c', $calendario->id, 'uuid')->getResult() as $d) {
+            $desejos[(string) $d->festa->id][] = $d;
+        }
         $destaque = array_values(array_filter($pessoas, fn (Pessoa $p) => $p->destaque));
 
         return $this->json([
@@ -84,7 +104,12 @@ final class CalendarioController extends AbstractController
                 'desde' => $f->desde(),
                 'fim' => $f->fim()?->format('Y-m-d'),
                 'pessoas' => array_map(fn (Pessoa $p) => (string) $p->id, $f->festejados()),
+                'escondida' => $f->escondida ?: null,
+                'envolvido' => $f->envolve($eu) ?: null,
+                'desejos' => array_map(fn (Desejo $d) => $this->desejo($d, $convite, $eu, $conta), $desejos[(string) $f->id] ?? []),
             ], fn ($v) => null !== $v), $festas),
+            'semdata' => array_values(array_filter(array_map(fn (Pessoa $p) => (string) $p->id, $pessoas), fn (string $p) => !isset($comAniversario[$p]))),
+            'eu' => $eu ? (string) $eu->id : null,
             'marcas' => $conta ? $this->marcas($calendario, $conta) : null,
         ], headers: ['Cache-Control' => 'private, no-store']);
     }
@@ -100,13 +125,133 @@ final class CalendarioController extends AbstractController
         ]);
     }
 
+    /** Um envolvido escreve ou muda um desejo (R40, R46). */
+    #[Route('/festa/{festa}/desejo', name: 'desejo', methods: ['POST'])]
+    public function escreverDesejo(string $convite, string $festa, Request $request, Fotos $fotos, #[CurrentUser] ?Conta $conta): JsonResponse
+    {
+        $this->exigir($request, $conta);
+        $calendario = $this->acesso->peloLink($convite);
+        $f = $this->acesso->comoEnvolvido($festa, $calendario, $conta);
+        $r = $request->request;
+        try {
+            $preco = $this->centavos($r->getString('preco'));
+            if ($id = $r->getString('id')) {
+                $d = Uuid::isValid($id) ? $this->em->getRepository(Desejo::class)->findOneBy(['id' => Uuid::fromString($id), 'festa' => $f]) : null;
+                $d ?? throw $this->createNotFoundException();
+                $d->mudar($r->getString('nome'), $r->getString('link'), $preco);
+            } else {
+                if ($this->em->getRepository(Desejo::class)->count(['festa' => $f]) >= 50) {
+                    throw new \DomainException('A lista já tem 50 desejos. Apague algum para colocar outro.');
+                }
+                $this->em->persist($d = new Desejo($f, $r->getString('nome'), $r->getString('link'), $preco));
+            }
+            if ($arquivo = $request->files->get('foto')) {
+                $this->em->persist($d->foto = $fotos->receber($calendario, $arquivo));
+            } elseif ($r->getBoolean('sem_foto')) {
+                $d->foto = null;
+            }
+        } catch (\DomainException $e) {
+            return $this->json(['erro' => $e->getMessage()], Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+        $this->em->flush();
+        $fotos->limpar($calendario);
+
+        return $this->json(null, Response::HTTP_NO_CONTENT);
+    }
+
+    #[Route('/desejo/{desejo}/apagar', name: 'desejo_apagar', methods: ['POST'])]
+    public function apagarDesejo(string $convite, string $desejo, Request $request, Fotos $fotos, #[CurrentUser] ?Conta $conta): JsonResponse
+    {
+        $this->exigir($request, $conta);
+        $calendario = $this->acesso->peloLink($convite);
+        $d = $this->acharDesejo($desejo, $calendario);
+        $this->acesso->comoEnvolvido((string) $d->festa->id, $calendario, $conta);
+        $this->em->remove($d);
+        $this->em->flush();
+        $fotos->limpar($calendario);
+
+        return $this->json(null, Response::HTTP_NO_CONTENT);
+    }
+
+    /** Lê nome, foto e preço da página da loja, para a pessoa conferir antes de salvar (R46). */
+    #[Route('/festa/{festa}/loja', name: 'loja', methods: ['POST'])]
+    public function loja(string $convite, string $festa, Request $request, LinkDaLoja $loja, RateLimiterFactoryInterface $porContaLimiter, #[CurrentUser] ?Conta $conta): JsonResponse
+    {
+        $this->exigir($request, $conta);
+        $this->acesso->comoEnvolvido($festa, $this->acesso->peloLink($convite), $conta);
+        if (!$porContaLimiter->create((string) $conta->id)->consume()->isAccepted()) {
+            return $this->json(['erro' => 'Foram muitas buscas seguidas. Preencha à mão, ou tente daqui a pouco.'], Response::HTTP_TOO_MANY_REQUESTS);
+        }
+        try {
+            return $this->json($loja->abrir($request->request->getString('link')));
+        } catch (\DomainException $e) {
+            return $this->json(['erro' => $e->getMessage()], Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+    }
+
+    /** Marca ou desmarca "comprado". Envolvidos e desconhecidos recebem "não encontrado" (R45). */
+    #[Route('/desejo/{desejo}/comprado', name: 'comprado', methods: ['POST'])]
+    public function comprado(string $convite, string $desejo, Request $request, #[CurrentUser] ?Conta $conta): JsonResponse
+    {
+        $this->exigir($request, $conta);
+        $calendario = $this->acesso->peloLink($convite);
+        $d = $this->acharDesejo($desejo, $calendario);
+        $eu = $this->acesso->pessoa($calendario, $conta);
+        if (!$eu || $d->festa->envolve($eu) || $d->festa->escondida) {
+            throw $this->createNotFoundException();
+        }
+        // Tudo em um comando só: dois amigos marcando juntos não passam um por cima do outro
+        $mudou = $this->em->getConnection()->executeStatement($request->request->getBoolean('sim')
+            ? 'UPDATE desejo SET comprador_id = :eu WHERE id = :d AND comprador_id IS NULL'
+            : 'UPDATE desejo SET comprador_id = NULL WHERE id = :d AND comprador_id = :eu', ['eu' => $conta->id->toRfc4122(), 'd' => $d->id->toRfc4122()]);
+
+        return $mudou ? $this->json(null, Response::HTTP_NO_CONTENT) : $this->json(['erro' => 'Outra pessoa acabou de marcar esse presente.'], Response::HTTP_CONFLICT);
+    }
+
+    /** Um envolvido esconde a festa, ou mostra de novo (R43). */
+    #[Route('/festa/{festa}/esconder', name: 'esconder', methods: ['POST'])]
+    public function esconder(string $convite, string $festa, Request $request, #[CurrentUser] ?Conta $conta): JsonResponse
+    {
+        $this->exigir($request, $conta);
+        $f = $this->acesso->comoEnvolvido($festa, $this->acesso->peloLink($convite), $conta);
+        $f->escondida = $request->request->getBoolean('sim');
+        $this->em->flush();
+
+        return $this->json(null, Response::HTTP_NO_CONTENT);
+    }
+
+    private function acharDesejo(string $id, Calendario $calendario): Desejo
+    {
+        $d = Uuid::isValid($id) ? $this->em->find(Desejo::class, Uuid::fromString($id)) : null;
+
+        return $d && $d->festa->calendario === $calendario ? $d : throw $this->createNotFoundException();
+    }
+
+    /** "1.234,56", "1234.56" ou "120" em centavos. */
+    private function centavos(string $texto): ?int
+    {
+        $t = preg_replace('/[^\d.,]/', '', $texto);
+        if ('' === $t) {
+            return null;
+        }
+        if (preg_match('/^(.*)[.,](\d{2})$/', $t, $m)) {
+            [$inteiro, $resto] = [$m[1], $m[2]];
+        } else {
+            [$inteiro, $resto] = [$t, '00'];
+        }
+        $inteiro = preg_replace('/\D/', '', $inteiro);
+        if (\strlen($inteiro) > 7) {
+            throw new \DomainException('Confira o preço.');
+        }
+
+        return (int) ($inteiro.$resto);
+    }
+
     /** Guarda na conta as ideias de presente e os favoritos, que só a própria pessoa lê (R22, R49). */
     #[Route('/marcas', name: 'marcas', methods: ['POST'])]
     public function guardar(string $convite, Request $request, #[CurrentUser] ?Conta $conta): JsonResponse
     {
-        if (!$conta || 'json' !== $request->getContentTypeFormat() || $request->headers->get('Origin') !== $request->getSchemeAndHttpHost()) {
-            throw new AccessDeniedHttpException();
-        }
+        $this->exigir($request, $conta);
         $calendario = $this->acesso->peloLink($convite);
         $dados = $request->getPayload()->all();
         foreach ((array) ($dados['presentes'] ?? []) as $id => $x) {
@@ -132,9 +277,32 @@ final class CalendarioController extends AbstractController
         return $this->json(null, Response::HTTP_NO_CONTENT);
     }
 
+    private function desejo(Desejo $d, string $convite, ?Pessoa $eu, ?Conta $conta): array
+    {
+        $dados = array_filter([
+            'id' => (string) $d->id,
+            'nome' => $d->nome(),
+            'link' => $d->link(),
+            'preco' => $d->preco(),
+            'precoEm' => $d->precoEm()?->format('Y-m-d'),
+            'foto' => $d->foto ? $this->generateUrl('foto', ['convite' => $convite, 'id' => $d->foto->id]) : null,
+        ], fn ($v) => null !== $v);
+
+        // A marca só vai para quem o calendário conhece e que não é envolvido na festa (R45)
+        return $eu && !$d->festa->envolve($eu) ? $dados + ['comprado' => null !== $d->comprador, 'fuiEu' => $d->comprador === $conta] : $dados;
+    }
+
     private function dia(?string $texto): ?\DateTimeImmutable
     {
         return $texto ? (\DateTimeImmutable::createFromFormat('!Y-m-d', $texto) ?: throw new BadRequestHttpException()) : null;
+    }
+
+    /** Só a própria página, com alguém logado, grava alguma coisa. */
+    private function exigir(Request $request, ?Conta $conta): void
+    {
+        if (!$conta || $request->headers->get('Origin') !== $request->getSchemeAndHttpHost()) {
+            throw new AccessDeniedHttpException();
+        }
     }
 
     private function marcas(Calendario $calendario, Conta $conta): array

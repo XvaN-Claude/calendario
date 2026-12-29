@@ -69,10 +69,16 @@ A cada 5 minutos, o servidor confere este repositório e só publica quando algo
 
 As mudanças no formato do banco são aplicadas antes de cada versão entrar no ar. Se a versão nova não responder, o Dokku mantém a anterior no ar.
 
-## O que ainda não faz parte
+## 7. Cópia de segurança
 
-A cópia de segurança automática do banco e das fotos (T22). Até lá, não cadastre dados que você não possa perder. Para copiar o banco à mão:
+O script também liga uma cópia diária do banco, com as fotos, em `/var/backups/calendario`, guardada por 14 dias. Se você instalou antes de isso existir, rode o script de novo: ele mantém o que já há e liga a cópia.
+
+Essas cópias ficam no mesmo servidor. Se ele se perder, elas se perdem junto. Leve uma para outro lugar de tempos em tempos.
+
+Para voltar uma cópia, com o calendário parado:
 
 ```bash
-dokku postgres:export calendario-banco > calendario.dump
+dokku ps:stop calendario
+dokku postgres:import calendario-banco < /var/backups/calendario/2027-01-31.dump
+dokku ps:start calendario
 ```

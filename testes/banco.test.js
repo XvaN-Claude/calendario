@@ -12,6 +12,7 @@ test('As tabelas são criadas e atendem às regras', { skip: !process.env.DATABA
     ['bin/console', 'doctrine:migrations:migrate', '-n', '--allow-no-migration'],
     ['bin/console', 'doctrine:schema:validate'],
     ['testes/banco.php'],
+    ['testes/loja.php'],
   ]) {
     const r = php(...args);
     assert.equal(r.status, 0, r.stdout + r.stderr);

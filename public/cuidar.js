@@ -1,16 +1,19 @@
 // Tela do dono: copiar o link, confirmar o que apaga e ajustar a foto antes de enviar.
 const $ = (s, em = document) => em.querySelector(s);
 
-$('#copiar').addEventListener('click', async (e) => {
-  const campo = $('#endereco');
+for (const b of document.querySelectorAll('[data-copiar]')) b.addEventListener('click', async () => {
+  const campo = $('input', b.parentElement);
   try { await navigator.clipboard.writeText(campo.value); } catch { campo.select(); document.execCommand('copy'); }
-  e.target.textContent = 'Copiado';
-  setTimeout(() => { e.target.textContent = 'Copiar'; }, 2000);
+  b.textContent = 'Copiado';
+  setTimeout(() => { b.textContent = 'Copiar'; }, 2000);
 });
-if (navigator.share) {
-  $('#compartilhar').hidden = false;
-  $('#compartilhar').addEventListener('click', () => navigator.share({ title: $('h1').textContent, url: $('#endereco').value }).catch(() => {}));
+if (navigator.share) for (const b of document.querySelectorAll('[data-compartilhar]')) {
+  b.hidden = false;
+  b.addEventListener('click', () => navigator.share({ title: $('h1').textContent, url: $('input', b.parentElement).value }).catch(() => {}));
 }
+// Depois de uma ação, volta com a mesma pessoa aberta
+const alvo = document.getElementById(location.hash.slice(1));
+if (alvo?.matches('details')) { alvo.open = true; alvo.scrollIntoView({ block: 'center' }); }
 
 document.addEventListener('submit', (e) => {
   const pergunta = e.target.dataset.confirma;
