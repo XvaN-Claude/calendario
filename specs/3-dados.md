@@ -30,6 +30,7 @@ Tudo o que identifica alguém fica no banco de dados, inclusive as fotos. O repo
 - Toda consulta informa o calendário, e o servidor confere se a pessoa participa dele.
 - As fotos não têm endereço público: passam sempre pelo servidor.
 - O histórico guarda as fotos antigas até o dono apagar a foto, a pessoa ou o calendário.
+- Foto de pessoa ou de desejo que deixou de ser usada é apagada na hora.
 - O servidor nunca envia as compras a um envolvido na festa, nem a quem ele não sabe quem é.
 - Festa escondida só é enviada pelo servidor a donos e envolvidos.
 - Pessoa cadastrada não precisa ter conta. Em cada calendário, uma conta se liga a uma pessoa só.

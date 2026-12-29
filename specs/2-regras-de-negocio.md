@@ -35,7 +35,7 @@ As situações são:
 
 ### R34: O dono pode compartilhar a permissão de dono
 
-- **Está certo quando:** o dono escolhe outra pessoa, ela entra com a própria conta e passa a cuidar do calendário também
+- **Está certo quando:** o dono manda o convite pessoal (R39) com a opção "para cuidar junto", a pessoa entra com a própria conta e passa a cuidar do calendário também
 - **Exige login:** sem entrar na conta, ninguém é dono, mesmo tendo o link do calendário
 - **Quem recebeu pode:** cadastrar pessoas, fotos e datas, e convidar o grupo
 - **Só quem criou pode:** apagar o calendário e tirar outros donos
@@ -60,7 +60,7 @@ As situações são:
 
 - **Está certo quando:** o link abre o calendário para qualquer pessoa que o tenha, sem conta, e trocar o link invalida o anterior
 - **O link é secreto:** tem um código impossível de adivinhar e não aparece em buscadores
-- **Quem abre o link já logado** passa a ver o calendário em "Meus calendários". Se o dono trocar o link, precisa receber o novo
+- **Quem abre o link já logado** passa a ver o calendário em "Meus calendários". Se o dono trocar o link, precisa receber o novo, a não ser que tenha entrado pelo convite pessoal (R39)
 - **Situação:** Pronta
 
 ### R06: O dono apaga o calendário
@@ -126,6 +126,7 @@ As situações são:
 ### R39: O convite pessoal liga a conta ao nome
 
 - **Está certo quando:** o dono toca em "Convidar" no nome de alguém e manda o link; a pessoa abre, entra na conta e já está ligada ao próprio nome, sem escolher nada nem esperar aprovação
+- **O próprio dono não precisa de convite:** toca em "Sou eu" no seu nome
 - **Vale uma vez só:** depois de usado, o link não liga mais ninguém, e o dono pode cancelar ou desfazer a ligação
 - **É diferente do link do calendário (R05):** aquele é para o grupo todo ver; este é de uma pessoa
 - **Situação:** A fazer
@@ -226,10 +227,12 @@ As situações são:
 - **O coração cheio ou vazio vem com texto para quem usa leitor de tela**
 - **Situação:** Pronta
 
-### R17: O calendário mostra os 12 meses do ano
+### R17: O calendário abre no mês atual e anda por todos os anos
 
-- **Está certo quando:** a semana começa no domingo, os dias batem com o calendário oficial, dá para escolher entre este ano e o próximo e, em dezembro, o próximo já abre primeiro
-- **Situação:** Pronta
+- **Está certo quando:** a página abre nas próximas festas e no mês em que estamos; setas levam ao mês anterior e ao seguinte, passando de um ano para o outro sem limite; e um toque volta para hoje
+- **O ano inteiro também aparece:** um botão mostra os 12 meses de uma vez, e as setas passam a andar de ano em ano
+- **Datas certas:** a semana começa no domingo, e os dias batem com o calendário oficial
+- **Situação:** Em construção
 
 ### R47: O calendário é um só e se repete todo ano
 

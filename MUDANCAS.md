@@ -4,6 +4,10 @@ Cada mudança ganha um número, da mais nova para a mais antiga. Quem pede não 
 
 | Nº | Data | O que mudou | Afeta | Situação |
 | --- | --- | --- | --- | --- |
+| M037 | 29/12/2026 | Cópia de segurança diária do banco no servidor | T22; Publicação | Em construção |
+| M036 | 29/12/2026 | Começa a construção da lista de desejos, da marca de comprado, do link da loja e de esconder a festa | R40, R43, R45 e R46; T26, T28, T31 e T32 | Em construção |
+| M035 | 29/12/2026 | Começa a construção do convite pessoal e do dono compartilhado | R34, R39 e R42; T26 e T30 | Em construção |
+| M034 | 29/12/2026 | O calendário abre no mês atual e nas próximas festas, e anda por todos os anos | R17 | Em construção |
 | M033 | 29/12/2026 | As fotos ficam no próprio banco, em vez de uma pasta à parte | Dados; Plano técnico | Pronta |
 | M032 | 29/12/2026 | A página inicial é um resumo do mais interessante, com o caminho para entrar e criar | R32; T20 | Pronta |
 | M031 | 29/12/2026 | Favoritos com coração, que funcionam como tarefa: só saem da lista com "Concluído" | R49 nova; Dados; T29 | Pronta |
