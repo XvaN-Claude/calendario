@@ -229,7 +229,7 @@ As situações são:
 ### R48: A festa pode ter início e fim
 
 - **Está certo quando:** com um fim informado, a festa aparece até essa data e depois para de aparecer e de avisar; os anos anteriores ficam como estavam, com as fotos
-- **O início é a data que se comemora:** como o nascimento ou o casamento. A festa não aparece antes dele, e o ano dele é opcional (R11)
+- **O início vem preenchido com o dia do cadastro:** a festa não aparece antes dele, e o dono muda se quiser. Não é o ano de nascimento ou do casamento, que é outro campo e continua opcional (R11)
 - **O fim é opcional:** sem fim, a festa se repete todo ano. Para ela voltar, basta o dono tirar o fim
 - **Apagar é outra coisa:** serve para cadastro errado, e tira a festa de todos os anos
 - **As pessoas ficam:** pôr fim em um casamento não mexe no aniversário de ninguém

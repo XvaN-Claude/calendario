@@ -4,6 +4,7 @@ Cada mudança ganha um número, da mais nova para a mais antiga. Quem pede não 
 
 | Nº | Data | O que mudou | Afeta | Situação |
 | --- | --- | --- | --- | --- |
+| M029 | 29/12/2026 | Por padrão, o início da festa é o dia em que ela foi cadastrada | R48; Dados | Aprovada |
 | M028 | 29/12/2026 | No lugar de "encerrar", a festa tem início e fim: passou do fim, para de aparecer | R48; Dados; T06 e T27 | Aprovada |
 | M027 | 29/12/2026 | O dono pode encerrar uma festa: ela para de se repetir, e os anos passados ficam | R48 nova; Dados; T06 e T27 | Aprovada |
 | M026 | 29/12/2026 | O calendário é um só e se repete todo ano, sem um novo a cada virada | R47 nova | Aprovada |
