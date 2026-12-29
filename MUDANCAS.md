@@ -4,6 +4,7 @@ Cada mudança ganha um número, da mais nova para a mais antiga. Quem pede não 
 
 | Nº | Data | O que mudou | Afeta | Situação |
 | --- | --- | --- | --- | --- |
+| M027 | 29/12/2026 | O dono pode encerrar uma festa: ela para de se repetir, e os anos passados ficam | R48 nova; Dados; T06 e T27 | Aprovada |
 | M026 | 29/12/2026 | O calendário é um só e se repete todo ano, sem um novo a cada virada | R47 nova | Aprovada |
 | M025 | 29/12/2026 | O desejo pode vir do link da loja, com nome, foto e preço do dia, ou ser preenchido à mão | R46 nova; Dados; Plano técnico; T28 | Aprovada |
 | M024 | 29/12/2026 | O grupo vê que um desejo já foi comprado, e os envolvidos na festa não veem | R45 nova; Dados; T24 e T27 | Aprovada |

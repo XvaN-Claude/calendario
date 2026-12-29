@@ -226,6 +226,15 @@ As situações são:
 - **O nome não leva ano:** o calendário se chama, por exemplo, "Turma da Praça", e o ano é só o que está na tela
 - **Situação:** Na demonstração, a repetição das datas
 
+### R48: O dono encerra uma festa sem apagar o passado
+
+- **Está certo quando:** o dono escolhe "Encerrar", e a festa para de se repetir dali para a frente, sem aparecer nem avisar; os anos anteriores ficam como estavam, com as fotos
+- **O motivo é opcional:** como uma separação. Só os donos veem
+- **É reversível:** o dono reabre, e a festa volta a se repetir
+- **Apagar é outra coisa:** serve para cadastro errado, e tira a festa de todos os anos
+- **As pessoas ficam:** encerrar um casamento não mexe no aniversário de ninguém
+- **Situação:** A fazer
+
 ### R18: A foto fica no dia da festa
 
 - **Está certo quando:** aniversário é foto redonda, os outros tipos são foto quadrada, e a legenda explica isso
