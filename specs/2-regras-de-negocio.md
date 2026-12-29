@@ -101,6 +101,26 @@ As situações são:
 - **Sem foto da festa:** aparece a foto da pessoa
 - **Situação:** A fazer
 
+### R36: Quem está logado pode trocar as fotos
+
+- **Está certo quando:** o dono cadastra as primeiras fotos, e depois qualquer participante com login troca a foto de uma pessoa ou de uma festa
+- **Quem só tem o link:** vê as fotos, mas não troca
+- **Só fotos:** nomes e datas continuam sendo cuidados pelo dono
+- **Situação:** A fazer
+
+### R37: Toda troca de foto pode ser desfeita
+
+- **Está certo quando:** o dono vê o histórico, com quem trocou, quando e qual era a foto, e volta para qualquer uma delas com um toque
+- **Só os donos veem o histórico**
+- **Apagar é de verdade:** o dono pode apagar uma foto do histórico, e apagar a pessoa ou o calendário leva o histórico junto
+- **Situação:** A fazer
+
+### R38: O dono pode proibir a troca de fotos
+
+- **Está certo quando:** o dono liga a proibição em uma festa ou no calendário inteiro, e a partir daí só os donos trocam fotos ali
+- **É reversível:** o dono libera de novo quando quiser, e nada do histórico se perde
+- **Situação:** A fazer
+
 ### R10: A pessoa pode ficar sem data
 
 - **Está certo quando:** ela aparece no grupo, fora do calendário, com o lembrete de que falta a data

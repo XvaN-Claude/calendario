@@ -21,4 +21,3 @@ Ainda não são regras. Servem para o projeto não fechar portas.
 - Quem entra com a sua conta ganha mais opções do que quem só abre o link.
 - O aniversariante monta a sua lista de desejos, e o grupo vê: "o amigo secreto de todos os dias, só que sem segredo".
 - Quando a página der erro, o responsável recebe um e-mail, e uma rotina diária lê esses avisos e prepara a correção para ele aprovar.
-- A pessoa cadastrada troca a própria foto, quando não gostar da que o dono escolheu.
