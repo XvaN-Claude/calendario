@@ -34,4 +34,10 @@ Este repositório não guarda nome, foto nem data de pessoas reais. Tudo isso fi
 
 ## Ver no computador
 
-Com PHP 8.2 ou mais novo, Composer e Node.js instalados: `composer install`, um PostgreSQL em `DATABASE_URL` (no arquivo `.env.local`), `php bin/console doctrine:migrations:migrate`, depois `npm run ver` e abra `http://localhost:8000`. Para rodar os testes, `npm test`.
+Só precisa do Docker. Na pasta do projeto:
+
+- **Abrir o site:** `docker compose up site`, e depois `http://localhost:8000`. Para parar, Ctrl+C.
+- **Rodar todos os testes:** `docker compose run --rm testes`
+- **Apagar o banco local e o que foi baixado para ele:** `docker compose --profile testes down --volumes`
+
+O banco local é separado do que está no ar. Use só pessoas inventadas nele.

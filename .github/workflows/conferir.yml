@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     services:
       banco:
-        image: postgres:16
+        image: postgres:17
         env:
           POSTGRES_HOST_AUTH_METHOD: trust
           POSTGRES_DB: calendario
@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Testes
-        run: composer install --no-interaction && npm test
+        run: docker compose run --rm testes && docker compose --profile testes down --volumes
       - name: Montar a imagem
         run: docker build -t calendario .
       - name: Abrir a página na imagem, como no servidor

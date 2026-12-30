@@ -36,6 +36,13 @@ echo "*/5 * * * * root PATH=/usr/local/bin:/usr/bin:/bin dokku git:sync --build-
 chmod 644 "$agenda"
 echo "Publicação automática ligada: o servidor confere o GitHub a cada 5 minutos."
 
+# Toda segunda, de madrugada, remonta o site com as correções da imagem do PHP e do sistema dela
+semanal="${SEMANAL:-/etc/cron.d/calendario-semanal}"
+dokku docker-options:report "$app" | grep -qE 'build:.*--pull' || dokku docker-options:add "$app" build "--pull"
+echo "30 3 * * 1 root PATH=/usr/local/bin:/usr/bin:/bin dokku ps:rebuild $app >/var/log/calendario-semanal.log 2>&1" > "$semanal"
+chmod 644 "$semanal"
+echo "Remontagem semanal ligada: às segundas, às 3h30 do servidor."
+
 # Cópia diária do banco, com as fotos, guardada por 14 dias. Só troca a do dia se a nova saiu inteira.
 copias="${COPIAS:-/var/backups/calendario}"
 tarefa="${TAREFA:-/etc/cron.daily/calendario-copia}"

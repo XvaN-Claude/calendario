@@ -26,6 +26,22 @@ Um site instalável em servidor próprio, publicado com o Dokku, com banco de da
 - **Sem senha própria:** quem não usa o Google recebe um código por e-mail, que vale por pouco tempo e uma vez só.
 - **Senhas e chaves:** ficam na configuração do Dokku, nunca no repositório. O endereço do servidor também não é escrito aqui.
 
+## Ambiente no computador
+
+- **Só o Docker:** quem desenvolve não instala PHP, Composer, Node.js nem PostgreSQL. Um comando abre o site em `http://localhost:8000`, e outro roda todos os testes.
+- **Igual ao servidor:** PHP 8.5 e PostgreSQL 17 nos três lugares: no computador, na verificação automática e no ar.
+- **PHP 8.5 só depois dos testes:** o `Dockerfile` passa do 8.4 para o 8.5 quando todos os testes passarem nele. Se algum falhar, o 8.4 continua no ar até o conserto.
+- **Atualização toda semana:** uma rotina no GitHub procura versões novas do Symfony, das outras bibliotecas e da imagem do PHP, e junta tudo em um pull request.
+- **Nada entra quebrado:** cada atualização passa por todos os testes e pela montagem da imagem. Se algo falhar, ela não é aceita, e o site continua na versão que funciona.
+- **Quem aceita é o responsável:** com os testes aprovados, basta aceitar o pull request, e o servidor publica sozinho.
+- **Versão recém-lançada espera uma semana:** dá tempo de descobrirem uma biblioteca adulterada ou com defeito. Correção de segurança não espera.
+- **Mudança grande é à parte:** trocar a versão principal do Symfony, do PHP ou do PostgreSQL vira um pedido próprio. O `composer.json` impede que partes do Symfony 8 se misturem ao 7.4.
+- **Site remontado toda semana:** traz as correções do PHP e do sistema da imagem, mesmo sem mudança no código. Se a versão nova não responder, a anterior continua no ar.
+- **Banco separado:** o site local e os testes têm bancos próprios, só com pessoas inventadas. Nada se liga ao banco do servidor.
+- **Só neste computador:** o site local e o banco não ficam abertos para a rede.
+- **A forma de publicar não muda:** o Dokku continua montando a imagem de produção pelo `Dockerfile`, sem as ferramentas de teste.
+- **Sem segredo:** a configuração local traz só valores de teste. Chaves verdadeiras continuam apenas no Dokku.
+
 ## Organização dos arquivos
 
 ```
