@@ -78,7 +78,7 @@ As situações são:
 
 - **Está certo quando:** a tela oferece "Entrar com o Google" e "Receber código por e-mail", as duas levam à mesma conta quando o e-mail é o mesmo, e ninguém é obrigado a ter conta do Google
 - **Do Google, só usamos:** nome e e-mail
-- **Situação:** Código, no ar. Google, pronta: falta cadastrar o produto no Google
+- **Situação:** No ar
 
 ## Pessoas e festas
 
@@ -315,3 +315,11 @@ As situações são:
 
 - **Está certo quando:** a página diz como pedir, e o dono remove a pessoa e a foto de uma vez
 - **Situação:** Pronta
+
+### R51: Uma cópia de segurança fica fora do servidor
+
+- **Está certo quando:** todo dia, uma cópia do banco inteiro, com as fotos, vai para um lugar fora do servidor, e o responsável consegue recuperar tudo só com ela, mesmo que o servidor se perca
+- **Ninguém mais lê:** a cópia sai do servidor já criptografada, para um lugar fechado ao público. A senha fica também com o responsável, fora do servidor, porque sem ela a cópia não serve para nada
+- **Fica 14 dias:** o mesmo prazo das cópias do servidor, já dito na página de privacidade. Depois disso, some sozinha
+- **É testada:** a recuperação é feita de verdade, em um banco separado, antes do primeiro calendário real
+- **Situação:** No ar. A primeira cópia foi recuperada em um banco separado, com os mesmos registros

@@ -16,7 +16,7 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 - [x] T27: tabelas para envolvidos, presentes, favoritos e fotos. As de desejos, compras e histórico nascem com cada parte (R22, R41, R49)
 - [x] T04: conta e entrada, com código por e-mail (R01, R30)
 - [x] T17: entrar com o Google (R30)
-- [ ] T18, responsável: cadastrar o produto no Google e guardar a chave na configuração do Dokku (R30)
+- [x] T18, responsável: cadastrar o produto no Google e guardar a chave na configuração do Dokku (R30)
 - [x] T19: liberar quem pode criar calendário (R31)
 - [x] T05: criar, trocar e apagar calendário (R01 a R03, R06, R33)
 - [x] T30: compartilhar a permissão de dono (R34)
@@ -46,7 +46,7 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 - [x] T21, responsável: escolher o endereço e rodar no servidor os comandos de PUBLICAR.md
 - [x] T13: publicar no Dokku, com HTTPS, em um endereço de teste
 - [x] T22: cópia de segurança diária do banco e das fotos, no servidor
-- [ ] T36: levar a cópia de segurança para fora do servidor
+- [x] T36: levar a cópia de segurança para fora do servidor, criptografada, e testar a recuperação (R51)
 - [ ] T14: criar o primeiro calendário real pela tela do dono, sem passar pelo repositório
 - [ ] T15: testar em um Android e em um iPhone reais (R23 a R26)
 - [ ] T16: abrir para todos, desligando a R31

@@ -86,9 +86,31 @@ As mudanças no formato do banco são aplicadas antes de cada versão entrar no 
 
 O script também liga uma cópia diária do banco, com as fotos, em `/var/backups/calendario`, guardada por 14 dias. Se você instalou antes de isso existir, rode o script de novo: ele mantém o que já há e liga a cópia.
 
-Essas cópias ficam no mesmo servidor. Se ele se perder, elas se perdem junto. Leve uma para outro lugar de tempos em tempos.
+Essas cópias ficam no mesmo servidor. Se ele se perder, elas se perdem junto. Por isso, ligue também a cópia de fora.
 
-Para voltar uma cópia, com o calendário parado:
+### Cópia fora do servidor
+
+Serve qualquer armazenamento compatível com S3, como o R2 da Cloudflare. Crie um bucket fechado ao público, com uma regra que apague os arquivos depois de 14 dias, e uma chave que só leia e grave nesse bucket. Crie também uma senha de 20 ou mais letras e números e guarde-a fora do servidor: sem ela, a cópia não abre.
+
+```bash
+dokku postgres:backup-auth calendario-banco ID_DA_CHAVE CHAVE_SECRETA auto s3v4 https://ENDERECO_DO_ARMAZENAMENTO
+dokku postgres:backup-set-encryption calendario-banco SENHA_DAS_COPIAS
+dokku postgres:backup calendario-banco NOME_DO_BUCKET
+dokku postgres:backup-schedule calendario-banco "30 6 * * *" NOME_DO_BUCKET
+```
+
+O terceiro comando faz uma cópia na hora, e o último agenda uma por dia, no horário do servidor. Ninguém é avisado se ela parar: uma vez por mês, veja se há uma cópia do dia no bucket.
+
+Para abrir uma cópia, baixe o arquivo e rode os comandos abaixo. O banco fica no arquivo `export`, dentro da pasta `backup`:
+
+```bash
+gpg -o copia.tgz -d ARQUIVO_BAIXADO.tgz.gpg
+tar xzf copia.tgz
+```
+
+### Voltar uma cópia
+
+Com o calendário parado, troque o caminho pelo da cópia escolhida:
 
 ```bash
 dokku ps:stop calendario
