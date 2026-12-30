@@ -16,6 +16,9 @@ Nenhuma impede começar o código.
 - [ ] Como é a capa de cada tipo? Proposta na demonstração: árvore para família, prédio para trabalho e balões para amigos.
 - [x] Onde o produto fica hospedado? Em servidor próprio, com Dokku (M009).
 - [ ] Será sempre grátis?
+- [x] **Onde ficam as cópias de fora do servidor?** No R2 da Cloudflare, pelo envio criptografado que o plugin de banco do Dokku já tem. Serve qualquer armazenamento compatível com S3 (M041).
+- [x] **Como o responsável fica sabendo se a cópia parar?** Conferindo à mão uma vez por mês, até o envio de e-mail estar configurado (M041).
+- [x] **O que fazer, ao voltar uma cópia, com o que foi apagado depois dela?** O responsável avisa os donos, que apagam de novo (M041).
 - [x] O repositório será público ou privado? **Público**, porque não guarda dado pessoal.
 
 ## Ideias para depois

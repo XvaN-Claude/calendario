@@ -4,6 +4,7 @@ Cada mudança ganha um número, da mais nova para a mais antiga. Quem pede não 
 
 | Nº | Data | O que mudou | Afeta | Situação |
 | --- | --- | --- | --- | --- |
+| M041 | 30/12/2026 | A cópia de segurança diária também vai, criptografada, para fora do servidor, e fica 14 dias | R51 nova; T36; Publicação | Concluída |
 | M039 | 29/12/2026 | Entrada com o Google, que pede só o e-mail, e página de privacidade; o instalador aceita fotos maiores | R30, R27 e R29; T17 e T09 | Pronta |
 | M038 | 29/12/2026 | Página de erro em português, e registro da publicação automática no servidor | Publicação | Pronta |
 | M037 | 29/12/2026 | Cópia de segurança diária do banco no servidor | T22; Publicação | Pronta |
