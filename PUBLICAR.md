@@ -80,6 +80,13 @@ Quando quiser abrir a criação para todos: `dokku config:set calendario CRIACAO
 
 A cada 5 minutos, o servidor confere este repositório e só publica quando algo mudou. O resultado da última conferência fica em `/var/log/calendario-publicar.log`. Para publicar na hora, rode o script de novo. Para desligar, apague `/etc/cron.d/calendario`.
 
+Toda segunda-feira, dois cuidados mantêm tudo atualizado:
+
+- **Bibliotecas e PHP:** o GitHub abre um pull request com as versões novas e roda todos os testes. Aceite só quando a verificação "conferir" estiver aprovada.
+- **Sistema da imagem:** o servidor remonta o site com as correções mais recentes. O resultado fica em `/var/log/calendario-semanal.log`, e para desligar basta apagar `/etc/cron.d/calendario-semanal`.
+
+O PostgreSQL fica fora dessa rotina. Para receber as correções dele, faça uma cópia e troque só o último número, como em `dokku postgres:upgrade calendario-banco --image-version 17.12`. Nunca troque o primeiro número assim: de 17 para 18, os dados mudam de formato.
+
 As mudanças no formato do banco são aplicadas antes de cada versão entrar no ar. Se a versão nova não responder, o Dokku mantém a anterior no ar.
 
 ## 7. Cópia de segurança

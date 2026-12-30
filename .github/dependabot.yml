@@ -1,0 +1,33 @@
+# Rotina semanal: procura versões novas, junta em um pull request, e a verificação "Conferir" testa.
+# Mudança de versão principal fica de fora: é um pedido à parte.
+version: 2
+multi-ecosystem-groups:
+  semanal:
+    schedule: { interval: weekly, day: monday, time: '06:00', timezone: America/Sao_Paulo }
+updates:
+  - package-ecosystem: composer
+    directory: /
+    multi-ecosystem-group: semanal
+    patterns: ['*']
+    commit-message: { prefix: M043 }
+    # Dá tempo de descobrirem uma versão adulterada; correção de segurança não espera
+    cooldown: { default-days: 7 }
+    ignore:
+      - { dependency-name: '*', update-types: ['version-update:semver-major'] }
+  - package-ecosystem: docker
+    directory: /
+    multi-ecosystem-group: semanal
+    patterns: ['*']
+    commit-message: { prefix: M043 }
+    ignore:
+      - { dependency-name: '*', update-types: ['version-update:semver-major'] }
+      # No PHP, até 8.5 para 8.6 é mudança grande
+      - { dependency-name: php, update-types: ['version-update:semver-minor'] }
+  - package-ecosystem: github-actions
+    directory: /
+    multi-ecosystem-group: semanal
+    patterns: ['*']
+    commit-message: { prefix: M043 }
+    cooldown: { default-days: 7 }
+    ignore:
+      - { dependency-name: '*', update-types: ['version-update:semver-major'] }

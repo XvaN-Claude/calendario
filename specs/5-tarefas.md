@@ -47,6 +47,9 @@ Cada tarefa cita as regras que atende e só é marcada quando os critérios de a
 - [x] T13: publicar no Dokku, com HTTPS, em um endereço de teste
 - [x] T22: cópia de segurança diária do banco e das fotos, no servidor
 - [x] T36: levar a cópia de segurança para fora do servidor, criptografada, e testar a recuperação (R51)
+- [x] T38: ambiente Docker com PHP 8.5 para abrir o site e rodar todos os testes no computador (plano técnico)
+- [ ] T39: PHP 8.5 no ar, com os pacotes na última correção (plano técnico)
+- [ ] T40: rotina semanal que atualiza as bibliotecas, confere com os testes e remonta o site (plano técnico)
 - [ ] T14: criar o primeiro calendário real pela tela do dono, sem passar pelo repositório
 - [ ] T15: testar em um Android e em um iPhone reais (R23 a R26)
 - [ ] T16: abrir para todos, desligando a R31

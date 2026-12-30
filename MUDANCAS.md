@@ -4,6 +4,7 @@ Cada mudança ganha um número, da mais nova para a mais antiga. Quem pede não 
 
 | Nº | Data | O que mudou | Afeta | Situação |
 | --- | --- | --- | --- | --- |
+| M043 | 30/12/2026 | O projeto roda e se testa no computador só com o Docker, passa para o PHP 8.5 e ganha uma rotina semanal de atualização, conferida pelos testes | T38, T39 e T40 novas; Plano técnico | Pronta |
 | M041 | 30/12/2026 | A cópia de segurança diária também vai, criptografada, para fora do servidor, e fica 14 dias | R51 nova; T36; Publicação | Concluída |
 | M039 | 29/12/2026 | Entrada com o Google, que pede só o e-mail, e página de privacidade; o instalador aceita fotos maiores | R30, R27 e R29; T17 e T09 | Pronta |
 | M038 | 29/12/2026 | Página de erro em português, e registro da publicação automática no servidor | Publicação | Pronta |

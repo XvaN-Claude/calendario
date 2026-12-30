@@ -1,0 +1,35 @@
+# Só para o computador: o servidor usa apenas o Dockerfile.
+#   Abrir o site:        docker compose up site
+#   Rodar os testes:     docker compose run --rm testes
+#   Apagar o que criou:  docker compose --profile testes down --volumes
+name: calendario
+
+x-php: &php
+  build: { context: ., target: local }
+  volumes: [ '.:/app', 'pacotes:/app/vendor', '/app/var' ]
+  depends_on: { banco: { condition: service_healthy } }
+
+services:
+  banco:
+    image: postgres:17
+    # Sem senha porque só os outros serviços deste arquivo chegam até ele
+    environment: { POSTGRES_HOST_AUTH_METHOD: trust, POSTGRES_DB: calendario }
+    volumes: [ 'banco:/var/lib/postgresql/data' ]
+    healthcheck: { test: 'pg_isready -h 127.0.0.1 -U postgres', interval: 2s, retries: 30 }
+
+  site:
+    <<: *php
+    environment: { DATABASE_URL: 'postgresql://postgres@banco:5432/calendario' }
+    ports: [ '127.0.0.1:8000:8000' ]
+    command: sh -c 'composer install --no-interaction && php bin/console doctrine:migrations:migrate -n --allow-no-migration && exec php -S 0.0.0.0:8000 -t public'
+
+  testes:
+    <<: *php
+    profiles: [ testes ]
+    environment: { DATABASE_URL: 'postgresql://postgres@banco:5432/testes' }
+    # Banco novo a cada vez, para um teste não herdar nada do anterior
+    command: sh -c 'composer install --no-interaction && php bin/console doctrine:database:drop --force --if-exists && php bin/console doctrine:database:create && node --test --test-concurrency=1 "testes/*.test.js"'
+
+volumes:
+  banco:
+  pacotes:
